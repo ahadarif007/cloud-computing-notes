@@ -1,0 +1,729 @@
+Containers
+
+
+
+John French
+ATU Galway
+Why Virtualisation?
+Processes
+
+
+
+   Process
+   • A process is an instance of a running program
+   • Each process has its own memory space, execution context, and system resources
+   • Processes compete for CPU time, memory, and I/O resources
+   • The operating system schedules processes and manages their lifecycle
+   Resources
+   • Processes request resources from the kernel through system calls
+   • Resources are finite and must be shared among competing processes
+   • Resource contention can lead to performance degradation or system instability
+
+
+
+Containers   ▷   Why Virtualisation?                                                  2 / 48
+The Limitations of Traditional Process Isolation
+
+
+
+
+   While operating systems provide process-level isolation, this has limitations:
+   • Processes still share the same OS kernel, which can be a single point of failure
+   • All processes see the same system configuration (hostname, network interfaces, etc.)
+   • Resource limits are system-wide rather than per-process
+   • Cannot run different OS versions or configurations on the same machine
+   These limitations led to the development of virtualisation technologies that provide
+   stronger isolation boundaries.
+
+
+
+
+Containers   ▷   Why Virtualisation?                                                        3 / 48
+Isolating Processes
+
+
+
+
+   Why Isolate Processes
+   • Stability: Contain failures - if one process crashes, others remain unaffected
+   • Resource guarantees: Ensure fair allocation and prevent resource starvation
+   • Multi-tenancy: Allow multiple users/customers to share infrastructure safely
+   • Security: Prevent malicious or compromised processes from accessing sensitive data
+
+
+
+
+Containers   ▷   Why Virtualisation?                                                      4 / 48
+A Brief History of Virtualisation
+What is Virtualisation?
+
+
+
+
+   • Virtualisation works by introducing an abstraction layer between physical hardware and
+     the running applications
+   -The abstraction layer takes care of:
+   • Resource allocation: Divides physical resources into virtual resources
+   • Isolation: Ensures one virtual environment cannot interfere with another
+   • Multiplexing: Shares hardware resources across multiple virtual environments efficiently
+   • Translation: Converts virtual resource requests into physical hardware operations
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                              6 / 48
+2 Main Approaches to Virtualisation
+
+
+
+
+                                                     Hardware Virtualisation
+   Operating System-Level Virtualisation
+                                                     • Complete virtual machines with their own
+   • Kernel provides isolated user-space
+                                                       kernels
+   • Multiple isolated environments share the
+                                                     • Hypervisor mediates access to physical
+     same kernel
+                                                       hardware
+   • Lightweight - minimal overhead
+                                                     • Stronger isolation boundaries
+   • Fast startup times (milliseconds)
+                                                     • Higher overhead - each VM runs a full OS
+   • Examples: Containers, LXC, FreeBSD jails
+                                                     • Examples: VMware, KVM, Xen, Hyper-V
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                                7 / 48
+Mainframe Virtualisation: CP/CMS (1960s-1970s)
+
+
+
+
+    Figure
+         ▷ 1:
+Containers    The
+           A Brief    CP/CMS
+                   History             Virtualised Operating System ran on IBM System/360 Model 30 CPU 8 / 48
+                           of Virtualisation
+Mainframe Virtualisation: CP/CMS (1960s-1970s)
+
+
+
+
+   • Mainframes provided time-sharing access to computing resources, but all users shared
+     some OS environment
+   Innovation
+   • CP (Control Program) was a hypervisor that created multiple virtual machines
+   • Each virtual machine could run its own operating system (typically CMS)
+   • Each user effectively had their own “personal computer” with full OS privileges
+   • The hypervisor multiplexed physical resources across virtual machines
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                          9 / 48
+Relevance of CP/CMS
+
+
+
+
+   CP/CMS demonstrated that virtualisation could:
+   • Allow multiple users to safely share expensive hardware
+   • Provide isolation between users
+   • Give each user full control over their environment
+   • Enable different OS versions to coexist on the same hardware
+   This architecture directly influenced modern hypervisors and remains conceptually
+   similar to other virtualisation technologies used today.
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                 10 / 48
+Unix chroot (1979)
+
+
+
+
+   • The chroot system call was added to Unix Version 7 in 1979.
+   • It allowed the root directory (/) of a process to be changed to a different directory.
+   How it worked:
+   • A process and its children would see a different filesystem tree
+   • The “chrooted” process couldn’t access files outside its new root
+   • This created a limited form of filesystem isolation
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                            11 / 48
+chroot example
+
+
+
+
+   # Create a minimal environment
+   mkdir /var/chroot
+   cp -r /bin /lib /var/chroot/
+
+   # Run a shell in the chroot environment
+   chroot /var/chroot /bin/bash
+   # This shell can only see files under /var/chroot
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation     12 / 48
+Unix chroot 1979
+
+
+
+   Limitations:
+   • Only provided filesystem isolation
+   • No isolation of processes, networks, or other resources
+   • Could be escaped by privileged processes
+   Why it mattered
+   • first mainstream OS-level isolation mechanism
+   • Introduced the concept of containerisation creating isolated environments without full
+     virtualisation.
+   • Still used today for some purposes (e.g FTP, DNS)
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                            13 / 48
+FreeBSD Jails (2000)
+
+
+
+
+   • Driven by hosting needs of ISPs
+   Jails extended chroot with additional isolation:
+   • Filesystem isolation (like chroot, but more robust)
+   • Process isolation (jailed processes couldn’t see or affect processes in other jails)
+   • Network isolation (each jail could have its own IP address)
+   • User isolation (even the root user in a jail had limited privileges)
+   • Hostname isolation (each jail could have its own hostname)
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                          14 / 48
+FreeBSD Jails (2000)
+
+
+
+
+   # Create and start a jail
+   jail -c name=webserver path=/usr/jails/web \
+        host.hostname=web.example.com \
+        ip4.addr=192.168.1.10 \
+        command=/bin/sh
+
+   Each jail appeared to be an independent FreeBSD system, but all shared the same
+   kernel.
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                   15 / 48
+FreeBSD Jails (2000)
+
+
+
+
+   Relevance
+   • Strong multi-tenant isolation was possible at the OS level
+   • You didn’t need full virtualisation for many use cases
+   • OS-level virtualisation was much more efficient than running multiple VMs
+   • The concept directly influenced later container technologies
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                               16 / 48
+Linux Advancements: Namespaces
+
+
+
+   Added gradually from 2002 - 2020
+   • Provide isolation of system resources
+   • Each namespace type isolates a different resource:
+     ‣ PID: Process IDs - processes can’t see processes outside their namespace
+     ‣ NET: Network interfaces, routing tables, firewall rules
+     ‣ MNT: Mount points and filesystem view
+     ‣ UTS: Hostname and domain name
+     ‣ IPC: Inter-process communication resources
+     ‣ USER: User and group IDs
+     ‣ Cgroup: Control group hierarchy visibility
+     ‣ Time: System clocks (recent addition)
+
+
+Containers   ▷   A Brief History of Virtualisation                                17 / 48
+Linux Advancements: Control Groups (cgroups)
+
+
+
+
+   • Provide resource control and accounting
+   • Limit and prioritize resource usage:
+     ‣ CPU: CPU time limits and shares
+     ‣ Memory: RAM limits, OOM (Out of Memory) behavior
+     ‣ Block I/O: Disk I/O bandwidth limits
+     ‣ Network: Network bandwidth (via tc)
+     ‣ Device access: Which devices containers can access
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation          18 / 48
+LXC: Linux Containers (2008)
+
+                                                     ┌─────────────────────────────────┐
+                                                     │         Linux CONTAINER         │
+                                                     │   (High-level abstraction)      │
+   • High-level abstraction built on kernel          │ ┌──────────────────────────┐    │
+     features like namespaces, cgroups               │ │      NAMESPACES           │   │
+   • First userspace too to combine these kernel     │ │    (Isolation)            │   │
+                                                     │ └──────────────────────────┘    │
+     features into coherent container solution
+                                                     │ ┌──────────────────────────┐    │
+   • Designed for use as a system container (i.e.    │ │       CGROUPS             │   │
+     lightweight long-lived VM) vs application       │ │    (Resource Limiting)    │   │
+     container (ephermeral app package like          │ └──────────────────────────┘    │
+     Docker)                                         │ + Filesystem (rootfs)           │
+                                                     │ + Network configuration         │
+                                                     │ + Security policies             │
+                                                     └─────────────────────────────────┘
+
+Containers   ▷   A Brief History of Virtualisation                                         19 / 48
+Virtual Machine Era (2000s)
+
+
+
+
+   Rise of Hardware Virtualisation VMware popularised x86 virtualisation for enterprises
+   Open-source alternatives: Xen (2003), KVM (2007) Cloud computing built on VM
+   infrastructure (AWS EC2 launched 2006) Strong isolation for multi-tenant cloud
+   environments
+   Hypervisor Types
+   • Type 1 (Bare metal): Runs directly on hardware (ESXi, Xen, KVM)
+   • Type 2 (Hosted): Runs on host OS (VirtualBox, VMware Workstation)
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                         20 / 48
+Virtual Machine: Hypervisor
+
+
+
+                                ┌─────────────────────────────────────────────────┐
+                                │        Application 1     Application 2          │
+                                │      ┌──────────────┐ ┌──────────────┐          │
+                                │      │   Guest OS    │ │    Guest OS   │        │
+                                │      └──────────────┘ └──────────────┘          │
+                                ├─────────────────────────────────────────────────┤
+                                │         Virtualisation Layer (Hypervisor)       │
+                                ├─────────────────────────────────────────────────┤
+                                │              Physical Hardware                  │
+                                │       (CPU, Memory, Storage, Network)           │
+                                └─────────────────────────────────────────────────┘
+
+
+
+
+Containers   ▷   A Brief History of Virtualisation                                    21 / 48
+Containers
+Containers
+
+
+
+
+                 Figure 2: Standardized containers dramatically cut the cost of shipping goods.
+
+Containers   ▷   Containers                                                                       23 / 48
+Containers
+
+
+
+
+                    Figure 3: Containers make goods (and applications) easy to move around
+
+Containers   ▷   Containers                                                                  24 / 48
+Containers
+
+
+
+
+   Figure 4: A host usually has multiple containers running on it. These containers share the OS
+      kernel from the host. But each container has its own root operating filesystem, runtime
+                                 environment, and application code
+Containers   ▷   Containers                                                                    25 / 48
+Docker (2013)
+
+
+
+
+   Docker: A Revolutionary Container Platform (2013)
+   • Made containers accessible to developers
+   • Combined existing Linux primitives (namespaces, cgroups) with:
+     ‣ Simple CLI interface
+     ‣ Layered image format
+     ‣ Public registry (Docker Hub)
+     ‣ Dockerfile build system
+
+
+
+
+Containers   ▷   Containers                                           26 / 48
+Docker (2013)
+
+
+
+
+   Impact
+   • Democratised application deployment
+   • “Build once, run anywhere”
+   • Foundation for cloud-native computing
+   • Sparked container ecosystem explosion
+
+
+
+
+Containers   ▷   Containers                  27 / 48
+OCI Specification
+
+
+
+
+   Open Container Initiative (established 2015)
+   • Industry-standard specifications for container formats and runtimes
+   • Image Spec: How container images are structured and distributed
+   • Runtime Spec: How containers are executed
+   • Distribution Spec: How images are pushed/pulled from registries
+
+
+
+
+Containers   ▷   Containers                                                28 / 48
+Images and Containers
+
+
+
+   Image
+   • Read-only files containing application and runtime environment
+     ‣ source code, libraries, dependencies, tools
+     ‣ anything needed for an application to run
+   • Templates or snapshots of an application and its runtime environment
+   Container
+   • A running instance of a Docker image
+   • Includes the application and its dependencies, as well as an execution environment
+   • Isolated from other containers and the host system
+
+
+
+Containers   ▷   Containers                                                               29 / 48
+Introduction to Docker
+Docker Architecture
+
+
+
+
+   • Docker uses a client-server architecture with three main components:
+   dockerd (Docker Daemon)
+   • High-level operations and API
+   • REST API server that accepts commands from Docker CLI
+   • Manages images: build, pull, push operations
+   • Manages networks and volumes
+   • Delegates actual container operations to containerd
+   • Handles Docker-specific features (Docker Compose integration, Swarm mode)
+
+
+
+
+Containers   ▷   Introduction to Docker                                          31 / 48
+Docker Architecture
+
+
+
+
+   • Docker uses a client-server architecture with three main components:
+   containerd
+   • Container lifecycle management
+   • Industry-standard container runtime
+   • Manages container lifecycle: start, stop, pause, resume
+   • Image management: pulling, extracting layers
+   • Executes and supervises runc
+   • Used by Docker, Kubernetes, and other platforms
+
+
+
+
+Containers   ▷   Introduction to Docker                                     32 / 48
+Docker Architecture
+
+
+
+
+   • dockerd
+     ‣ high level operations
+   • containerd
+     ‣ container lifecycle management
+   • runc
+     ‣ container runtime, executes containers
+
+
+
+
+Containers   ▷   Introduction to Docker         33 / 48
+Docker Architecture
+
+
+
+   • Docker uses a client-server architecture with three main components:
+   runc
+   • OCI Runtime - Executes Containers
+   • Low-level container runtime
+   • Implements OCI Runtime Specification
+   • Creates and runs containers according to OCI bundle
+   • Spawns container processes with proper namespaces and cgroups
+   • Lightweight - written in Go, minimal dependencies
+   • Reference implementation of OCI spec
+
+
+
+Containers   ▷   Introduction to Docker                                     34 / 48
+Docker Architecture
+
+
+
+
+   • dockerd
+     ‣ high level operations
+   • containerd
+     ‣ container lifecycle management
+   • runc
+     ‣ container runtime, executes containers
+
+
+
+
+Containers   ▷   Introduction to Docker         35 / 48
+Docker Components
+
+
+
+
+    Figure 5: The Docker Engine has a client/server architecture, and it interacts with a registry.
+
+
+Containers   ▷   Introduction to Docker                                                               36 / 48
+Docker Components
+
+
+
+
+                      Docker CLI → dockerd → containerd → runc → Container Process
+
+
+
+
+Containers   ▷   Introduction to Docker                                              37 / 48
+Layers
+
+
+
+
+   Layered Filesystem Architecture
+   • Docker images are built using a layered architecture.
+   • Each instruction in a Dockerfile creates a new layer that sits on top of the previous one.
+   • This design provides several benefits:
+     ‣ Efficiency: Layers are cached and reused across images
+     ‣ Speed: Only changed layers need to be rebuilt
+     ‣ Storage and network optimisation: Common layers are shared between images
+
+
+
+
+Containers   ▷   Introduction to Docker                                                           38 / 48
+Layers
+
+
+
+
+   How Layering Works
+   • When you build a Docker image:
+     ‣ Each Dockerfile instruction creates a read-only layer
+     ‣ Layers are stacked on top of each other
+     ‣ When you run a container, a writable layer is added on top
+     ‣ Changes in the container only affect the top writable layer
+
+
+
+
+Containers   ▷   Introduction to Docker                              39 / 48
+Layers
+
+
+
+
+   FROM node:18-alpine
+   WORKDIR /app                           Layer 1: Base Image node:18-alpine
+   COPY package*.json ./                  • Pulls the Node.js base image (which itself
+   RUN npm install                          contains multiple layers)
+   COPY . .                               • Includes the OS, Node.js runtime, and npm
+   EXPOSE 3000                            • Size: 40 MB
+   CMD ["node", "server.js"]
+
+
+
+
+Containers   ▷   Introduction to Docker                                                  40 / 48
+Layers
+
+
+
+
+   FROM node:18-alpine
+   WORKDIR /app                           Layer 2: Working Directory /app
+   COPY package*.json ./
+                                          • Creates and sets /app as the working
+   RUN npm install
+   COPY . .
+                                            directory
+   EXPOSE 3000                            • Minimal size impact
+   CMD ["node", "server.js"]
+
+
+
+
+Containers   ▷   Introduction to Docker                                            41 / 48
+Layers
+
+
+
+
+   FROM node:18-alpine                    Layer 3: Package Files package*.json ./
+   WORKDIR /app                           • Copies only package.json and package-
+   COPY package*.json ./
+                                            lock.json
+   RUN npm install
+   COPY . .
+                                          • Size: Few KB
+   EXPOSE 3000                            • Key point: Separated from application code
+   CMD ["node", "server.js"]                for caching efficiency
+
+
+
+
+Containers   ▷   Introduction to Docker                                              42 / 48
+Layers
+
+
+
+
+   FROM node:18-alpine
+   WORKDIR /app                           Layer 4: Dependencies npm install
+   COPY package*.json ./                  • Installs application dependencies
+   RUN npm install                        • Size: 50 MB (depends on packages)
+   COPY . .                               • Key point: Caching this layer speeds up
+   EXPOSE 3000                              rebuilds
+   CMD ["node", "server.js"]
+
+
+
+
+Containers   ▷   Introduction to Docker                                               43 / 48
+Layers
+
+
+
+
+   FROM node:18-alpine
+   WORKDIR /app                           Layer 5: Application Code . .
+   COPY package*.json ./                  • Copies the entire application code
+   RUN npm install                        • Size: Varies (depends on application)
+   COPY . .                               • Key point: Changes in application code
+   EXPOSE 3000                              invalidate this layer
+   CMD ["node", "server.js"]
+
+
+
+
+Containers   ▷   Introduction to Docker                                              44 / 48
+Layers
+
+
+
+
+   FROM node:18-alpine                    Layer 6: Metadata
+   WORKDIR /app
+   COPY package*.json ./                  EXPOSE 3000
+   RUN npm install                        CMD ["node", "server.js"]
+   COPY . .
+   EXPOSE 3000
+                                          • Adds configuration metadata
+   CMD ["node", "server.js"]              • No filesystem changes, minimal size
+
+
+
+
+Containers   ▷   Introduction to Docker                                           45 / 48
+Layering Order
+
+
+
+
+   FROM node:18-alpine
+   WORKDIR /app
+   COPY . .              # Copies everything first
+   RUN npm install       # Reinstalls on ANY file change
+   EXPOSE 3000
+   CMD ["node", "server.js"]
+
+   • Inefficient: Changes to any file invalidate the npm install layer
+
+
+
+
+Containers   ▷   Introduction to Docker                                  46 / 48
+Layering Order
+
+
+
+   FROM node:18-alpine
+   WORKDIR /app
+   COPY package*.json ./ # Copy dependency files first
+   RUN npm install        # Install dependencies (cached unless package.json
+   changes)
+   COPY . .               # Copy code (frequently changes)
+   EXPOSE 3000
+   CMD ["node", "server.js"]
+
+   • Code changes don’t invalidate the dependency layer.
+   • Dependencies are only reinstalled when package.json changes.
+
+
+
+Containers   ▷   Introduction to Docker                                        47 / 48
+Layers
+
+   ┌─────────────────────────────────────┐
+   │ Writable Container Layer            │ ← Created when container runs
+   ├─────────────────────────────────────┤
+   │ Layer 6: CMD and EXPOSE             │
+   ├─────────────────────────────────────┤
+   │ Layer 5: Application code (COPY)    │ ← Changes most frequently
+   ├─────────────────────────────────────┤
+   │ Layer 4: Dependencies (npm install)│ ← Cached unless package.json changes
+   ├─────────────────────────────────────┤
+   │ Layer 3: Package files (COPY)       │
+   ├─────────────────────────────────────┤
+   │ Layer 2: WORKDIR                    │
+   ├─────────────────────────────────────┤
+   │ Layer 1: Base image (node:18-alpine)│
+   └─────────────────────────────────────┘
+
+Containers   ▷   Introduction to Docker                                          48 / 48
+

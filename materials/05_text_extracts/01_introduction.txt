@@ -1,0 +1,358 @@
+Introduction
+How we got here, and where here is
+
+
+
+
+John French
+ATU Galway
+A Brief History
+Overview
+
+
+
+
+                                              Timeline
+  A brief history of modern computing in      • 1960s-1970s: Mainframes & Time-sharing
+  terms of:                                   • 1980s-1990s: Personal Computing
+  • how computing resources are organised       Revolution
+    and accessed                              • 1990s-2000s: Client-Server Architecture
+  • how computing functionality is provided   • 2000s-2010s: Web Applications &
+    to users                                    Virtualization
+                                              • 2010s-Present: Cloud Native Era
+
+
+
+
+Introduction   ▷   A Brief History                                                        2 / 22
+The Mainframe Era (1960s-1970s)
+
+
+
+  • Big, expensive, centralised computing
+    machines
+  • Time-sharing system, 1000s of users
+  • Dumb terminal access over primitive
+    networks
+  • Batch job/data processing
+  • Programs loaded from tape/cards
+  Computing power a scarce and precious
+  resource
+
+
+
+Introduction   ▷   A Brief History          3 / 22
+Personal Computing Revolution (1980s-1990s)
+
+
+
+
+  • Rise of affordable home PCs
+  • Standalone applications, shrink-wrapped
+    software, accessed locally
+  • Local data storage
+  • Fragmented landscape
+    ‣ incombatible hardware
+    ‣ SW version management
+    ‣ little data portability
+
+
+
+
+Introduction   ▷   A Brief History            4 / 22
+Rise of Client-Server Model (1990s - 2000s)
+
+  • Separation of concerns
+    ‣ Server
+      – enterprise-grade application server
+         handling business logic
+      – managing shared data and resources
+    ‣ Client
+      – desktop application for UI and local
+         processing
+      – “fat client”
+  • Request-Response communication
+    paradigm
+  • Distributed computing model
+  • Network as crucial infrastructure
+    component
+Introduction   ▷   A Brief History             5 / 22
+Web Applications & Virtualization (2000s-2010s)
+
+  Web Applications
+  • Static websites -> dynamic, database-
+    driven web applcations
+    ‣ Browser as universal “thin” client
+  • Rich UX through AJAX and dynamic
+    JavaScript
+  • Mature server-size web development
+    frameworks
+    ‣ Ruby on Rails, Django, Spring
+  • APIs, Service-Oriented Architecture
+
+  Delivery
+  • No client installation
+  • Cross-platform compatability
+  • Centralised updates
+Introduction   ▷   A Brief History                6 / 22
+Web Applications & Virtualization (2000s-2010s)
+
+                                                    Physical vs Virtual Servers
+                         BEFORE: Physical Servers                                    AFTER: Virtual Servers
+                                                                                            App 1            App 2
+                              App 1                 App 2                                  Virtual OS       Virtual OS
+
+                          Operating System      Operating System                             Hypervisor (VMware)
+
+                                                                                            Physical Hardware
+                             Physical              Physical                                   One powerful server
+                             Hardware              Hardware
+                                                                                             CPU • RAM • Storage
+
+
+                                        Problems:                                                   Benefits:
+                         • Wasted resources                                       • Better resource usage
+                         • Expensive hardware                                     • Lower costs
+                         • Hard to manage                                         • Easier management
+
+
+
+
+                                                               What is Virtualization?
+                             Instead of one application per physical server...
+                             ...we can run multiple "virtual computers" on one physical server.
+                             Result: Better efficiency, lower costs, easier management!
+
+
+
+
+Introduction   ▷   A Brief History                                                                                       7 / 22
+Emergence of Cloud Computing (mid 2000s)
+
+
+
+
+  • 2006: AWS provides on-demand network
+    access to shared pool of computing
+    resources
+    ‣ compute: Elastic Compute Cloud (EC2)
+    ‣ storage: Simple Storage Service (S3)
+    ‣ messaging: Simple Queue Service (SQS)
+
+
+
+
+Introduction   ▷   A Brief History            8 / 22
+Cloud Computing
+Cloud Computing Definition
+
+
+
+
+                                     NIST Definition of Cloud Computing
+     Cloud computing is a model for enabling ubiquitous, convenient, on-demand network
+     access to a shared pool of configurable computing resources (e.g., networks, servers,
+     storage, applications, and services) that can be rapidly provisioned and released with
+     minimal management effort or service provider interaction.
+
+  NIST Special Publication 800-145, 2011
+
+
+
+
+Introduction   ▷   Cloud Computing                                                            10 / 22
+Key Concepts
+
+
+
+  Return of some old ideas                                                     Elasticity
+  • network access to computing resources
+                                                             Elasticity is the degree to which a
+  • shared resources
+                                                             system is able to adapt to workload
+  • multi-tenant
+                                                             changes by provisioning and de-
+  New Ideas                                                  provisioning resources in an automatic
+  • on-demand self-service provisioning                      manner, such that at each point in time
+  • CapEx to OpEx                                            the available resources match the
+  • elasticity                                               current demand as closely as possible.¹
+
+
+
+
+     ¹N.R. Herbst, Elasticity in Cloud Computing: What It Is, and What It Is Not, ICAC 2013
+Introduction   ▷   Cloud Computing                                                                     11 / 22
+The Cloud
+
+
+
+
+Introduction   ▷   Cloud Computing   12 / 22
+Characteristics of Cloud Computing:
+
+
+
+
+  • On-Demand Self-Service: Users can provision computing resources without human
+    intervention.
+  • Broad Network Access: Services are available over the internet and accessible via
+    multiple devices.
+  • Resource Pooling: Providers use multi-tenancy models to serve multiple customers with
+    shared resources.
+  • Rapid Elasticity: Resources can be scaled up or down dynamically based on demand.
+  • Measured Service: Usage is monitored, controlled, and billed according to consumption.
+
+
+
+
+Introduction   ▷   Cloud Computing                                                       13 / 22
+Cloud Deployment Models
+
+
+
+
+  Public Cloud
+                                              Private Cloud
+  • Owned and operated by third-party cloud
+                                              • Used exclusively by a single organization.
+    providers.
+                                              • Can be hosted on-premises or by a third-
+  • Resources are shared among multiple
+                                                party provider.
+    organizations.
+                                              • Offers greater control and security but at a
+  • Example providers: AWS, Google Cloud,
+                                                higher cost.
+    Microsoft Azure.
+
+
+
+
+Introduction   ▷   Cloud Computing                                                        14 / 22
+Cloud Deployment Models
+
+
+
+
+  Hybrid Cloud
+  • A combination of public and private           Multi-Cloud
+    clouds, allowing data and applications to     • Uses multiple cloud providers for different
+    be shared between them.                         services to avoid vendor lock-in and
+  • Provides flexibility and optimizes existing     increase resilience.
+    infrastructure.
+
+
+
+
+Introduction   ▷   Cloud Computing                                                            15 / 22
+Cloud Service Models
+
+
+           Different service models provide different levels of abstractions to users
+
+
+
+
+Introduction   ▷   Cloud Computing                                                      16 / 22
+Abstractions
+
+
+
+
+                                          Abstractions
+     • hide complex implementation details of a system
+     • expose only essential features and interfaces that users need to interact with it
+     • create a simplified model that allows for working at a higher conceptual level without
+       needing to understand the underlying complexity
+
+
+
+
+Introduction   ▷   Cloud Computing                                                              17 / 22
+Abstractions in Computing
+
+
+
+
+  • Programming languages
+    ‣ abstract away machine code and memory management
+  • Operating systems
+    ‣ abstract hardware details from applications
+  • APIs
+    ‣ abstract the internal workings of services behind simple function calls
+  • Database management systems
+    ‣ abstract file storage and indexing behind SQL queries
+
+
+
+
+Introduction   ▷   Cloud Computing                                              18 / 22
+Cloud Abstractions
+
+
+
+
+  Infrastructure
+                                     Service Abstractions      Platform Abstractions
+  Abstractions
+                                     • Database as a Service   • Kubernetes
+  • Virtual Machines
+                                     • Message queues          • CI/CD platforms
+  • Container platforms
+                                     • Load balancers          • Infrastructure as Code
+  • Serverless platforms
+
+
+
+
+Introduction   ▷   Cloud Computing                                                        19 / 22
+Summary
+Key Takeaways
+
+
+
+                                                 Cloud Computing Fundamentals
+                                                 • Definition: On-demand network access to
+  Historical Evolution
+                                                   shared, configurable computing resources
+  • Computing evolved from centralized
+                                                 • Key characteristics: Self-service, broad
+    mainframes to distributed cloud systems
+                                                   access, resource pooling, elasticity,
+  • Each era brought new abstractions and
+                                                   measured service
+    accessibility improvements
+                                                 • Service models: IaaS, PaaS, SaaS provide
+  • Cloud computing represents a return to
+                                                   different levels of abstraction
+    centralized resources with modern benefits
+                                                 • Deployment models: Public, Private,
+                                                   Hybrid, and Multi-cloud approaches
+
+
+
+Introduction   ▷   Summary                                                               21 / 22
+Key Takeaways
+
+
+
+
+  The Power of Abstraction
+  • Cloud abstractions hide complexity while
+                                                Looking Forward
+    enabling innovation
+                                                • Cloud-native approaches are reshaping
+  • Different service and deployment models
+                                                  how we build and deploy applications
+    suit different use cases and skill levels
+                                                • Understanding these foundations is crucial
+  • Abstractions enable focus on business
+                                                  for modern software development
+    logic rather than infrastructure
+    management
+
+
+
+
+Introduction   ▷   Summary                                                                22 / 22
+

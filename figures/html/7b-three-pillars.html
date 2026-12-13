@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The three pillars of observability</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Comparison · Cloud Native Computing</p>
+    <h1>The three pillars of observability</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="7b-three-pillars-title 7b-three-pillars-desc">
+<title id="7b-three-pillars-title">The three pillars of observability</title>
+<desc id="7b-three-pillars-desc">What metrics, logs and traces look like, the question each answers, and how a time window and trace ID link them.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<rect x="40" y="48" width="248" height="304" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
+<rect x="52" y="42" width="56" height="12" rx="2" fill="#f4f7fb"/>
+<text x="58" y="51" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">METRICS</text>
+<rect x="356" y="48" width="248" height="304" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
+<rect x="368" y="42" width="37" height="12" rx="2" fill="#f4f7fb"/>
+<text x="374" y="51" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">LOGS</text>
+<rect x="672" y="48" width="248" height="304" rx="8" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="0.9"/>
+<rect x="684" y="42" width="49" height="12" rx="2" fill="#f4f7fb"/>
+<text x="690" y="51" fill="#1b4f9c" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">TRACES</text>
+<path d="M 288,160 L 356,160" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 604,160 L 672,160" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<rect x="306.0" y="140.0" width="32" height="12" rx="2" fill="#f4f7fb"/>
+<text x="322" y="149.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WHEN</text>
+<rect x="611.0" y="140.0" width="54" height="12" rx="2" fill="#f4f7fb"/>
+<text x="638" y="149.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TRACE ID</text>
+<rect x="56" y="96" width="216" height="128" rx="4" fill="#ffffff" stroke="#b7c3d4"/>
+<line x1="56" y1="150" x2="272" y2="150" stroke="#1b4f9c" stroke-dasharray="4,3" stroke-width="1"/><polyline points="64.0,186.0 78.5,184.0 93.0,187.0 107.5,181.0 122.0,185.0 136.5,183.0 151.0,186.0 165.5,182.0 180.0,164.0 194.5,128.0 209.0,120.0 223.5,146.0 238.0,176.0 252.5,182.0 267.0,184.0" fill="none" stroke="#1a2744" stroke-width="1.6"/>
+<text x="64" y="112" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">p95 latency (ms)</text>
+<text x="266" y="146" fill="#1b4f9c" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">alert</text>
+<rect x="372" y="96" width="216" height="128" rx="4" fill="#ffffff" stroke="#b7c3d4"/>
+<text x="380" y="120" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">14:02:07 INFO  order 91 created</text>
+<text x="380" y="141" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">14:02:09 WARN  payment retry 1/3</text>
+<text x="380" y="162" fill="#1a2744" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="600">14:02:12 ERROR payment timeout</text>
+<text x="380" y="183" fill="#1b4f9c" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">  traceId=4bf92f35</text>
+<text x="380" y="204" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">14:02:13 INFO  order 92 created</text>
+<rect x="688" y="96" width="216" height="128" rx="4" fill="#ffffff" stroke="#b7c3d4"/>
+<text x="696" y="124" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">gateway</text>
+<rect x="780.0" y="114" width="112.0" height="12" rx="2" fill="#b7c3d4"/>
+<text x="696" y="150" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">order-svc</text>
+<rect x="786.7" y="140" width="103.0" height="12" rx="2" fill="#b7c3d4"/>
+<text x="696" y="176" fill="#1a2744" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="600">payment-svc</text>
+<rect x="793.4" y="166" width="98.6" height="12" rx="2" fill="#1b4f9c"/>
+<text x="696" y="202" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">db query</text>
+<rect x="797.9" y="192" width="6.7" height="12" rx="2" fill="#b7c3d4"/>
+<text x="696" y="216" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">one request = one trace</text>
+<text x="56" y="80" fill="#1a2744" font-size="13" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600">Is something wrong?</text>
+<text x="372" y="80" fill="#1a2744" font-size="13" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600">What happened?</text>
+<text x="688" y="80" fill="#1a2744" font-size="13" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600">Where is the time spent?</text>
+<text x="56" y="260" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600">numbers over time</text>
+<text x="56" y="282" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">counter · gauge · histogram</text>
+<text x="56" y="304" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">cheap · aggregatable · alertable</text>
+<text x="372" y="260" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600">discrete timestamped events</text>
+<text x="372" y="282" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">structured JSON + levels</text>
+<text x="372" y="304" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">rich context · costly at scale</text>
+<text x="688" y="260" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600">request path across services</text>
+<text x="688" y="282" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">spans: id · parent · timing</text>
+<text x="688" y="304" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">needs context propagation</text>
+<text x="40" y="392" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Debug flow: a metric fires → filter logs to that time window → copy the traceId → open the trace → find the slow span.</text>
+<text x="40" y="412" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">RED method for every service: Rate, Errors, Duration.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

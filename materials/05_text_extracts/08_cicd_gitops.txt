@@ -1,0 +1,648 @@
+Continuous Integration and Continuous
+Delivery
+
+
+
+John French
+ATU Galway
+Continuous Integration and
+Continuous Delivery
+Overview
+
+
+
+
+   • The problem: manual deployment processes
+   • Continuous Integration (CI)
+   • Continuous Delivery vs Continuous Deployment (CD)
+   • Pipeline design and stages
+   • GitHub Actions in practice
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Integration and Continuous Delivery   2 / 44
+The Problem
+Traditional Deployment Process
+
+
+   Developer workflow without automation:
+   1. Write code locally
+   2. Run tests manually (sometimes)
+   3. Build application manually
+   4. Copy files to server via FTP/SCP
+   5. SSH into server, stop old version
+   6. Start new version, hope it works
+   7. Discover bugs in production
+   8. Repeat…
+
+   Error prone, brittle
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Integration and Continuous Delivery   3 / 44
+Problems with Manual Deployment
+
+
+
+
+   “Works on my machine”
+   • Different environments, different results                                     Slow and risky
+   • Missing dependencies discovered in                                            • Deployments are stressful events
+     production                                                                    • Teams deploy infrequently to reduce risk
+   Human error                                                                     • But infrequent deploys mean larger
+   • Deployed wrong version                                                          changes = more risk
+   • Missed a step in the process
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Integration and Continuous Delivery                             4 / 44
+The Feedback Loop Problem
+
+
+
+
+                            Code written → Days/weeks → Bug discovered in production
+
+
+   • Long feedback loops make debugging harder
+   • Developer has moved on to other work
+   • Context switching is expensive
+   • Root cause harder to identify in large changes
+
+   Goal: Shorten the feedback loop as much as possible
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Integration and Continuous Delivery   5 / 44
+Continuous Integration
+What is Continuous Integration?
+
+
+
+       Continuous Integration is a software development practice where developers frequently
+       integrate their code into a shared repository, with each integration verified by
+       automated builds and tests.
+
+
+   Key principles:
+   • Integrate code frequently (at least daily)
+   • Every integration triggers automated verification
+   • Fix broken builds immediately
+   • Keep the build fast
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Integration                    7 / 44
+CI in Practice
+
+
+   When a developer pushes code:
+   1. Code is pushed to shared repository (e.g., GitHub)
+   2. CI server detects the change
+   3. Automated process begins:
+      • Fetch the code
+      • Install dependencies
+      • Compile/build the application
+      • Run automated tests
+      • Report results
+
+   Outcome: Fast feedback on whether the change broke anything
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Integration   8 / 44
+Benefits of Continuous Integration
+
+
+   Early bug detection
+   • Bugs found within minutes, not days
+   • Smaller changes = easier to identify root cause
+   Reduced integration problems
+   • No more “merge hell” at the end of a sprint
+   • Conflicts resolved while context is fresh
+   Confidence in the codebase
+   • Main branch is always in a buildable state
+   • Team can see build status at a glance
+   Documentation of process
+   • Build steps are codified, not tribal knowledge
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Integration   9 / 44
+Continuous Delivery &
+Deployment
+Beyond CI: The Full Pipeline
+
+
+
+
+   CI answers: “Does the code work?”
+   But we also need to answer:
+   • Can we package it for deployment?
+   • Can we deploy it to a test environment?
+   • Can we deploy it to production?
+
+   This is where Continuous Delivery and Continuous Deployment come in.
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Delivery & Deployment   11 / 44
+Continuous Delivery vs Continuous Deployment
+
+
+
+
+   Continuous Delivery
+                                                                                   Continuous Deployment
+   • Every change is deployable
+                                                                                   • Every change is deployed
+   • Deployment to production requires
+                                                                                   • No manual gates to production
+     manual approval
+                                                                                   • Fully automated pipeline
+   • “Push button” deployment
+                                                                                   • Requires high test confidence
+   • Human decides when to release
+
+                  Continuous Deployment is Continuous Delivery with the final step automated
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Delivery & Deployment                                12 / 44
+The Deployment Pipeline
+
+
+
+                                      Build                  Test                Package         Deploy
+                                                     →                  →                  →
+
+   Build                                                                         Test
+   • Compile source code                                                         • Unit tests
+   • Resolve dependencies                                                        • Integration tests
+   • Generate artifacts                                                          • Code quality checks
+   Package                                                                       Deploy
+   • Build container image                                                       • Pull image to target
+   • Tag with version                                                            • Update running application
+   • Push to registry                                                            • Verify health
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Delivery & Deployment                           13 / 44
+Relevant 12-Factor Principles
+
+
+
+   CI/CD embodies several 12-Factor App principles:
+
+   I. Codebase
+   • One codebase tracked in version control
+   • Many deploys from the same codebase
+   V. Build, Release, Run
+   • Strict separation between build, release, and run stages
+   • Builds create deployable artifacts
+   • Releases combine build + config
+   • Run executes the release
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Delivery & Deployment   14 / 44
+Build, Release, Run
+
+
+
+
+                              Build                                        Release                  Run
+                        Code → Artifact                              Artifact + Config       Execute release
+                     (e.g., container image)                        (e.g., env variables)   (e.g., docker run)
+
+
+   • Build stage produces immutable artifacts
+   • Same artifact deployed to all environments
+   • Configuration varies per environment, not the build
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Delivery & Deployment                            15 / 44
+More Relevant Factors
+
+
+
+
+   X. Dev/Prod Parity
+   • Keep development, staging, and production as similar as possible
+   • Same container image across all environments
+   • Differences only in configuration
+   III. Config
+   • Store config in the environment
+   • Never hardcode environment-specific values
+   • Enables same artifact to run anywhere
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Continuous Delivery & Deployment   16 / 44
+CICD Platform: Github Actions
+CICD Platform
+
+
+   What We Want from a CI/CD Platform
+   Automation                                                                        Feedback
+   • Trigger builds on code changes                                                  • Fast notification of failures
+   • Run tests without manual intervention                                           • Visibility into pipeline status
+   • Deploy to target environments                                                   • Clear logs and error reporting
+     automatically
+                                                                                     Integration
+   Consistency                                                                       • Connect to version control
+   • Same process every time                                                         • Support for container registries
+   • Reproducible builds                                                             • Deployment to cloud platforms
+   • Environment parity (dev → staging →
+     prod)
+
+
+Continuous Integration and Continuous Delivery   ▷   CICD Platform: Github Actions                                        18 / 44
+GitHub Actions Overview
+
+
+
+   GitHub Actions
+   • CI/CD platform built into GitHub
+   • Workflow automation triggered by events
+   • Free for public repositories
+   Key concepts:
+   • Workflow: Automated process defined in YAML
+   • Event: Trigger that starts a workflow (push, PR, schedule)
+   • Job: Set of steps that run on the same runner
+   • Step: Individual task (run command, use action)
+   • Action: Reusable unit of code
+
+
+Continuous Integration and Continuous Delivery   ▷   CICD Platform: Github Actions   19 / 44
+Workflow Structure
+
+   name: CI Pipeline
+
+   on:
+     push:
+       branches: [main]
+     pull_request:
+       branches: [main]
+
+   jobs:
+     build:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - name: Run tests
+           run: ./gradlew test
+
+Continuous Integration and Continuous Delivery   ▷   CICD Platform: Github Actions   20 / 44
+Events and Triggers
+
+
+   Common triggers:
+   • push: When code is pushed to a branch
+   • pull_request: When a PR is opened/updated
+   • schedule: Cron-based scheduling
+   • workflow_dispatch: Manual trigger
+   • release: When a release is created
+
+   on:
+     push:
+       branches: [main, develop]
+       paths:
+         - 'src/**'
+         - 'build.gradle'
+
+
+Continuous Integration and Continuous Delivery   ▷   CICD Platform: Github Actions   21 / 44
+Jobs and Steps
+
+
+   Jobs:
+   • Run in parallel by default
+   • Can define dependencies with needs
+   • Each job runs on a fresh runner
+   jobs:
+     test:
+       runs-on: ubuntu-latest
+       steps: [...]
+
+       build:
+         needs: test # Waits for test job
+         runs-on: ubuntu-latest
+         steps: [...]
+
+
+Continuous Integration and Continuous Delivery   ▷   CICD Platform: Github Actions   22 / 44
+Using Actions
+
+   Actions are reusable workflow components:
+   steps:
+     # Official GitHub action
+     - uses: actions/checkout@v4
+
+       # Third-party action
+       - uses: docker/build-push-action@v5
+         with:
+           push: true
+           tags: user/app:latest
+
+       # Run a command
+       - name: Build
+         run: ./gradlew build
+
+   Browse actions at: github.com/marketplace
+Continuous Integration and Continuous Delivery   ▷   CICD Platform: Github Actions   23 / 44
+Secrets Management
+
+
+   Never hardcode credentials in workflows!
+   Store sensitive values as repository secrets:
+   • Settings → Secrets and variables → Actions
+
+   steps:
+     - name: Deploy
+       env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          HOST: ${{ secrets.EC2_HOST }}
+       run: |
+          # Use secrets in deployment
+
+   Secrets are masked in logs automatically.
+
+
+Continuous Integration and Continuous Delivery   ▷   CICD Platform: Github Actions   24 / 44
+Container Images & Registries
+The Package Stage
+
+
+
+   After tests pass, we need to package the application.
+   For containerised applications:
+   1. Build the Docker image
+   2. Tag it with a version identifier
+   3. Push to a container registry
+
+   Why a registry?
+   • Central storage for container images
+   • Deployment targets pull from registry
+   • Version history and rollback capability
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Container Images & Registries   26 / 44
+Container Registries
+
+
+
+
+   Options:
+   • Docker Hub: Public registry, limited private repos
+   • GitHub Container Registry (ghcr.io): Integrated with GitHub
+   • Amazon ECR: AWS-native, IAM integration
+   • Google Container Registry: GCP-native
+   • Azure Container Registry: Azure-native
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Container Images & Registries   27 / 44
+Image Tagging Strategies
+
+
+   How to identify image versions?
+   • latest: Most recent build (avoid in production!)
+   • v1.2.3: Semantic version
+   • abc123f: Git commit SHA
+   • main-abc123f: Branch + commit
+
+   Best practice:
+   tags: |
+     ghcr.io/user/app:latest
+     ghcr.io/user/app:${{ github.sha }}
+
+   Commit SHA provides traceability back to exact code.
+
+
+Continuous Integration and Continuous Delivery   ▷   Container Images & Registries   28 / 44
+12-Factor App Principles
+Reminder: What is the 12-Factor App?
+
+   Reminder: What is the 12-Factor App?
+
+       The 12-Factor App is a methodology for building software-as-a-service applications that
+       are portable, scalable, and maintainable in modern cloud environments.
+
+   Created by Heroku (2011)
+   • Based on experience with thousands of apps
+   • Guidelines for cloud-native application design
+   • Enables continuous deployment
+
+   15-Factor App (2019 evolution):
+   • Adds 3 more factors for modern cloud-native needs
+   • API First, Telemetry, Authentication/Authorization
+Continuous Integration and Continuous Delivery   ▷   Reminder: What is the 12-Factor App?        30 / 44
+Relevant 12-Factor Principles
+
+
+
+   CI/CD embodies several 12-Factor App principles:
+
+   I. Codebase
+   • One codebase tracked in version control
+   • Many deploys from the same codebase
+   V. Build, Release, Run
+   • Strict separation between build, release, and run stages
+   • Builds create deployable artifacts
+   • Releases combine build + config
+   • Run executes the release
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Reminder: What is the 12-Factor App?   31 / 44
+Build, Release, Run
+
+
+
+
+                              Build                                         Release                  Run
+                        Code → Artifact                               Artifact + Config       Execute release
+                     (e.g., container image)                         (e.g., env variables)   (e.g., docker run)
+
+
+   • Build stage produces immutable artifacts
+   • Same artifact deployed to all environments
+   • Configuration varies per environment, not the build
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   Reminder: What is the 12-Factor App?                         32 / 44
+More Relevant Factors
+
+
+
+
+   More Relevant Factors
+   X. Dev/Prod Parity
+   • Keep development, staging, and production as similar as possible
+   • Same container image across all environments
+   • Differences only in configuration
+   III. Config
+   • Store config in the environment
+   • Never hardcode environment-specific values
+   • Enables same artifact to run anywhere
+
+
+
+Continuous Integration and Continuous Delivery   ▷   More Relevant Factors   33 / 44
+CI/CD Summary
+Key Takeaways
+
+
+   CI/CD automates the path from code to production
+   • CI: Automated build and test on every commit
+   • CD: Automated packaging and deployment
+   Benefits:
+   • Fast feedback loops
+   • Reduced human error
+   • Confidence in deployments
+   • Deployable at any time
+   GitHub Actions:
+   • Workflows defined in YAML
+   • Triggered by events (push, PR, etc.)
+   • Jobs contain steps, steps use actions
+
+Continuous Integration and Continuous Delivery   ▷   CI/CD Summary   35 / 44
+GitOps
+Where We Are in the Pipeline
+
+
+
+
+                         Source Code → Build → Test → Package → Deploy ← We are here
+
+   CI/CD pipelines automate building and testing, but how do we handle deployment?
+   • Traditional CD: Pipeline pushes changes to target environment
+   • GitOps: Target environment pulls changes from Git
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps                            37 / 44
+What is GitOps?
+
+
+
+
+   Git as the single source of truth for infrastructure and deployments
+   Core idea: The desired state of your system is declared in a Git repository, and an automated
+   process ensures the actual state matches the desired state.
+
+   The term was coined by Weaveworks in 2017, building on Infrastructure as Code principles.
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps                                    38 / 44
+GitOps Principles
+
+
+
+
+   Declarative Configuration                                  Versioned and Immutable
+   The entire system is described declaratively               Git stores the complete history. Every
+   — what you want, not how to get there.                     change is tracked, reviewable, and
+                                                              reversible.
+
+   Pulled Automatically                                       Continuously Reconciled
+   Agents in the cluster pull changes from Git                The system constantly compares actual vs
+   — no external access required.                             desired state and corrects any drift.
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps                                              39 / 44
+Push vs Pull Deployment
+
+
+
+
+   Traditional CI/CD (Push)                                   GitOps (Pull)
+   • Pipeline builds artifact                                 • Pipeline builds artifact
+   • Pipeline connects to cluster                             • Pipeline updates Git repo
+   • Pipeline applies changes                                 • Agent in cluster detects change
+   • Requires cluster credentials in CI                       • Agent applies changes locally
+
+                            Pull model = better security (no external cluster access needed)
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps                                       40 / 44
+The GitOps Workflow
+
+
+
+
+   1. Developer commits application or infrastructure changes to Git
+   2. CI pipeline builds, tests, and pushes container image
+   3. CI pipeline updates deployment manifests in Git (new image tag)
+   4. GitOps operator detects the change in the Git repository
+   5. Operator applies changes to the Kubernetes cluster
+   6. If someone manually changes the cluster, operator detects drift and reverts it
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps                            41 / 44
+Benefits of GitOps
+
+
+
+
+   Auditability — Complete history of what changed, when, and by whom
+   Reproducibility — Recreate any environment from Git history
+   Rollback — Revert to previous state with git revert
+   Security — No need to expose cluster credentials to CI systems
+   Self-healing — Automatic drift detection and correction
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps             42 / 44
+GitOps Tools
+
+
+
+
+   Argo CD                                                    Flux CD
+   • Rich web UI for visualisation                            • Lightweight, CLI-driven
+   • Application-centric model                                • Modular architecture
+   • Built-in SSO and RBAC                                    • Tight Helm/Kustomize integration
+   • Good for teams new to GitOps                             • Better for platform teams
+   • CNCF Graduated project                                   • CNCF Graduated project
+
+   Both continuously sync cluster state to match Git repository.
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps                                        43 / 44
+Git Ops Summary
+
+
+
+
+   • GitOps uses Git as the single source of truth for deployments
+   • Pull-based model improves security over traditional push deployments
+   • Continuous reconciliation ensures actual state matches desired state
+   • Drift detection automatically corrects manual changes
+   • Tools like Argo CD and Flux CD implement GitOps for Kubernetes
+
+                                                          “If it’s not in Git, it doesn’t exist”
+
+
+
+
+Continuous Integration and Continuous Delivery   ▷   GitOps                                        44 / 44
+

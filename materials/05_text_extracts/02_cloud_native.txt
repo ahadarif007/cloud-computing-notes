@@ -1,0 +1,210 @@
+Cloud Native
+
+
+
+John French
+ATU Galway
+Cloud Native
+AWS Outage, September 2015
+
+
+
+
+                                  • Major AWS service outages in US-East-1
+                                    region, September 20, 2015
+                                  • DynamoDB update triggered cascade
+                                    failure
+                                  • 10 AWS services totally down, 24 affected
+                                  • Major sites down
+                                    ‣ Netflix, Reddit, Airbnb, Tinder, Medium
+
+
+
+
+Cloud Native   ▷   Cloud Native                                                 2 / 17
+Netflix
+
+
+
+
+                                  ,
+
+
+
+
+Cloud Native   ▷   Cloud Native       3 / 17
+Anatomy of a Data Center
+
+
+
+
+   Figure 1: Data center machinery and layout. See “Designs, Lessons, and Advice for Building
+                             Large Distributed Systems for details.
+Cloud Native   ▷   Cloud Native                                                             4 / 17
+Anatomy of a Data Center
+
+
+
+
+                                  Figure 2: Detailed Cluster Architecture
+
+Cloud Native   ▷   Cloud Native                                             5 / 17
+Reliability
+
+
+
+  Things will crash/fail
+  • Assume you could start with super reliable servers (MTBF of 30 years)
+  • Build computing system with 10 thousand of those
+  • Watch one fail per day
+  • Fault-tolerant software is crucial
+
+  Typical yearly flakiness metrics
+  • 1-5% of your disk drives will die
+  • Servers will crash at least twice (2-4% failure rate)
+  • Networking hardware will also fail
+
+
+
+Cloud Native   ▷   Cloud Native                                             6 / 17
+AWS Redundancy Abstractions
+
+
+
+
+    Figure 3: AWS partitions the services it offers into regions and availability zones. Regions
+   map to geographic areas, and AZs provide further redundancy and isolation within a single
+                                               region.
+Cloud Native   ▷   Cloud Native                                                                7 / 17
+AWS Hypothetical Deployment
+
+
+
+
+    Figure 4: Applications deployed onto AWS may be deployed into a single AZ (IMDb), or in
+       multiple AZs (Nest) but only a single region, or in multiple AZs and multiple regions
+                        (Netflix). This provides different resiliency profiles.
+Cloud Native   ▷   Cloud Native                                                                8 / 17
+AWS Hypothetical Deployment
+
+
+
+
+   Figure 5: If applications are properly architected and deployed, digital solutions can survive
+                          even a broad outage, such as of an entire region.
+Cloud Native   ▷   Cloud Native                                                                 9 / 17
+Modern Application
+Requirements
+Modern applications must meet user expectations that
+  traditional software architectures cannot satisfy
+Zero Downtime
+
+
+
+
+  Zero Downtime
+  • Release Frequency: Multiple releases per day in some cases
+  • Driver: Risk reduction through rapid feedback
+  • Challenge: Monolithic systems too slow to release
+  • Solution: New architectures enabling frequent, safe releases
+
+
+
+
+Cloud Native   ▷   Modern Application Requirements                 11 / 17
+Shortened Feedback Cycles
+
+
+
+
+  Shortened Feedback Cycles
+  • Release Frequency: Multiple releases per day in some cases
+  • Driver: Risk reduction through rapid feedback
+  • Challenge: Monolithic systems too slow to release
+  • Solution: New architectures enabling frequent, safe releases
+
+
+
+
+Cloud Native   ▷   Modern Application Requirements                 12 / 17
+Mobile and Multidevice Support
+
+
+
+
+  Mobile and Multidevice Support
+  • Milestone: April 2015 - Mobile usage exceeded desktop for first time
+  • Requirements: Support iOS, Android, desktop, and seamless transitions
+  • Challenge: Different usage patterns (e.g., frequent mobile app refreshes)
+  • Need: Core services backing multiple frontend devices with dynamic scaling
+
+
+
+
+Cloud Native   ▷   Modern Application Requirements                               13 / 17
+Connected Devices (IoT)
+
+
+
+
+  Connected Devices (IoT)
+  • Scale: Billions of connected devices
+  • Market: Home automation alone estimated at $53B by 2022
+  • Impact on Software:
+    ‣ Dramatically increased data volumes
+    ‣ Need for edge computing
+    ‣ Distributed infrastructure requirements
+
+
+
+
+Cloud Native   ▷   Modern Application Requirements            14 / 17
+Data-Driven Applications
+
+
+
+
+  Data-Driven Applications
+  • Challenge: Large, centralized databases incompatible with:
+    ‣ High data volumes
+    ‣ Distributed sources
+    ‣ Shortened release cycles
+  • Solution: Network of smaller, localized databases
+  • Requirement: Applications that learn and adapt using data
+
+
+
+
+Cloud Native   ▷   Modern Application Requirements               15 / 17
+Summary: Modern Application Requirements
+
+
+
+
+  Key Shifts in Software Architecture
+  • Zero downtime and rapid release cycles are now expected
+  • Mobile and multidevice support is essential for user engagement
+  • Connected devices (IoT) drive massive scale and distributed infrastructure
+  • Data-driven applications require new approaches to storage and learning
+
+
+
+
+Cloud Native   ▷   Modern Application Requirements                               16 / 17
+Summary: Cloud-Native Mindset
+
+
+
+
+  What Cloud-Native Enables
+  • Fast, safe deployments and continuous delivery
+  • Scalability to billions of users and devices
+  • Resilience through redundancy and distributed design
+  • Agility to adapt to changing user needs and technology trends
+  • The foundation for future innovation in software
+
+
+
+
+Cloud Native   ▷   Modern Application Requirements                  17 / 17
+

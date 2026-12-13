@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The lab sequence and what each proves</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Steps · Cloud Native Computing</p>
+    <h1>The lab sequence and what each proves</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="10-labs-path-title 10-labs-path-desc">
+<title id="10-labs-path-title">The lab sequence and what each proves</title>
+<desc id="10-labs-path-desc">Eight labs in order, from a Spring Boot service to configuration, Docker, Kubernetes, observability, CI/CD with GitOps and AWS.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<path d="M 236,104 L 268,104" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 464,104 L 496,104" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 692,104 L 724,104" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 822,152 L 822,216" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 724,264 L 692,264" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 496,264 L 464,264" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 268,264 L 236,264" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="40" y="56" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="40" y="56" width="196" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="228" y="74" fill="#1a2744" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">01</text>
+<text x="138" y="93.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Intro</text>
+<text x="138" y="112.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Spring Boot service</text>
+<text x="138" y="126.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">embedded server · Actuator</text>
+<rect x="268" y="56" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="268" y="56" width="196" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="456" y="74" fill="#1a2744" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">02</text>
+<text x="366" y="93.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Config</text>
+<text x="366" y="112.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">profiles · Config Server</text>
+<text x="366" y="126.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">precedence · refresh</text>
+<rect x="496" y="56" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="496" y="56" width="196" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="684" y="74" fill="#1a2744" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">03</text>
+<text x="594" y="93.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Docker intro</text>
+<text x="594" y="112.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">images · layers · cache</text>
+<text x="594" y="126.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">shared kernel · networks</text>
+<rect x="724" y="56" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="724" y="56" width="196" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="912" y="74" fill="#1a2744" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">04</text>
+<text x="822" y="93.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Docker + Spring</text>
+<text x="822" y="112.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">multi-stage · non-root</text>
+<text x="822" y="126.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">buildpacks · Compose</text>
+<rect x="724" y="216" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="724" y="216" width="196" height="96" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<text x="912" y="234" fill="#1b4f9c" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">05</text>
+<text x="822" y="253.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Kubernetes</text>
+<text x="822" y="272.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Deployment · Service</text>
+<text x="822" y="286.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">self-healing · probes</text>
+<rect x="496" y="216" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="496" y="216" width="196" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="684" y="234" fill="#1a2744" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">06</text>
+<text x="594" y="253.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Observability</text>
+<text x="594" y="272.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">LGTM on K8s</text>
+<text x="594" y="286.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">PromQL · LogQL · traces</text>
+<rect x="268" y="216" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="268" y="216" width="196" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="456" y="234" fill="#1a2744" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">07</text>
+<text x="366" y="253.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">CI/CD + GitOps</text>
+<text x="366" y="272.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Actions → GHCR → Argo</text>
+<text x="366" y="286.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Grype gate · self-heal</text>
+<rect x="40" y="216" width="196" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="40" y="216" width="196" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="228" y="234" fill="#1a2744" fill-opacity="0.55" font-size="10" font-weight="600" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="end">08</text>
+<text x="138" y="253.7" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">AWS labs</text>
+<text x="138" y="272.5" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">SQS · Lambda · ECS</text>
+<text x="138" y="286.3" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">decouple · serverless</text>
+<text x="40" y="344" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Each lab adds one layer to the same catalog-service: code → config → image → cluster → telemetry → automated delivery.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

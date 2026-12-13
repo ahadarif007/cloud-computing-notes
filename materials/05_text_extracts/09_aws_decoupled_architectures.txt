@@ -1,0 +1,617 @@
+--- slide1.xml ---
+1
+Building Decoupled Architectures 
+AWS Academy Cloud Architecting
+--- slide2.xml ---
+2
+Introduction
+Building Decoupled Architectures
+--- slide3.xml ---
+3
+Module objectives
+This module prepares you to do the following:
+Differentiate between tightly and loosely coupled architectures.
+Identify how Amazon Simple Queue Service (Amazon SQS) works and when to use it.
+Identify how Amazon Simple Notification Service (Amazon SNS) works and when to use it.
+Describe Amazon MQ.
+Decouple workloads by using Amazon SQS.
+--- slide4.xml ---
+4
+Module overview
+Presentation sections
+Decoupling your architecture
+Decoupling applications with Amazon SQS
+Decoupling applications with Amazon SNS
+Decoupling a hybrid application with Amazon MQ
+Knowledge checks
+10-question knowledge check
+Sample exam question
+--- slide5.xml ---
+5
+Hands-on lab in this module
+Guided lab
+Building Decoupled Applications by Using Amazon SQS
+--- slide6.xml ---
+6
+As a cloud architect designing application architectures:
+I need to address potential performance bottlenecks so that the architecture scales as traffic increases.
+I need to limit the impact of failures across the application so that one component's failure does not bring down the application. 
+I need to implement architectures in which changes can occur to one application component without affecting the other parts so that I can minimize downtime during maintenance.
+--- slide7.xml ---
+7
+Decoupling your architecture
+Building Decoupled Architectures
+--- slide8.xml ---
+8
+Tight coupling in a three-tier architecture
+Web client
+Web server on Amazon EC2
+Application server on Amazon EC2
+Database on Amazon RDS
+Application server on Amazon EC2
+All communication is synchronous (send or wait for a reply).
+The web server communicates directly with the app server.
+Challenge: Scaling out requires updates to code.
+Challenge: Failure on the  application server means a failure of the system.
+--- slide9.xml ---
+9
+Tight coupling increases the complexity of scaling
+Web client
+Route 53
+Web tier
+Web server instance 1
+Web server instance 2
+Web server instance 3
+Application tier
+Database tier
+Database on Amazon RDS instance
+Application server instance 1
+Application server instance 2
+Each new server requires multiple connections that must be updated in code.
+An application outage impacts all connected web servers.
+--- slide10.xml ---
+10
+Loose coupling between tiers
+Web client
+Route 53
+Web tier
+Web server instance 1
+Web server instance 2
+Web server instance 3
+New web server instance 
+Application server instance 1
+Application tier
+Application server instance 2
+Database tier
+Database on Amazon RDS instance
+1
+2
+Application Load Balancer 2 (ALB2)
+Application Load Balancer 1 (ALB1)
+Adding a new web server requires only two new connections.
+Automatically manage workloads and failover routing.
+--- slide11.xml ---
+11
+Tight coupling within an application
+Web tier
+Web server instance 1
+Web server instance 2
+Application Load Balancer 2 (ALB2)
+Application tier
+Application server instance
+Web application
+Process finance transactions.
+Transcode images.
+Perform calculations.
+Database tier
+Database on Amazon RDS instance
+Challenge: The failure of one function can bring down the entire application.
+--- slide12.xml ---
+12
+Loose coupling: Microservice architecture
+Web tier
+Web server instance 1
+Web server instance 2
+Application Load Balancer 2 (ALB2)
+Application tier
+Application server instance 1
+Finance microservice
+Transcoding microservice
+Application server instance 2
+Calculations microservice
+Transcoding microservice
+Application server instance 3
+Finance microservice
+Calculations microservice
+Finance microservice
+Database tier
+Database on Amazon RDS instance
+--- slide13.xml ---
+13
+Request offloading: Amazon SQS and Amazon SNS
+Application Load Balancer 2 (ALB2)
+Application tier
+Application server instance 1
+Finance microservice
+Transcoding microservice
+Application server instance 2
+Calculations microservice
+Transcoding microservice
+Application server instance 3
+Finance microservice
+Calculations microservice
+Finance microservice
+SQS queue
+Transcoding
+consumer app server instance
+SNS topic
+Email notification
+1
+2
+3
+--- slide14.xml ---
+14
+Loose coupling: Amazon MQ
+Corporate 
+data center
+Image producer application server
+AWS Cloud
+Amazon MQ broker
+Transcoding
+consumer application server instance
+Amazon EFS
+--- slide15.xml ---
+15
+Categories of solutions for loose coupling
+Loose coupling solves tight integration problems and can be achieved through both synchronous and asynchronous solutions.
+Synchronous
+Infrastructure level
+ELB
+Application level
+Microservice architecture
+Asynchronous
+Queue based
+Amazon SQS
+Topic based
+Amazon MQ
+Amazon SNS
+--- slide16.xml ---
+16
+Key takeaways: Decoupling your architecture
+Tightly coupled systems are difficult to scale and introduce bottlenecks and single points of failure.
+A loosely coupled architecture removes direct dependencies between related components and permits scalability and resiliency.
+Loose coupling solutions divide infrastructure layers or application functions and typically introduce an intermediary component between them. 
+Loose coupling solutions can be synchronous or asynchronous.
+ELB is an example of a synchronous solution.
+Amazon SQS, Amazon SNS, and Amazon MQ are examples of an asynchronous solution.  
+--- slide17.xml ---
+17
+Decoupling applications with Amazon SQS
+Building Decoupled Architectures
+--- slide18.xml ---
+18
+Point-to-point messaging
+You can decouple applications asynchronously by using point-to-point messaging.
+Using point-to-point messaging when the sending application sends a message to only one specific receiving application.
+The sending application is called a producer.
+The receiving application is called a consumer.
+Point-to-point messaging uses a message queue to decouple applications. 
+Producer
+Put message
+Message
+Message queue
+Pull mechanism
+Get message
+Consumer
+--- slide19.xml ---
+19
+Amazon Simple Queue Service (Amazon SQS)
+Amazon SQS
+Is a fully managed message queueing service
+Helps integrate and decouple distributed software systems and application components
+Provides highly available, secure, and durable message-queueing capabilities
+Provides an AWS Management Console interface and a web services API
+--- slide20.xml ---
+20
+Amazon SQS benefits
+Fully managed
+Avoid the need to manage messaging software or maintain infrastructure.
+Reliability
+Deliver large volumes of data without losing messages.
+Security
+Send sensitive data securely between applications.
+Scalability
+Scale elastically based on usage.
+--- slide21.xml ---
+21
+Amazon SQS basic components
+Message
+A message can be up to 256 KB in size.
+A message remains in a queue until it is explicitly deleted or exceeds the queue’s message retention period.
+Queue
+Amazon SQS offers two types of queues: standard and first-in-first-out (FIFO)
+You can configure queue parameters, including the following:
+Message retention period
+Visibility timeout
+Receive message wait time (short polling versus long polling)
+Dead-letter queue
+You can associate a dead-letter queue (DLQ) with any queue.
+A DLQ stores messages that cannot be consumed successfully. 
+--- slide22.xml ---
+22
+Decoupling example: Amazon SQS
+Producer application tier
+Instance 1
+Order capture application
+Instance 2
+Order capture application
+Instance 3
+Order capture application
+Amazon SQS
+Customer order queue
+Dead-letter queue
+Consumer application tier
+Instance 4
+Order fulfillment application
+Instance 5
+Order fulfillment application
+Messages
+Messages
+ALB 
+(Application tier)
+--- slide23.xml ---
+23
+Queue types
+Standard queue
+At-least-once delivery
+Best-effort ordering
+Nearly unlimited throughput
+3
+2
+1
+Standard queue
+2
+3
+1
+3
+Messages
+Messages
+FIFO queue
+FIFO delivery
+Exactly once processing
+High throughput
+3
+2
+1
+FIFO queue
+3
+2
+1
+Messages
+Messages
+--- slide24.xml ---
+24
+Queue configuration: Polling type
+Choose the right polling type.
+Short polling
+Receive message wait time = 0
+Consumer
+Queue
+Long polling
+Receive message wait time &gt; 0
+Consumer
+Queue
+--- slide25.xml ---
+25
+Queue configuration: Message visibility
+Tune your visibility timeout.
+Consumer instances
+1
+1
+  Queue
+1
+2
+3
+3
+2
+--- slide26.xml ---
+26
+How SQS message queueing works
+1
+Producer
+Send message
+Queue
+SQS queue servers and messages
+Consumer
+2
+Producer
+Queue
+SQS queue servers and messages
+Consumer
+Receive message
+0
+5
+40
+Visibility timeout clock
+3
+Producer
+Queue
+SQS queue servers
+Consumer
+Delete message
+0
+25
+40
+Visibility timeout clock
+--- slide27.xml ---
+27
+Amazon SQS use cases
+Work queues
+Decouple components of a distributed application that process the same amount of work at a different rate. 
+Buffering and batch operations
+Provide a buffer against traffic spikes or batch work for processing at a later time.
+Request offloading
+Queue requests to move slow operations off of interactive request paths.
+Trigger Amazon EC2 Auto Scaling 
+Use SQS queues to help determine the load on an application and invoke scaling actions.
+--- slide28.xml ---
+28
+Key takeaways: Decoupling applications with Amazon SQS
+Amazon SQS is a fully managed message-queuing service that you can use to decouple application components so that they run independently.
+Amazon SQS supports standard and FIFO queues.
+Messages that cannot be processed can be sent to a dead-letter queue.
+Long polling helps reduce the cost of using Amazon SQS by reducing the number of empty responses to a consumer’s receive message request.
+A producer sends a message to a queue. A consumer processes and deletes the message during the visibility timeout period.
+--- slide29.xml ---
+29
+Guided lab: Building Decoupled Applications by Using Amazon SQS (Amazon SQS lab)
+--- slide30.xml ---
+30
+Amazon SQS lab tasks
+In this lab, you will perform the following main tasks: 
+Create and configure an SQS queue.
+Use the queue in an application designed with decoupled functions.
+--- slide31.xml ---
+31
+Debrief: Amazon SQS lab
+How did you configure the SNS topic to send messages to the desired locations?
+How did you configure Amazon S3 to notify Amazon SNS when a new image is uploaded?
+--- slide32.xml ---
+32
+Decoupling applications with Amazon SNS
+Building Decoupled Architectures
+--- slide33.xml ---
+33
+Publish/subscribe messaging
+You can decouple applications asynchronously by using publish/subscribe (pub/sub) messaging.
+Use pub/sub messaging when the sending application sends a message to multiple receiving applications and has little or no knowledge about the receiving applications.
+The sending application is called a publisher.
+The receiving application is called a subscriber.
+Pub/sub messaging uses a topic to decouple applications. 
+Publisher
+Publish message
+Message
+Topic
+Push mechanism
+Subscriber 1
+Subscriber 2
+Subscriber 3
+1
+2
+3
+Message
+Message
+--- slide34.xml ---
+34
+Amazon Simple Notification Service (Amazon SNS)
+Amazon SNS
+Is a fully managed pub/sub messaging service
+Helps decouple applications through notifications
+Provides highly scalable, secure, and cost-effective notification capabilities
+Provides an AWS Management Console interface and a web services API
+--- slide35.xml ---
+35
+Types of subscribers
+Email destination
+Mobile text messaging destination
+Mobile push notifications endpoint
+HTTP or HTTPS endpoint
+AWS Lambda function
+SQS queue
+Amazon Kinesis Data Firehose delivery stream
+Publisher
+Message
+Topic
+Message
+Subscriber 2
+Message
+Subscriber 1
+Message
+Subscriber 3
+--- slide36.xml ---
+36
+Amazon SNS use cases
+Application and system alert notification
+Email and text message notification
+Mobile push notification 
+--- slide37.xml ---
+37
+Decoupling example: Using Amazon SQS with Amazon SNS
+Mobile client
+Image
+Upload
+AWS Cloud
+S3 bucket for uploaded images
+Event notification
+Image uploaded
+notification topic
+Size for mobile queue
+Generate thumbnail queue
+Size for web queue
+Thumbnail application 
+Auto Scaling group
+Mobile sizing application
+Auto Scaling group
+Web sizing application
+Auto Scaling group
+S3 bucket for converted images
+1
+2
+3
+4
+5
+--- slide38.xml ---
+38
+Amazon SNS considerations
+Message publishing
+Single published message
+No recall options
+HTTP or HTTPS retry
+Message delivery
+Use a standard topic if the message delivery order does not matter.
+Use a FIFO topic if an exact message delivery order is required.
+Customize the delivery policy of an HTTP or HTTPS endpoint to control the retry behavior.
+--- slide39.xml ---
+39
+Amazon SNS and Amazon SQS comparison
+Amazon SNS
+Amazon SQS
+Messaging Model
+Publisher-Subscriber
+Producer-Consumer
+Distribution Model
+One to many
+One to one
+Delivery Mechanism
+Push (passive)
+Pull (active)
+Message Persistence
+No
+Yes
+--- slide40.xml ---
+40
+Key takeaways: Decoupling applications with Amazon SNS
+Amazon SNS is a web service that you can use to set up, operate, and send notifications from the cloud.
+Amazon SNS follows the pub/sub messaging paradigm.
+To use Amazon SNS, you create a topic, create subscribers for the topic, and publish messages to the topic.
+You can use topics to decouple message publishers from subscribers and fanout messages to multiple recipients at one time.
+AWS services can publish messages to an SNS topic to invoke event-driven computing and workflows.
+--- slide41.xml ---
+41
+Decoupling a hybrid application with Amazon MQ
+Building Decoupled Architectures
+--- slide42.xml ---
+42
+Amazon MQ
+Amazon MQ
+Is a fully managed message broker service
+Facilitates the setup, operation, and management of an Apache ActiveMQ or RabbitMQ message broker in the AWS Cloud
+Provides a queue- and topic-based solution for loosely coupling applications
+Enables software applications and components to communicate by using various programming languages, operating systems, and formal messaging protocols
+--- slide43.xml ---
+43
+Amazon MQ use case: Hybrid cloud environment
+Corporate data center
+Message producer
+Message
+AWS Cloud
+Availability Zone
+Amazon MQ
+broker
+Message consumer
+Amazon EBS
+Message
+Message
+Message
+--- slide44.xml ---
+44
+Choosing the right solution for decoupling
+Amazon SQS
+Amazon SNS
+Amazon MQ
+Applicability
+Cloud-centered applications
+Cloud-native applications
+Hybrid applications
+Message broker migration
+Messaging Model
+Producer-Consumer
+Publisher-Subscriber
+Producer-Consumer
+Publisher-Subscriber
+Programming API
+Amazon SQS API
+Amazon SNS API
+Industry standard message broker APIs
+Pricing Model
+Pay per request
+Pay per request
+Pay per hour 
+Pay per GB
+--- slide45.xml ---
+45
+Key takeaways: Decoupling a hybrid application with Amazon MQ
+Amazon MQ is a managed service that you can use to set up and operate Apache ActiveMQ and RabbitMQ message brokers in the cloud.
+Amazon MQ is compatible with open standard messaging APIs and protocols.
+You can use Amazon MQ to integrate on-premises and cloud environments in a loosely coupled manner.
+You can also use Amazon MQ to migrate your on-premises open source message brokers to the AWS Cloud.
+--- slide46.xml ---
+46
+Module wrap-up
+Building Decoupled Architectures
+--- slide47.xml ---
+47
+Module summary
+This module prepared you to do the following: 
+Differentiate between tightly and loosely coupled architectures.
+Identify how Amazon SQS works and when to use it.
+Identify how Amazon SNS works and when to use it.
+Describe Amazon MQ.
+Decouple workloads by using Amazon SQS.
+--- slide48.xml ---
+48
+Considerations for the café
+Discuss how you as a cloud architect might advise the café based on the key cloud architect concerns presented at the start of this module.
+--- slide49.xml ---
+49
+Module knowledge check
+The knowledge check is delivered online within your course.
+The knowledge check includes 10 questions based on material presented on the slides and in the slide notes.
+You can retake the knowledge check as many times as you like.
+--- slide50.xml ---
+50
+Sample exam question
+A company must perform asynchronous processing and implement Amazon Simple Queue Service (Amazon SQS) as part of a decoupled architecture. The company wants to ensure that the number of empty responses from polling requests is kept to a minimum.
+What should a solutions architect do to ensure that empty responses are reduced?
+Identify the key words and phrases before continuing.
+The following are the key words and phrases:
+SQS queue
+Empty responses kept to a minimum
+--- slide51.xml ---
+51
+Sample exam question: Response choices
+A company must perform asynchronous processing and implement Amazon Simple Queue Service (Amazon SQS) as part of a decoupled architecture. The company wants to ensure that the number of empty responses from polling requests is kept to a minimum.
+What should a solutions architect do to ensure that empty responses are reduced?
+Choice
+Response
+A
+Increase the maximum message retention period for the queue.
+B
+Increase the maximum receives for the redrive policy for the queue.
+C
+Increase the default visibility timeout for the queue.
+D
+Increase the receive message wait time for the queue.
+--- slide52.xml ---
+52
+Sample exam question: Answer
+The answer is D. 
+Choice
+Response
+D
+Increase the receive message wait time for the queue
+--- slide53.xml ---
+53
+Thank you
+Corrections, feedback, or other questions?
+Contact us at https://support.aws.amazon.com/#/contacts/aws-academy.

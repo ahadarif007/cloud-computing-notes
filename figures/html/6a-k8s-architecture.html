@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubernetes cluster architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Cloud Native Computing</p>
+    <h1>Kubernetes cluster architecture</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="6a-k8s-architecture-title 6a-k8s-architecture-desc">
+<title id="6a-k8s-architecture-title">Kubernetes cluster architecture</title>
+<desc id="6a-k8s-architecture-desc">Control plane components around the API server, with etcd as the store and worker nodes running kubelet, kube-proxy and Pods.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<rect x="200" y="40" width="400" height="336" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
+<rect x="212" y="34" width="93" height="12" rx="2" fill="#f4f7fb"/>
+<text x="218" y="43" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">CONTROL PLANE</text>
+<rect x="640" y="40" width="280" height="336" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
+<rect x="652" y="34" width="87" height="12" rx="2" fill="#f4f7fb"/>
+<text x="658" y="43" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">WORKER NODES</text>
+<path d="M 168,200 L 232,200" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 316,120 L 316,168" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 316,280 L 316,232" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 400,184 L 500,184 Q 508,184 508,176 L 508,120" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 400,200 L 616,200 Q 624,200 624,192 L 624,140 Q 624,132 632,132 L 656,132" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 400,216 L 604,216 Q 612,216 612,224 L 612,300 Q 612,308 620,308 L 656,308" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="184.0" y="180.0" width="32" height="12" rx="2" fill="#f4f7fb"/>
+<text x="200" y="189.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REST</text>
+<rect x="324.0" y="138.0" width="76" height="12" rx="2" fill="#f4f7fb"/>
+<text x="362" y="147.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WATCH + BIND</text>
+<rect x="324.0" y="250.0" width="70" height="12" rx="2" fill="#f4f7fb"/>
+<text x="359" y="259.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WATCH + FIX</text>
+<rect x="516.0" y="146.0" width="76" height="12" rx="2" fill="#f4f7fb"/>
+<text x="554" y="155.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READ / WRITE</text>
+<rect x="460.0" y="224.0" width="92" height="12" rx="2" fill="#f4f7fb"/>
+<text x="506" y="233.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PODSPECS/STATUS</text>
+<rect x="40" y="168" width="128" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="40" y="168" width="128" height="64" rx="6" fill="rgba(61,79,114,0.10)" stroke="#4a6285" stroke-width="1"/>
+<rect x="48" y="175" width="39" height="12" rx="2" fill="none" stroke="#4a6285" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="67.7" y="184" fill="#4a6285" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT</text>
+<text x="104" y="205.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">kubectl</text>
+<text x="104" y="224.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">CI · Argo CD</text>
+<rect x="232" y="168" width="168" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="232" y="168" width="168" height="64" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<rect x="240" y="175" width="28" height="12" rx="2" fill="none" stroke="#1b4f9c" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="254.0" y="184" fill="#1b4f9c" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HUB</text>
+<text x="316" y="205.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">kube-apiserver</text>
+<text x="316" y="224.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">REST · authN/authZ</text>
+<rect x="232" y="64" width="168" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="232" y="64" width="168" height="56" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="316" y="88.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">kube-scheduler</text>
+<text x="316" y="107.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">picks a node for new Pods</text>
+<rect x="232" y="280" width="168" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="232" y="280" width="168" height="56" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="316" y="304.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">controller-manager</text>
+<text x="316" y="323.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">reconcile loops</text>
+<rect x="440" y="64" width="136" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="440" y="64" width="136" height="56" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="508" y="89.0" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">etcd</text>
+<text x="508" y="107.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">cluster state (key-value)</text>
+<rect x="656" y="64" width="248" height="136" rx="6" fill="#f4f7fb"/>
+<rect x="656" y="64" width="248" height="136" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="664" y="71" width="30" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="678.8" y="80" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NODE</text>
+<text x="670" y="122.2" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Worker node 1</text>
+<text x="670" y="141.0" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">kubelet: starts Pods, runs probes</text>
+<text x="670" y="156.2" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">kube-proxy: Service routing</text>
+<text x="670" y="171.5" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">containerd: runs containers</text>
+<rect x="656" y="240" width="248" height="136" rx="6" fill="#f4f7fb"/>
+<rect x="656" y="240" width="248" height="136" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="664" y="247" width="30" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="678.8" y="256" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NODE</text>
+<text x="670" y="298.2" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Worker node 2</text>
+<text x="670" y="317.0" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">kubelet: starts Pods, runs probes</text>
+<text x="670" y="332.2" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">kube-proxy: Service routing</text>
+<text x="670" y="347.5" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">containerd: runs containers</text>
+<text x="40" y="404" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Everything talks through the API server · only the API server talks to etcd · controllers keep actual = desired.</text>
+<line x1="40" y1="424" x2="920" y2="424" stroke="rgba(26,39,68,0.12)" stroke-width="0.8"/>
+<text x="40" y="442" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="433" width="14" height="10" rx="2" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<text x="124" y="441.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Single entry point</text>
+<rect x="245.2" y="433" width="14" height="10" rx="2" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="265.2" y="441.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Component</text>
+<rect x="337.79999999999995" y="433" width="14" height="10" rx="2" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="357.8" y="441.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">State store</text>
+<rect x="441.19999999999993" y="433" width="14" height="10" rx="2" fill="rgba(61,79,114,0.10)" stroke="#4a6285" stroke-width="1"/>
+<text x="461.2" y="441.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Client</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

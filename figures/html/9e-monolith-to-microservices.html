@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breaking a monolith into microservices</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture delta · Cloud Native Computing</p>
+    <h1>Breaking a monolith into microservices</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="9e-monolith-to-microservices-title 9e-monolith-to-microservices-desc">
+<title id="9e-monolith-to-microservices-title">Breaking a monolith into microservices</title>
+<desc id="9e-monolith-to-microservices-desc">A single Node.js application and database compared with users, threads and posts services behind an Application Load Balancer on ECS.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<rect x="40" y="48" width="400" height="344" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
+<rect x="52" y="42" width="118" height="12" rx="2" fill="#f4f7fb"/>
+<text x="58" y="51" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">BEFORE · MONOLITH</text>
+<rect x="480" y="48" width="440" height="344" rx="8" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="0.9"/>
+<rect x="492" y="42" width="187" height="12" rx="2" fill="#f4f7fb"/>
+<text x="498" y="51" fill="#1b4f9c" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">AFTER · MICROSERVICES ON ECS</text>
+<path d="M 240,120 L 240,160" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 240,272 L 240,312" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 700,120 L 700,152" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 660,208 L 660,232 Q 660,240 652,240 L 572,240 Q 564,240 564,248 L 564,272" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 700,208 L 700,272" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 740,208 L 740,232 Q 740,240 748,240 L 828,240 Q 836,240 836,248 L 836,272" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="176" y="72" width="128" height="48" rx="6" fill="#f4f7fb"/>
+<rect x="176" y="72" width="128" height="48" rx="6" fill="rgba(26,39,68,0.03)" stroke="rgba(26,39,68,0.30)" stroke-width="1"/>
+<text x="240" y="100.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Users</text>
+<rect x="72" y="160" width="336" height="112" rx="6" fill="#f4f7fb"/>
+<rect x="72" y="160" width="336" height="112" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="80" y="167" width="49" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="104.6" y="176" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MONOLITH</text>
+<text x="240" y="206.5" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Node.js message board</text>
+<text x="240" y="225.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">one codebase · one deploy</text>
+<text x="240" y="239.9" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">users + threads + posts together</text>
+<text x="240" y="255.1" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">scale or fail as one unit</text>
+<rect x="160" y="312" width="160" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="312" width="160" height="56" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="240" y="344.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">One database</text>
+<rect x="636" y="72" width="128" height="48" rx="6" fill="#f4f7fb"/>
+<rect x="636" y="72" width="128" height="48" rx="6" fill="rgba(26,39,68,0.03)" stroke="rgba(26,39,68,0.30)" stroke-width="1"/>
+<text x="700" y="100.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Users</text>
+<rect x="620" y="152" width="160" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="620" y="152" width="160" height="56" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<text x="700" y="176.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">ALB</text>
+<text x="700" y="195.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">path-based routing</text>
+<rect x="500" y="272" width="128" height="72" rx="6" fill="#f4f7fb"/>
+<rect x="500" y="272" width="128" height="72" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="508" y="279" width="44" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="530.1" y="288" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ECS SVC</text>
+<text x="564" y="313.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">users</text>
+<text x="564" y="332.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">/api/users</text>
+<rect x="636" y="272" width="128" height="72" rx="6" fill="#f4f7fb"/>
+<rect x="636" y="272" width="128" height="72" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="644" y="279" width="44" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="666.1" y="288" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ECS SVC</text>
+<text x="700" y="313.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">threads</text>
+<text x="700" y="332.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">/api/threads</text>
+<rect x="772" y="272" width="128" height="72" rx="6" fill="#f4f7fb"/>
+<rect x="772" y="272" width="128" height="72" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="780" y="279" width="44" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="802.1" y="288" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ECS SVC</text>
+<text x="836" y="313.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">posts</text>
+<text x="836" y="332.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">/api/posts</text>
+<text x="700" y="372" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">each service: own code, data, scaling and deploys</text>
+<text x="40" y="424" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Microservice traits: autonomous + specialised. Trade-off: more moving parts (network calls, retries, monitoring).</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,517 @@
+Containers with Docker
+
+
+
+John French
+ATU Galway
+Container Networking
+The Problem with Isolated Containers
+
+
+
+
+                                                    Containers are isolated by default
+       Without networking, containers cannot:
+       • Communicate with each other
+       • Reach the external world
+       • Be accessed from the host
+
+   Docker networking abstracts away the complexity of container communication
+
+
+
+
+Containers with Docker   ▷   Container Networking                                        2 / 33
+Network Namespaces
+
+
+
+   # Each container gets its own network namespace
+   docker run -dit --name c1 alpine sh
+   docker run -dit --name c2 alpine sh
+
+   # Containers are isolated from each other
+   docker exec c1 ip addr
+   #       inet 172.17.0.7/16 brd 172.17.255.255 scope global eth0
+   docker exec c2 ip addr
+   #       inet 172.17.0.8/16 brd 172.17.255.255 scope global eth0
+   # Host has its own namespace
+   ip addr                    # Host's network
+
+
+
+
+Containers with Docker   ▷   Container Networking                    3 / 33
+Network Namespaces
+
+
+
+
+   Each container gets its own network namespace
+   Key Benefits:
+   • Isolation: Containers can’t interfere with each other’s networking
+   • Security: One compromised container can’t access another’s network traffic
+   • Flexibility: Each container can have identical internal port configurations without
+     conflicts
+   • Portability: Containers have consistent internal networking regardless of host
+
+
+
+
+Containers with Docker   ▷   Container Networking                                          4 / 33
+Network Drivers Overview
+
+
+
+   Docker provides several network drivers for different use cases:
+
+     Driver              Use Case                                                Scope
+     bridge              Default; containers on single host                      Single host
+     host                Remove network isolation; container uses host network   Single host
+     none                Disable networking completely                           Single host
+     overlay             Multi-host networking for Swarm/Kubernetes              Multi-host
+     macvlan             Assign MAC address; appear as physical device           Single host
+
+
+
+
+Containers with Docker    ▷   Container Networking                                             5 / 33
+Default Networks
+
+
+
+
+                             Default networks available with every Docker installation
+                                          jfrench@A-1C18TQ2:~$ docker network ls
+                                          NETWORK ID     NAME     DRIVER    SCOPE
+                                          78e5770a1415   bridge   bridge    local
+                                          183f0d2d7621   host     host      local
+                                          31fc89cb083a   none     null      local
+
+
+
+
+Containers with Docker   ▷    Container Networking                                       6 / 33
+Bridge Network
+
+
+   • A bridge network in Docker is a software-defined network that enables communication
+     between containers running on the same host.
+   • Creates a virtual network interface (bridge) on the Docker host that acts as a software
+     switch, allowing containers to communicate with each other and access external networks.
+   Container 1 (172.17.0.2) ┐
+                            ├── Docker Bridge ── Host Network ── Internet
+   Container 2 (172.17.0.3) ┘
+
+   Automatic Setup
+   • Created when Docker Engine starts
+   • Containers without --network flag connect here
+   • Access to external network services via masquerading
+
+
+Containers with Docker   ▷   Container Networking                                               7 / 33
+Masquerading
+
+
+
+
+   Masquerading is a networking technique where:
+   • Docker host acts as a gateway/router for containers
+   • Container traffic to external networks gets “masked” to appear as if it’s coming from the
+     host
+   • External servers see requests coming from the host’s IP, not the container’s internal IP
+
+
+
+
+Containers with Docker   ▷   Container Networking                                                8 / 33
+Masquerading
+
+
+
+
+   Container (172.17.0.2) → Docker Bridge → Host (192.168.1.100) → Internet
+                                       ↑
+                                 Masquerading happens here
+
+
+
+
+Containers with Docker   ▷   Container Networking                             9 / 33
+Masquerading
+
+
+
+
+   Why Masquerading is needed:
+   • Container IPs are private (172.17.x.x) and not routable on external networks
+   • External servers wouldn’t know how to respond to private container IPs
+   • Host IP is routable and known to external networks
+   • Containers appear as the host to the outside world
+
+
+
+
+Containers with Docker   ▷   Container Networking                                   10 / 33
+Bridge Network
+
+
+
+
+                                                    Figure 1: Bridge network structure
+Containers with Docker   ▷   Container Networking                                        11 / 33
+Limitations of Default Bridge
+
+
+
+
+   Problems                                         Solution
+   1. No automatic DNS resolution                   • User-defined bridge networks solve default
+   2. Containers must use IP addresses                bridge limitations:
+   3. IP addresses can change on restart
+   4. All containers on same network                # Create a custom bridge network
+                                                    docker network create my-app-net
+   5. Port conflicts possible
+
+
+
+
+Containers with Docker   ▷   Container Networking                                              12 / 33
+User-Defined Networks
+
+
+   Benefits of Custom Networks:
+   • Separate groups of containers
+   • Controlled access between groups
+   • Communication via IP addresses or container names
+   • Better isolation and organization
+
+   Creating and Using:
+   # Create a custom network
+   $ docker network create -d bridge my-net
+
+   # Run container in custom network
+   $ docker run --network=my-net -it busybox
+
+
+Containers with Docker   ▷   Container Networking        13 / 33
+Connecting Containers
+
+
+
+   # Run containers on custom network
+   docker run -d --name db --network my-app-net     postgres
+
+   docker run -d --name app --network my-app-net     myapp:latest
+
+   Containers now connected to custom bridge network my-app-net
+   # Or connect existing container
+   docker network connect my-app-net existing-container
+
+   # Disconnect from network
+   docker network disconnect my-app-net existing-container
+
+
+
+
+Containers with Docker   ▷   Container Networking                   14 / 33
+Automatic DNS Resolution
+
+
+
+
+   Built-in Service Discovery                       Also supports network aliases
+
+   Containers can reach each other by name:         docker run -d \
+                                                      --name db \
+   # In app container                                 --network my-app-net \
+   ping db                                            --network-alias database \
+   curl http://api:3000                               --network-alias postgres \
+   psql -h db -U postgres                             postgres
+
+   Container names = hostnames                      Reachable as: db, database, postgres
+
+
+
+
+Containers with Docker   ▷   Container Networking                                          15 / 33
+Benefits of Custom Bridge Networks
+
+
+
+
+           Automatic DNS resolution between containers
+           Better isolation from other containers
+           On-the-fly attachment/detachment to running containers
+           Configurable network settings
+           Containers share environment variables and volumes
+
+
+
+
+Containers with Docker   ▷   Container Networking                   16 / 33
+Port Publishing
+
+   Port Publishing exposes container ports to the host:
+   • Creates a pathway from the host machine to the container’s internal ports
+   • Allows external traffic to reach services running inside containers
+                                      # Publish port 80 to **random** host port
+                                      docker run -d -P nginx
+
+                                      # Publish port 80 to host port 8080
+                                      docker run -d -p 8080:80 nginx
+
+                                      # Publish to specific interface
+                                      docker run -d -p 127.0.0.1:8080:80 nginx
+
+                                      # Publish multiple ports
+                                      docker run -d -p 8080:80 -p 8443:443 nginx
+
+   Format: [HOST_IP:]HOST_PORT:CONTAINER_PORT[/PROTOCOL]
+Containers with Docker   ▷   Container Networking                                  17 / 33
+Network Isolation
+Multiple Networks for Separation
+
+
+
+   Create security boundaries with multiple networks:
+   # Frontend network (public-facing)
+   docker network create frontend
+
+   # Backend network (internal only)
+   docker network create backend
+
+   # Database network (most restricted)
+   docker network create database
+
+   Containers can only communicate within their network(s)
+
+
+
+Containers with Docker   ▷   Network Isolation               19 / 33
+Multi-Network Example
+
+
+
+
+   # Web server on frontend only
+   docker run -d --name web --network frontend -p 80:80 nginx
+
+   # API server on both networks
+   docker run -d --name api --network frontend myapi:latest
+   docker network connect backend api
+
+   # Database on backend only
+   docker run -d --name db --network backend postgres
+
+
+
+
+Containers with Docker   ▷   Network Isolation                  20 / 33
+Network Isolation Architecture
+
+
+
+                                  Internet
+                                     ↓
+                                  [web:80] ────────→ frontend network
+                                     ↓
+                                  [api] ────────────→ frontend + backend networks
+                                     ↓
+                                  [db] ─────────────→ backend network only
+
+                                          •            Web can talk to API ✓
+                                          •            API can talk to DB ✓
+                                          •          Web cannot talk to DB ✗
+                                          • Internet cannot reach API or DB directly ✗
+
+
+Containers with Docker   ▷   Network Isolation                                           21 / 33
+Security Through Isolation
+
+
+
+
+   Why multiple networks?
+   • Principle of least privilege - containers only access what they need
+   • Defense in depth - compromise of frontend doesn’t expose backend
+   • Compliance - separate sensitive data networks
+   • Clear architecture - explicit communication paths
+
+
+
+
+Containers with Docker   ▷   Network Isolation                              22 / 33
+Other Network Drivers
+Host Network
+
+
+
+
+   Remove network isolation - container uses host network stack:
+   docker run -d --network host nginx
+
+                                                     Disadvantages
+   Advantages
+                                                     • No network isolation
+   • Best network performance
+                                                     • Port conflicts possible
+   • No port mapping needed
+                                                     • Less portable
+   • Access host services directly
+                                                     • Security implications
+   Use case: Performance-critical applications, monitoring tools
+
+
+
+Containers with Docker   ▷   Other Network Drivers                               24 / 33
+None Network
+
+
+
+   Completely disable networking:
+   docker run -d --network none alpine
+
+   • Container has only loopback interface
+   • Cannot communicate with anything
+   • Maximum isolation
+   Use cases:
+   • Running batch jobs that don’t need network
+   • Building images securely
+   • Testing isolated components
+
+
+
+Containers with Docker   ▷   Other Network Drivers   25 / 33
+Container Network
+
+
+
+
+   Connect to another container’s network namespace:
+   # Start first container
+   docker run -d --name web nginx
+
+   # Share web's network namespace
+   docker run -it --network container:web alpine
+
+   • Both containers share same IP address
+   • Reach each other via localhost
+   • Used in Pod pattern (like Kubernetes)
+
+
+
+Containers with Docker   ▷   Other Network Drivers     26 / 33
+Volumes and Mount Points
+Why Use Volumes?
+
+
+
+   Container filesystems are ephemeral by default:
+   Problems with container storage:
+   • Data lost when container is removed
+   • Difficult to share data between containers
+   • Performance overhead for some workloads
+   Solutions:
+   • Volumes: managed by Docker
+   • Bind mounts: direct host filesystem mapping
+   • tmpfs mounts: stored in host memory
+
+
+
+Containers with Docker   ▷   Volumes and Mount Points   28 / 33
+Named Volumes
+
+
+
+
+   • Managed by docker
+   • data persists even if the container is removed.
+   • Imagine a web application running inside a Docker container, and you want to store user-
+     generated content, such as uploaded images or files. Using a named volume ensures this
+     data remains safe and available, even if you update the application or replace the container.
+   docker run -v postgres-data:/var/lib/postgresql/data postgres:15
+
+   Support data sharing between containers: attach same named volume to different
+   containers
+
+
+
+
+Containers with Docker   ▷   Volumes and Mount Points                                            29 / 33
+Host Bind Mounts
+
+
+
+
+   • directly mount a directory from the host machine into the container
+   • bidirectional data sharing
+   • tight coupling
+   docker run -v /host/path:/container/path nginx
+   # or
+   docker run --mount type=bind,src=/host/path,dst=/container/path nginx
+
+
+
+
+Containers with Docker   ▷   Volumes and Mount Points                      30 / 33
+Anonymous Volumes
+
+
+   • Anonymous volumes are created without a name.
+     ‣ Docker assigns them a random ID.
+   • They’re automatically created and typically removed when the container is deleted.
+     ‣ persist between restarts
+   • Useful for:
+     ‣ Performance optimization on Docker Desktop
+     ‣ Temporary per-container storage
+     ‣ Keeping container layers clean
+   # Create anonymous volume
+   docker run -d --name myapp -v /app/data nginx
+
+   # Multiple anonymous volumes
+   docker run -d --name myapp -v /app/logs -v /app/cache          nginx
+
+
+Containers with Docker   ▷   Volumes and Mount Points                                     31 / 33
+Volumes vs Bind Mounts
+
+
+
+                                                        Bind Mounts
+   Volumes                                              • Direct host path mapping
+   • Managed by Docker                                  • Full control over location
+   • Stored in Docker directory                         • Host path must exist
+   • Can be shared across containers                    • Useful for development
+   • Persist beyond container lifetime                  • Security considerations
+   • Backup/restore via Docker                          docker run -v /host/path:/container/
+                                                        path nginx
+   docker volume create mydata
+                                                        # or
+   docker run -v mydata:/app/data nginx
+                                                        docker run --mount type=bind,src=/
+                                                        host/path,dst=/container/path nginx
+
+
+
+Containers with Docker   ▷   Volumes and Mount Points                                          32 / 33
+Volume Management
+
+   Common volume operations:
+   # Create a volume
+   docker volume create myvolume
+
+   # List volumes
+   docker volume ls
+
+   # Inspect volume details
+   docker volume inspect myvolume
+
+   # Remove unused volumes
+   docker volume prune
+
+   # Remove specific volume
+   docker volume rm myvolume
+
+Containers with Docker   ▷   Volumes and Mount Points   33 / 33
+

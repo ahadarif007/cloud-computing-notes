@@ -1,0 +1,947 @@
+--- slide1.xml ---
+1
+Building Serverless Architectures and Microservices
+AWS Academy Cloud Architecting
+--- slide2.xml ---
+2
+Introduction
+Building Serverless Architectures and Microservices
+--- slide3.xml ---
+3
+Module objectives
+This module prepares you to do the following:
+Define serverless architectures.
+Identify the characteristics of microservices.
+Architect a serverless solution with AWS Lambda.
+Define how containers are used in Amazon Web Services (AWS).
+Describe the types of workflows that AWS Step Functions supports.
+Describe a common architecture for Amazon API Gateway.
+Use the AWS Well-Architected Framework principles when building serverless architectures.
+--- slide4.xml ---
+4
+Module overview
+Presentation sections
+Thinking serverless 
+Architecting serverless microservices
+Building serverless architectures with AWS Lambda
+Building microservice applications with AWS container services
+Orchestrating microservices with AWS Step Functions
+Extending serverless architectures with Amazon API Gateway
+Applying AWS Well-Architected Framework principles to microservices and serverless architectures
+Demos 
+Using AWS Lambda with Amazon S3 
+Running a Container
+Activity
+Decomposing a Monolithic Application with AWS API Gateway
+Knowledge checks
+10-question knowledge check
+Sample exam question
+--- slide5.xml ---
+5
+Hands-on labs in this module
+Guided labs
+Implementing a Serverless Architecture on AWS
+Breaking a Monolithic Node.js Application into Microservices (Optional)
+Challenge (Café) lab
+Implementing a Serverless Architecture for the Café 
+--- slide6.xml ---
+6
+As a cloud architect building microservices:
+I need to recognize when to choose AWS serverless architectures and which services to choose for each use case so that I can build a performance- and cost-optimized solution.
+I need to apply event-driven architectures with microservices so that I can build scalable and resilient microservice architectures.
+I need to know when to use workflow orchestrations so that my microservice architectures can handle workflow failures and require minimal manual intervention. 
+--- slide7.xml ---
+7
+As a cloud architect building microservices:
+I need to recognize when to choose AWS serverless architectures and which services to choose for each use case so that I can build a performance- and cost-optimized solution.
+I need to apply event-driven architectures with microservices so that I can build scalable and resilient microservice architectures.
+I need to know when to use workflow orchestrations so that my microservice architectures can handle workflow failures and require minimal manual intervention. 
+--- slide8.xml ---
+8
+Thinking serverless 	
+Building Serverless Architectures and Microservices
+--- slide9.xml ---
+9
+Web app three-tier design in a VPC
+--- slide10.xml ---
+10
+Benefits of AWS serverless
+No server management
+Pay-for-value services
+Continuous scaling
+Built-in high availability
+Suitable for event-driven and microservice architectures
+--- slide11.xml ---
+11
+AWS serverless services
+Compute
+AWS Lambda and Lambda@Edge
+AWS Fargate
+Authentication
+Amazon Cognito
+Web hosting
+AWS Amplify
+Content delivery
+Amazon CloudFront
+Application integration
+Amazon API 
+Gateway
+AWS AppSync
+Amazon Simple 
+Queue Service
+(Amazon SQS)
+Amazon Simple Notification Service
+(Amazon SNS) 
+Amazon 
+EventBridge
+AWS Step
+ Functions
+Data stores
+Amazon S3
+Amazon Elastic File System (Amazon EFS)
+Amazon 
+DynamoDB
+Amazon Neptune Serverless
+Amazon Aurora Serverless
+Amazon Redshift Serverless
+Amazon OpenSearch Serverless
+--- slide12.xml ---
+12
+Web app three-tier design using AWS serverless services
+--- slide13.xml ---
+13
+Key takeaways: Thinking Serverless
+AWS serverless services provide you the following benefits:
+No server management
+Pay-for-value services
+Continuous scaling
+Built-in fault tolerance
+Serverless services are suitable for event-driven and microservice architectures.
+--- slide14.xml ---
+14
+Architecting serverless microservices
+Building Serverless Architectures and Microservices
+--- slide15.xml ---
+15
+Characteristics of a microservice
+Autonomous
+Can be developed and deployed without affecting other microservices
+Scales independently 
+Does not share code with other microservices
+Communicates over well-defined APIs
+Specialized
+Performs a single business function solving a specific problem
+Is owned by a small development team that chooses development tools
+Is stateless 
+Has its own data store
+--- slide16.xml ---
+16
+Example: Breaking a monolithic application into microservices
+Monolithic application
+Microservice application
+Users
+Topics
+Messages
+User service
+Topic service
+Message service
+--- slide17.xml ---
+17
+Benefits of microservices
+ Team agility
+Reusable code
+Flexible scaling
+Technological freedom
+Resilience
+Simplified deployment
+--- slide18.xml ---
+18
+Microservice serverless patterns on AWS
+RESTful APIs
+Serverless data 
+store
+Containers
+Serverless data 
+store
+Streaming
+Amazon API Gateway
+AWS Lambda
+Amazon API Gateway
+Application Load 
+Balancer
+AWS Fargate
+Amazon Kinesis
+AWS Lambda
+Serverless data 
+store
+--- slide19.xml ---
+19
+Microservices in a web serverless three-tier architecture
+--- slide20.xml ---
+20
+Key takeaways: Architecting serverless microservices
+Microservice applications are composed of autonomous, specialized services. 
+Microservices have the following benefits:
+Team agility
+Reusable code
+Flexible scaling
+Technological freedom
+Resilience
+Simplified deployment
+Microservices can form part of a three-tier architecture operating in the app and data tiers.
+--- slide21.xml ---
+21
+Building serverless architectures with AWS Lambda
+Building Serverless Architectures and Microservices
+--- slide22.xml ---
+22
+Operational task comparison
+Operational tasks
+Server in a VPC
+Serverless
+Configure an instance
+Yes
+No
+Update operating system (OS)
+Yes
+No
+Install application platform
+Yes
+No
+Build and deploy apps
+Yes
+Yes
+Configure automatic scaling and load balancing
+Yes
+No
+Continuously secure and monitor instances
+Yes
+No
+Monitor and maintain apps
+Yes
+Yes
+--- slide23.xml ---
+23
+AWS Lambda
+Lambda
+AWS Lambda lets you run code functions without provisioning or managing servers.
+Lambda functions are configurable with runtime language, amount of memory, and timeout duration.
+A function has a maximum duration of 15 minutes.
+Functions can be deployed as .zip files or container images.
+--- slide24.xml ---
+24
+Lambda function location options
+In the AWS Lambda service 
+In an Amazon CloudFront regional edge cache 
+--- slide25.xml ---
+25
+Connecting a Lambda function to your VPC
+--- slide26.xml ---
+26
+Identifying Lambda serverless scenarios
+Synchronous processing
+Web apps
+Web services
+Microservices
+Machine learning inferences
+Asynchronous processing
+Scheduled events
+Queued messages
+Image or video transformation
+AWS service triggers
+Streaming processing
+Streaming applications
+--- slide27.xml ---
+27
+Invoking a synchronous Lambda function
+External API request using API Gateway 
+External API request using Lambda function URL
+--- slide28.xml ---
+28
+Invoking an asynchronous Lambda function
+AWS service trigger event
+Scheduled event
+--- slide29.xml ---
+29
+Lambda event source mappings for queues and streams
+--- slide30.xml ---
+30
+Python Lambda function handler 
+1 		import json
+2 		def lambda_handler(event, context):
+3		 		length=event['length’]
+4 		 width=event['width']
+5 		 area = calculate_area(length, width)
+6 		 data = {"area": area}
+7 		 return json.dumps(data)
+8 		def calculate_area(length, width):
+9 		 return length*width
+Line 2: Event object is a JSON document containing input data and invoking service data
+Line 2: Context object provides methods and properties about function runtime and invocation
+Line 7: json.dumps(data) returns result as a JSON document
+Lines 8 and 9: Business logic method
+--- slide31.xml ---
+31
+Lambda layers
+Without layers
+With layers
+--- slide32.xml ---
+32
+Demo: Using AWS Lambda with Amazon S3 
+This demonstration uses AWS Lambda and Amazon S3.
+In this demonstration, you will see how to do the following:
+Use AWS Lambda with Amazon S3 to upload an object.
+Create a thumbnail for the object. 
+--- slide33.xml ---
+33
+Key takeaways: Building serverless architectures with AWS Lambda
+AWS Lambda is a service to run code functions without provisioning or managing servers.
+A Lambda function can run inside a VPC owned by the AWS Lambda service or as Lambda@Edge in an Amazon CloudFront regional cache. 
+A Lambda function can be configured to connect to your VPC to access AWS services inside the VPC.
+A Lambda function can be invoked synchronously, asynchronously, and with event source mappings for queues and streams.
+Use Lambda layers to package code dependencies or custom runtimes to be re-used by all Lambda functions in the Region.
+--- slide34.xml ---
+34
+Guided lab: Implementing a Serverless Architecture on AWS (Lambda lab)
+--- slide35.xml ---
+35
+Lambda lab tasks:
+In this lab, you will do the following: 
+Implement a serverless architecture on AWS.
+Trigger Lambda functions from Amazon S3 and Amazon DynamoDB.
+Configure Amazon Simple Notification Service (Amazon SNS) to send notifications.
+Open your lab environment to start the lab and find additional details about the tasks that you will perform.
+--- slide36.xml ---
+36
+Debrief: Lambda lab
+When you created your Load-Inventory function, you gave the function a role. What does a role do for a function?
+In this lab, you created multiple Lambda functions. What is the benefit of using multiple functions rather than combining multiple tasks into a single function?
+--- slide37.xml ---
+37
+Building microservice applications with AWS container services
+Building Serverless Architectures and Microservices
+--- slide38.xml ---
+38
+Choosing containers over AWS Lambda functions
+Longer than 15 minutes
+If a service runs longer than 15 minutes, it isn’t suitable for Lambda functions.
+Memory intensive applications
+Workloads that use more than 10 GB of memory are not suitable for Lambda functions.
+Migrating legacy containers
+Containers can help migrate legacy applications running on-premises or on EC2 instances without refactoring or rearchitecting them.
+Cost
+Containers can be continuously run at a fixed cost. 
+The price to run a Lambda function increases with the number of invocations, duration, and memory allocated.
+--- slide39.xml ---
+39
+The benefit of containers
+Virtual machines
+Containers
+Host infrastructure
+Host operating system (OS)
+Container engine
+App 1 with dependencies
+App 2 with dependencies
+Container package
+--- slide40.xml ---
+40
+Container use cases
+Microservice applications
+Batch processing
+Scale machine learning (ML) models
+Standardize hybrid architecture applications
+Migrate applications to the cloud
+--- slide41.xml ---
+41
+Creating and deploying Docker containers 
+Container orchestration
+Dockerfile
+Container image
+Container repository
+Container image
+Deployed containers
+Compute platform
+Build
+Pull
+Upload
+--- slide42.xml ---
+42
+AWS container services
+Registry
+Amazon Elastic Container Registry (Amazon ECR)
+Orchestration
+Amazon Elastic Container Service (Amazon ECS)
+Amazon Elastic Kubernetes Service (Amazon EKS)
+Compute options
+Amazon Elastic Compute Cloud (Amazon EC2)
+AWS Fargate
+AWS Lambda
+--- slide43.xml ---
+43
+Benefits of AWS Fargate
+No cluster or server management
+No server provisioning or maintenance.
+No cluster packing optimization.
+Per second billing
+Only pay for what you use.
+Automatic scaling
+Dynamically scale tasks based on CPU, memory, or other metrics.
+Suitable for teams new to containers
+AWS Fargate usage doesn’t require comprehensive knowledge of container technology.
+--- slide44.xml ---
+44
+Deploying and invoking containers on Amazon ECS
+Amazon ECS cluster
+Amazon ECR registry
+Container 
+image 1
+Task definition 1
+Task 
+AWS Fargate
+Node 1
+Container 1
+Task definition 2
+Container 
+image 2
+Service 
+Node 2
+Container 2
+Amazon EC2
+Instance node
+Container 3
+Container 4
+Front-end application
+Application Load Balancer
+--- slide45.xml ---
+45
+Deploying and invoking containers on Amazon EKS
+Amazon EKS cluster
+Amazon ECR registry
+Container 
+image 1
+PodSpec
+AWS Fargate
+Node 1
+Pod 1
+Container 1
+Deployment and ReplicaSet
+Container 
+image 2
+Amazon EC2
+Instance node 2
+Pod 2
+Container 2
+Container 3
+Front-end application
+Application Load Balancer
+Service
+--- slide46.xml ---
+46
+Choosing between Amazon ECS and Amazon EKS
+Topic
+Amazon ECS
+Amazon EKS
+Complexity
+Simplifies cluster creation and maintenance
+Provides more control over cluster using a complex interface
+Scaling
+Automated scaling based on demand
+Manual configuration of autoscaling groups
+Toolset
+Amazon ECS toolset 
+Kubernetes toolset
+Team experience
+New to container cluster architecture
+Familiar with Kubernetes cluster architecture and control processes
+--- slide47.xml ---
+47
+Demo: Running a Container
+This demonstration uses Amazon Elastic Container Service.
+In this demonstration, you will see how to do the following:
+Run a sample application on an Amazon ECS cluster behind a load balancer.
+--- slide48.xml ---
+48
+Key takeaways: Building microservice applications with AWS container services
+Choose a container solution instead of Lambda functions when an application requires resources exceeding Lambda service limits.
+Amazon ECR provides a container image repository service.
+Amazon ECS is a container orchestration service with AWS toolkit.
+Amazon EKS is a container orchestration service with Kubernetes toolkit.
+AWS Fargate manages serverless cluster nodes and can be deployed in Amazon ECS and Amazon EKS clusters.
+--- slide49.xml ---
+49
+Orchestrating microservices with AWS Step Functions
+Building Serverless Architectures and Microservices
+--- slide50.xml ---
+50
+Challenges with microservice applications
+Dependencies
+Handling microservice dependencies
+Chaining microservices sequentially or in parallel 
+Error scenarios
+Handling retries after a timeout or error
+Microservice coordination
+Scaling an application
+Maintaining state for stateless microservices
+Passing data between microservices
+Monitoring and troubleshooting 
+--- slide51.xml ---
+51
+AWS Step Functions
+Step Functions
+Is a serverless orchestration service to manage workflows between multiple AWS services
+Has state machines (workflows) that contain a series of event-driven states (steps)
+Manages each workflow’s state, checkpoints, and restarts
+Provides error handling capability
+Can transfer data between states
+States can filter and manipulate data
+--- slide52.xml ---
+52
+Standard or Express Workflow types
+Topic
+Standard Workflows
+Express Workflows
+Duration
+Long-running 
+Short-running with no activities
+Run metrics
+Full history in the console
+Results in CloudWatch Logs
+Processing
+Asynchronous
+Synchronous and asynchronous
+Run model
+Exactly-once
+Synchronous: At-least-once
+Asynchronous: At-most-once
+State machine progress
+Persisted on every state transition
+No persisted state on every state transition
+Pricing
+Charged based on the number of state transitions
+Charged based on the number of requests for workflow and its duration
+--- slide53.xml ---
+53
+Step Functions use cases
+Microservice orchestrations
+Data processing
+Machine learning (ML)
+Security automation
+--- slide54.xml ---
+54
+Workflow state coordination
+Run tasks in sequence
+Task A
+Task B
+Task C
+Run tasks in parallel
+Task A
+Task B
+Task C
+Manage errors with try-catch-finally
+Task A
+try{…}
+catch{…}
+finally{…}
+Select task based on data
+?
+Task A
+Task B
+Task C
+Process data record tasks in parallel 
+Task A
+Task B
+Task C
+Task A
+Task B
+Task C
+Task A
+Task B
+Task C
+Retry failed tasks
+Task A
+--- slide55.xml ---
+55
+State machine state (step) types
+Work states
+Task: Integrates with AWS services
+Activity: Performs a task hosted anywhere
+Pass: Passes or filters input data to next state
+Wait: Delays workflow for a specified time
+State has wait for callback state option: Pauses workflow and waits for callback
+Transition states
+Choice: Adds conditions to control flow to next state
+Parallel: Adds branches of nested state machines inside a state machine
+Map: Separates workflow for each data record in data set that runs in parallel
+Stop states
+Success: Stops state machine and marks execution as successful 
+Fail: Stops state machine and marks execution as failed 
+State has the end parameter: Stops state machine
+--- slide56.xml ---
+56
+Defining a state machine with Amazon State Language
+{
+ "StartAt": "1 Task state",
+ "Comment": "Sample state machine",
+ "States": {
+ "1 Task state": {
+  "Type": "Task",
+  "Resource": "arn:aws:states:::lambda:invoke",
+  "Parameters": {
+  "FunctionName": "ALambdaFunction"
+  },
+  "Next": "2 Success state"
+  },
+"2 Success state": {
+  "Type": "Succeed"
+  },
+ }
+}
+“StartAt” specifies the first state to run
+States are a list of all the states in state machine 
+“1 Task state” is a work task state invoking a Lambda function
+Next is a pointer to next state to run
+“2 Success state” is a stop success state that ends the state machine
+--- slide57.xml ---
+57
+Example: Step Functions Standard Workflow state machine
+End
+Any stock to trade?
+Recommend stock trade
+Request human approval
+Human approval required?
+Trade stock transaction
+Yes
+No
+Start
+No
+No
+Trade successful
+Trade unsuccessful
+Was transaction successful?
+Approve or deny callback
+Email to approver
+Trade approved?
+Yes
+Trade not approved
+No
+Yes
+No recommendations
+Wait for callback token
+Yes
+--- slide58.xml ---
+58
+Key takeaways: Orchestrating microservice workflows with AWS Step Functions
+AWS Step Functions is a serverless orchestration service to manage workflows between multiple AWS services.
+A state machine (workflow) is a series of event-driven states (steps).
+A Step Functions state machine is a collection of states defined in the Amazon States Language. 
+States can be grouped into work, transition, and stop states.
+A task state can invoke an AWS service or request an activity hosted on any compute service with an HTTP connection.
+--- slide59.xml ---
+59
+Extending serverless architectures with Amazon API Gateway
+Building Serverless Architectures and Microservices
+--- slide60.xml ---
+60
+Benefits of APIs
+Standardize app communication
+Connect software apps written in different languages in a standardized way.
+Hide implementation complexity.
+Protect microservices
+Choose whether to require authorization.
+Check request formats. 
+Throttle the number of requests.
+Restrict resource access. 
+Monetize API and track statistics
+Track client usage for billing purposes.
+Supply usage statistics per client.
+--- slide61.xml ---
+61
+Amazon API Gateway
+API Gateway
+Provides ability to create, publish, and maintain REST, HTTP, and WebSocket APIs
+Configurable traffic management, authorization, and resource access control
+Provides access to AWS services and publicly accessible endpoints
+Hosts multiple versions and stages of an application’s API
+Establishes client usage plans to monetize and control APIs 
+Can cache common responses
+--- slide62.xml ---
+62
+Choosing an API type
+REST APIs
+Collection of routes and methods
+For apps that require API management features, such as usage plans, payload validation, private API endpoints, and resource policies
+Supports cross-origin resource sharing (CORS)
+Stateless
+HTTP APIs
+Collection of routes and methods
+For microservices
+Lower latency and lower cost than REST APIs
+Supports CORS
+Stateless
+WebSocket APIs
+Collection of WebSocket routes
+For real-time applications
+Establishes a session between client and backend services
+API management features are validate payload schema and data transformations
+Stateful
+--- slide63.xml ---
+63
+API Gateway backend integrations
+Region
+Amazon API Gateway
+Amazon Cognito
+Lambda function
+Amazon DynamoDB table
+Customer VPC
+Application Load Balancer
+Network Load Balancer
+AWS service
+Amazon SQS
+ queue
+Amazon KinesisData Streams
+Amazon EventBridge event
+AWS Step 
+Functions
+state machine
+VPC link using REST or HTTP API
+VPC links using HTTP API
+First-class HTTP API integrations
+Publicly routable HTTP endpoint
+--- slide64.xml ---
+64
+Activity: Decomposing a Monolithic Application with AWS API Gateway
+Choose the appropriate Amazon API Gateway API and AWS service or services to decompose an online shopping monolithic application into services. The following are the components of the monolithic shopping application: 
+Shopping cart
+Payments
+Delivery
+--- slide65.xml ---
+65
+Decomposing a monolithic application into microservices or workflows with API Gateway
+Monolithic application
+Service applications
+Shopping 
+cart
+Payment 
+Delivery 
+Shopping cart service
+Payment service
+Delivery service
+--- slide66.xml ---
+66
+Solution: Shopping cart microservice
+Amazon API 
+Gateway shopping website HTTP API
+Lambda shopping cart function
+Amazon DynamoDB 
+shopping cart table
+--- slide67.xml ---
+67
+Solution: Payment microservice
+Amazon API 
+Gateway shopping website HTTP API
+Customer VPC
+Application Load 
+Balancer
+EC2 instance nodes
+ECS Payment containers
+Banking API
+DynamoDB payment table
+--- slide68.xml ---
+68
+Solution: Delivery workflow service
+Amazon API 
+Gateway HTTP API
+AWS Step Functions Standard Workflow delivery state machine
+Request order delivery and wait for callback
+Start
+Delivery successful
+Order delivered?
+Send delivery confirmation
+Mark order as delivered
+End
+Delivery unsuccessful
+Send delivery cancelled
+Mark order as cancelled
+No
+Yes
+Inventory and Delivery application
+Callback
+Request payment refund
+--- slide69.xml ---
+69
+Key takeaways: Extending serverless architectures with Amazon API Gateway
+Amazon API Gateway provides the ability to create, publish, and maintain application APIs.
+It provides access to AWS services and publicly accessible endpoints.
+Use REST APIs when full API management and control are required.
+Use HTTP APIs when lower latency and lower cost than REST APIs are required.
+Use WebSocket APIs for real-time applications that require an active session.
+--- slide70.xml ---
+70
+Guided lab: Breaking a Monolithic Node.js Application into Microservices (Microservices lab)
+--- slide71.xml ---
+71
+Microservices lab tasks:
+In this lab, you will do the following: 
+Migrate a monolithic Node.js application to run in a Docker container.
+Refactor a Node.js application from a monolithic design to a microservices architecture.
+Deploy a containerized Node.js microservices application to Amazon ECS.
+Open your lab environment to start the lab and find additional details about the tasks that you will perform.
+--- slide72.xml ---
+72
+Debrief: Microservices lab
+How did you deploy the containerized monolithic application to an Amazon ECS runtime environment?
+What did you learn about task definitions in this lab?
+--- slide73.xml ---
+73
+Applying AWS Well-Architected Framework principles to microservices and serverless architectures
+Building Serverless Architectures and Microservices
+--- slide74.xml ---
+74
+AWS Well-Architected Serverless Applications Lens
+--- slide75.xml ---
+75
+Best practice approach: Failure management
+Best practices
+Use a dead-letter queue mechanism to retain, investigate, and retry failed transactions.
+Roll back failed transactions.
+--- slide76.xml ---
+76
+Best practice approach: Identity and access management
+Best practices
+Control access to your serverless API.
+Control access to your serverless application.
+--- slide77.xml ---
+77
+Best practice approach: Data protection
+Best practice
+Encrypt data in transit and at rest.
+Implement application security in your workload.
+--- slide78.xml ---
+78
+Best practice approach: Selection
+Best practice
+Optimize the performance of your serverless application.
+--- slide79.xml ---
+79
+Best practice approach: Cost-effective resources
+Best practice
+Optimize application cost.
+--- slide80.xml ---
+80
+Best practice approach: Optimizing over time
+Best practice
+Use direct AWS service integrations.
+--- slide81.xml ---
+81
+Key takeaways: Applying AWS Well-Architected Framework to serverless architecture
+Use a dead-letter queue mechanism to retain, investigate, and retry failed transactions.
+Roll back failed transactions.
+Control access to your serverless API.
+Control access to your serverless application.
+Encrypt data in transit and at rest.
+Implement application security in your workload.
+Optimize the performance of your serverless application.
+Optimize application cost.
+Use direct AWS service integrations where available.
+--- slide82.xml ---
+82
+Café lab: Implementing a Serverless Architecture for the Café (Serverless Café lab)
+--- slide83.xml ---
+83
+The evolving café architecture: version 7
+Architecture Version
+Business reason for update
+Technical requirements/ architecture update
+V1
+Static website for small business.
+Host the website on Amazon S3. 
+V2
+Add online ordering.
+Deploy web application and database on Amazon EC2.
+V3
+Reduce effort to maintain the database and secure its data.
+Separate web and database layers. Migrate database to Amazon RDS on a private subnet. 
+V4
+Enhance the security of the web application.
+Use Amazon VPC features to configure and secure public and private subnets.
+V5
+Ensure the website can handle an expected increase in traffic and remain highly available and resilient to failure.
+Add a load balancer, implement auto scaling on the EC2 instances and distribute compute and database instances across 2 availability zones.
+V6
+Consistently deploy, manage, and update café resources across Regions.
+Build a version-controlled CloudFormation template to deploy the network and application layers. Deploy the CloudFormation stack to another Region.
+V7
+Improve performance and reduce costs while supporting reporting requirements.
+Deploy Lambda functions that connect to the Amazon RDS database and generate a report based on a schedule. 
+--- slide84.xml ---
+84
+Serverless Café lab tasks
+In this lab, you will do the following: 
+Implement a serverless architecture to generate a daily sales report.
+Open your lab environment to start the lab and find additional details about the tasks that you will perform.
+--- slide85.xml ---
+85
+Debrief: Serverless Café lab
+When you created the DataExtractor Lambda function, how did you configure it to extract data from the Amazon RDS database?
+What did you do to configure the salesAnalysisReport function to run daily at a specified time?
+--- slide86.xml ---
+86
+Module wrap-up
+Building Serverless Architectures and Microservices
+--- slide87.xml ---
+87
+Module summary
+This module prepared you to do the following: 
+Define serverless architectures.
+Identify the characteristics of microservices.
+Architect a serverless solution with AWS Lambda.
+Define how containers are used in AWS.
+Describe the types of workflows that AWS Step Functions supports.
+Describe a common architecture for Amazon API Gateway.
+Use the AWS Well-Architected Framework principles when building serverless architectures.
+--- slide88.xml ---
+88
+Considerations for the café
+Discuss how the café lab in this module answered the key questions and decisions that were presented at the start of this module for the café business. 
+--- slide89.xml ---
+89
+Module knowledge check
+The knowledge check is delivered online within your course.
+The knowledge check includes 10 questions based on that material that was presented on the slides and in the slide notes.
+You can retake the knowledge check as many times as you like.
+--- slide90.xml ---
+90
+Sample exam question
+What is the most effective use of Amazon Elastic Container Service (Amazon ECS) when refactoring a monolithic application to use a microservice architecture?
+Identify the key words and phrases before continuing.
+The following are the key words and phrases:
+Amazon ECS
+refactoring a monolith
+microservice architecture
+--- slide91.xml ---
+91
+Sample exam question: Response choices
+What is the most effective use of Amazon Elastic Container Service (Amazon ECS) when refactoring a monolithic application to use a microservice architecture?
+Choice
+Response
+A
+Create services that each provide a distinct function of the application, and run multiple services in a single container that Amazon ECS manages.
+B
+Port the application to a new image, and run it in a container that Amazon ECS manages.
+C
+Refactor the application and centralize common functions to create a smaller code footprint.
+D
+Create services that each provide a distinct function of the application, and run each service in a separate container that Amazon ECS manages.
+--- slide92.xml ---
+92
+Sample exam question: Answer
+The answer is D.
+Choice
+Response
+D
+Create services that each provide a distinct function of the application, and run each service in a separate container that Amazon ECS manages.
+--- slide93.xml ---
+93
+Thank you
+Corrections, feedback, or other questions?
+Contact us at https://support.aws.amazon.com/#/contacts/aws-academy.

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who manages what: on-premises vs IaaS vs PaaS vs SaaS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Responsibility grid · Cloud Native Computing</p>
+    <h1>Who manages what: on-premises vs IaaS vs PaaS vs SaaS</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="1b-service-models-title 1b-service-models-desc">
+<title id="1b-service-models-title">Who manages what: on-premises vs IaaS vs PaaS vs SaaS</title>
+<desc id="1b-service-models-desc">Responsibility grid of nine stack layers across four service models, showing the provider taking over more layers from left to right.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<rect x="160" y="92" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="92" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="111.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Applications</text>
+<rect x="160" y="128" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="128" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="147.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Data</text>
+<rect x="160" y="164" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="164" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="183.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Runtime</text>
+<rect x="160" y="200" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="200" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="219.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Middleware</text>
+<rect x="160" y="236" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="236" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="255.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Operating system</text>
+<rect x="160" y="272" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="272" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="291.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Virtualisation</text>
+<rect x="160" y="308" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="308" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="327.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Servers</text>
+<rect x="160" y="344" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="344" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="363.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Storage</text>
+<rect x="160" y="380" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="160" y="380" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="248" y="399.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Networking</text>
+<rect x="352" y="92" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="92" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="440" y="111.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Applications</text>
+<rect x="352" y="128" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="128" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="440" y="147.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Data</text>
+<rect x="352" y="164" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="164" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="440" y="183.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Runtime</text>
+<rect x="352" y="200" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="200" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="440" y="219.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Middleware</text>
+<rect x="352" y="236" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="236" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="440" y="255.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Operating system</text>
+<rect x="352" y="272" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="272" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="440" y="291.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Virtualisation</text>
+<rect x="352" y="308" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="308" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="440" y="327.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Servers</text>
+<rect x="352" y="344" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="344" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="440" y="363.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Storage</text>
+<rect x="352" y="380" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="352" y="380" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="440" y="399.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Networking</text>
+<rect x="544" y="92" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="92" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="632" y="111.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Applications</text>
+<rect x="544" y="128" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="128" width="176" height="30" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="632" y="147.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Data</text>
+<rect x="544" y="164" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="164" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="632" y="183.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Runtime</text>
+<rect x="544" y="200" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="200" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="632" y="219.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Middleware</text>
+<rect x="544" y="236" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="236" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="632" y="255.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Operating system</text>
+<rect x="544" y="272" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="272" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="632" y="291.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Virtualisation</text>
+<rect x="544" y="308" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="308" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="632" y="327.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Servers</text>
+<rect x="544" y="344" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="344" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="632" y="363.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Storage</text>
+<rect x="544" y="380" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="544" y="380" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="632" y="399.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Networking</text>
+<rect x="736" y="92" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="92" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="111.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Applications</text>
+<rect x="736" y="128" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="128" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="147.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Data</text>
+<rect x="736" y="164" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="164" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="183.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Runtime</text>
+<rect x="736" y="200" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="200" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="219.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Middleware</text>
+<rect x="736" y="236" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="236" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="255.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Operating system</text>
+<rect x="736" y="272" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="272" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="291.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Virtualisation</text>
+<rect x="736" y="308" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="308" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="327.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Servers</text>
+<rect x="736" y="344" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="344" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="363.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Storage</text>
+<rect x="736" y="380" width="176" height="30" rx="6" fill="#f4f7fb"/>
+<rect x="736" y="380" width="176" height="30" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="824" y="399.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Networking</text>
+<text x="248" y="56" fill="#1a2744" font-size="14" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">On-premises</text>
+<text x="248" y="74" fill="#4a6285" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">your data centre</text>
+<text x="440" y="56" fill="#1a2744" font-size="14" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">IaaS</text>
+<text x="440" y="74" fill="#4a6285" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">EC2 · VMs</text>
+<line x1="346" y1="269" x2="534" y2="269" stroke="#1b4f9c" stroke-width="2.5"/>
+<text x="632" y="56" fill="#1a2744" font-size="14" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">PaaS</text>
+<text x="632" y="74" fill="#4a6285" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Beanstalk · App Runner</text>
+<line x1="538" y1="161" x2="726" y2="161" stroke="#1b4f9c" stroke-width="2.5"/>
+<text x="824" y="56" fill="#1a2744" font-size="14" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">SaaS</text>
+<text x="824" y="74" fill="#4a6285" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Gmail · Salesforce</text>
+<text x="40" y="104" fill="#1a2744" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">YOU</text>
+<text x="40" y="116" fill="#1a2744" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">MANAGE</text>
+<text x="40" y="400" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">PROVIDER</text>
+<text x="40" y="412" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">MANAGES</text>
+<text x="40" y="444" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Left → right: less to operate, less control, faster to start. Even in SaaS you still own your data and who can access it.</text>
+<line x1="40" y1="460" x2="920" y2="460" stroke="rgba(26,39,68,0.12)" stroke-width="0.8"/>
+<text x="40" y="478" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="469" width="14" height="10" rx="2" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="124" y="477.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">You manage</text>
+<rect x="202.0" y="469" width="14" height="10" rx="2" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="222" y="477.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Cloud provider manages</text>
+<line x1="364.8" y1="474" x2="390.8" y2="474" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<text x="398.8" y="477.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Responsibility line</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,416 @@
+Container Orchestration with Kubernetes
+Running Containers at Scale
+
+
+
+
+John French
+ATU Galway
+Container Orchestration
+Running Containerised Applications
+
+
+
+
+   • Manually with Docker CLI
+   docker run -d --name db --network my-app-net postgres
+   docker run -d --name app --network my-app-net myapp:latest
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration   2 / 29
+Running Containerised Applications
+
+
+
+
+                                      Figure 1: Run containers manually with Docker CLI
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration                     3 / 29
+Running Containerised Applications
+
+
+
+
+   • Multi-Container Applications with Docker Compose
+     ‣ defined in yaml file
+     ‣ compose up -d
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration   4 / 29
+Running Containerised Applications
+
+
+
+
+                        Figure 2: Define multi-container applications with Docker Compose
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration                       5 / 29
+Running Containers on a Single Host
+
+
+
+   • Running a few containers on a single host is manageable
+     ‣ docker run,
+     ‣ docker stop,
+     ‣ docker-compose
+
+   • … but not ideal
+     ‣ Single host failure takes down all containers
+     ‣ Manual scaling is slow and error-prone
+     ‣ No automatic recovery from failures
+     ‣ Resource utilization is inefficient
+
+
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration   6 / 29
+Running Containers on a Cluster
+
+
+   • Avoid single point of failure!
+     ‣ Run multiple containers on a cluster of nodes
+
+   • Problems to solve
+     ‣ Which host should run which container?
+     ‣ How do containers discover and communicate with each other?
+     ‣ What happens when a container crashes?
+     ‣ How do we deploy updates without downtime?
+     ‣ How do we scale applications up or down based on demand?
+
+   • Need to manage all of these containers issues, ideally using automation
+                                                          Container Orchestration
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration               7 / 29
+Container Orchestration
+
+
+                                                            Container Orchestration
+       Container orchestration automates the
+        - deployment
+        - scaling
+        - networking
+        - management
+       of containerized applications across clusters of machines.
+
+
+                                                              Cloud Native Platform
+       Container orchestration system acts as a Cloud Native Platform for running
+       containerised applications on clusters
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration                 8 / 29
+Features of Cloud Native Platform
+
+
+   • Scheduling:
+     ‣ Intelligent placement of containers across cluster nodes
+   • Service Discovery:
+     ‣ Automatic DNS and service registration
+   • Load Balancing:
+     ‣ Traffic distribution across container instances
+   • Self-Healing:
+     ‣ Automatic restart and rescheduling of failed containers
+   • Scaling:
+     ‣ Horizontal scaling (add/remove instances) based on metrics
+   • Rolling Updates:
+     ‣ Zero-downtime deployments and rollbacks
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration   9 / 29
+Declarative vs. Imperative
+
+
+
+
+   Imperative Approach                                                  Declarative Approach
+   • Tell the system how to do something                                • Tell the system what you want
+     ‣ Step-by-step commands                                            • Desired state specification
+     ‣ docker run nginx                                                 • System figures out how to achieve it
+     ‣ docker network create                                            • Continuous reconciliation
+     ‣ Manual state management                                          • Self-healing by default
+
+       Cloud Native Platforms based on Container Orchestration use a declarative approach
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Container Orchestration                                            10 / 29
+Introduction to Kubernetes
+What is Kubernetes?
+
+
+
+
+   • Open-source container orchestration
+     platform                                                              Key Characteristics
+   • Originally designed by Google (based on
+     Borg)                                                                 • Portable: Runs on any infrastructure
+   • Now maintained by the Cloud Native                                    • Extensible: Plugin architecture
+     Computing Foundation (CNCF)                                           • Self-healing: Automatic recovery
+   • Industry standard for container                                       • Scalable: Handles thousands of nodes
+     orchestration                                                         • Declarative: YAML/JSON configuration
+   • Works with Docker, containerd, CRI-O
+
+
+
+Container Orchestration with Kubernetes   ▷   Introduction to Kubernetes                                            12 / 29
+What is Kubernetes?
+
+
+
+
+   • Open-source container orchestration
+     platform                                                              Key Characteristics
+   • Open-sourced by Google in 2014 (based on                              • Portable: Runs on any infrastructure
+     Borg)                                                                 • Extensible: Plugin architecture
+   • Now maintained by the Cloud Native                                    • Self-healing: Automatic recovery
+     Computing Foundation (CNCF)                                           • Scalable: Handles thousands of nodes
+   • Industry standard for container                                       • Declarative: YAML/JSON configuration
+     orchestration
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Introduction to Kubernetes                                            13 / 29
+Kubernetes as an Abstraction
+
+
+
+
+                 Kubernetes abstracts container orchestration across clusters
+   You don’t manage:
+                                               You do declare:
+   • Individual container lifecycles
+                                               • What applications to run
+   • Network routing between containers
+                                               • How many instances you need
+   • Storage attachment and provisioning
+                                               • Resource requirements
+   • Load balancer configuration
+                                               • Networking policies
+   • Health checks and recovery
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Introduction to Kubernetes        14 / 29
+The Kubernetes Landscape
+
+
+
+
+   Kubernetes has become the foundation of cloud native computing:
+   • Cloud Providers: EKS (AWS), GKE (Google), AKS (Azure)
+   • CI/CD Integration: GitLab, Jenkins, ArgoCD, Flux
+   • Service Mesh: Istio, Linkerd
+   • Observability: Prometheus, Grafana, Jaeger
+   • Security: Falco, OPA, Cert-Manager
+   Over 150+ CNCF projects integrate with Kubernetes
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Introduction to Kubernetes   15 / 29
+Kubernetes Architecture
+Cluster Architecture Overview
+
+
+
+
+   A Kubernetes cluster consists of:
+   Control Plane                                                        Worker Nodes
+   Manages the cluster                                                  Run containerized applications
+   • API Server                                                         • kubelet (node agent)
+   • etcd (state storage)                                               • Container Runtime
+   • Scheduler                                                          • kube-proxy (networking)
+   • Controller Manager                                                 • Your application pods
+                                 Control plane makes decisions, nodes execute them.
+
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Architecture                                    17 / 29
+Cluster Architecture Overview
+
+
+
+
+                                                    Figure 3: Kubernetes Components
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Architecture                 18 / 29
+Control Plane Components
+
+
+
+
+                                                                        etcd
+   API Server (kube-apiserver)
+                                                                        • Distributed key-value store
+   • Front-end for Kubernetes control plane
+                                                                        • Single source of truth for cluster state
+   • RESTful API for all cluster operations
+                                                                        • Highly available (typically 3-5 replicas)
+   • Only component that talks to etcd
+                                                                        • All cluster data: pods, services, configs,
+   • Handles authentication and authorization
+                                                                          secrets
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Architecture                                                  19 / 29
+Control Plane Components
+
+
+
+
+                                                                        Controller Manager
+                                                                        (kube-controller-manager)
+   Scheduler (kube-scheduler)                                           • Runs controller processes
+   • Decides where to run newly created Pods                              ‣ control loops that watch cluster state
+   • Considers: resource requirements, affinity                           ‣ make changes to move to desired state
+     rules, constraints                                                   ‣ uses kube-api-server
+                                                                          ‣ e.g Node Controller: Monitors node
+                                                                            health
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Architecture                                                20 / 29
+Cluster Architecture Overview
+
+
+
+
+                                                    Figure 4: Kubernetes Components
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Architecture                 21 / 29
+Worker Node Components
+
+
+
+
+   kubelet                                              Container Runtime
+   • Agent running on every                             • Actually runs containers    kube-proxy
+     node                                               • Implements Kubernetes       • Network proxy on each
+   • Manages container                                    CRI (Container Runtime        node
+     lifecycle via container                              Interface)                  • Routes requests between
+     runtime                                            • Examples:                     ‣ pods on different nodes
+   • Reports pod and node                                 ‣ containerd, CRI-O,          ‣ pods ad the internet
+     status                                                 Docker (via dockershim)
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Architecture                                               22 / 29
+Kubernetes Objects
+Pods: The Smallest Unit
+
+
+
+   A Pod is the smallest deployable unit in Kubernetes
+                                                                   apiVersion: v1
+                                                                   kind: Pod
+   • One or more containers that share:                            metadata:
+     ‣ Network namespace (same IP address)                           name: nginx-pod
+     ‣ Storage volumes                                             spec:
+     ‣ Lifecycle                                                     containers:
+   • Containers in a pod are always co-                              - name: nginx
+                                                                       image: nginx:1.25
+     located and co-scheduled
+                                                                       ports:
+                                                                       - containerPort: 80
+
+
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Objects                             24 / 29
+ReplicaSets: Maintaining Replicas
+
+
+
+   ReplicaSet ensures a specified number of pod replicas are running
+                                                                   apiVersion: apps/v1
+                                                                   kind: ReplicaSet
+                                                                   metadata:
+   • Monitors pod health                                             name: nginx-replicaset
+   • Creates new pods if some fail                                 spec:
+   • Deletes excess pods if too many                                 replicas: 3 # Desired state
+   • Basis for fault tolerance through                               selector:
+     replication                                                       matchLabels:
+                                                                         app: nginx
+                                                                     template:
+                                                                       # Pod template here
+
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Objects                                   25 / 29
+Deployments: Declarative Updates
+
+
+   Deployment provides declarative updates for Pods and ReplicaSets
+                                                                   apiVersion: apps/v1
+                                                                   kind: Deployment
+                                                                   metadata:
+                                                                     name: nginx-deployment
+   • Higher-level abstraction (you typically                       spec:
+     use this, not ReplicaSets directly)                             replicas: 3
+   • Enables rolling updates and rollbacks                           strategy:
+   • Maintains revision history                                        type: RollingUpdate
+   • Supports multiple deployment strategies                           rollingUpdate:
+                                                                         maxUnavailable: 1
+                                                                         maxSurge: 1
+                                                                     template:
+                                                                       # Pod specification
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Objects                              26 / 29
+Services: Pod Networking
+
+   Service provides stable networking abstraction for pods
+                                                                   apiVersion: v1
+                                                                   kind: Service
+                                                                   metadata:
+   • Pods are ephemeral, IPs change                                  name: nginx-service
+                                                                   spec:
+     ‣ Service provides a stable DNS name
+                                                                     selector:
+   • Load balances traffic to pods
+                                                                       app: nginx
+   • Supports multiple types (ClusterIP,                             ports:
+     NodePort, LoadBalancer)                                         - protocol: TCP
+                                                                       port: 80
+                                                                       targetPort: 80
+                                                                     type: LoadBalancer
+
+   Service types: ClusterIP, NodePort, LoadBalancer, ExternalName
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Objects                           27 / 29
+ConfigMaps and Secrets
+
+
+
+   ConfigMap: Store non-confidential configuration data
+   ConfigMap: Store non-confidential                               Secret: Store sensitive information (base64
+   configuration data                                              encoded)
+   apiVersion: v1                                                  apiVersion: v1
+   kind: ConfigMap                                                 kind: Secret
+   metadata:                                                       metadata:
+     name: app-config                                                name: db-credentials
+   data:                                                           type: Opaque
+     database_url: "postgresql://db:                               data:
+   5432"                                                             username: YWRtaW4= # base64
+     log_level: "info"                                               password: cGFzc3dvcmQ=
+
+
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Objects                                                 28 / 29
+Kubernetes Objects
+
+
+
+
+                                                         Figure 5: Kubernetes Objects
+
+Container Orchestration with Kubernetes   ▷   Kubernetes Objects                        29 / 29
+

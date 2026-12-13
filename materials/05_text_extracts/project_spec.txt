@@ -1,0 +1,210 @@
+ATU Cloud Native Computing
+
+Project
+Weight: 50% of module grade
+Due Date: End of Semester
+
+
+
+Assignment Options
+You have two options for this assignment:
+
+Option 1: Open Choice Project
+
+Propose your own project related to any aspect of cloud native computing covered in the module. Your
+project should demonstrate practical application of cloud native concepts, tools, or practices.
+
+Requirements:
+
+      Must align with module themes and learning outcomes
+      Must include a practical implementation component
+      Requires discussion with approval from the lecturer
+
+Option 2: AWS Container Service Deployment (Deﬁned Project)
+
+Deploy the catalog-service application (developed in labs) to two diﬀerent AWS container services of
+your choice. Write a comparative report analyzing the deployments.
+
+
+
+Deliverables (Both Options)
+Submit via Moodle by the deadline:
+
+    1. Written Report (PDF format)
+
+            2000 - 3000 words
+            Include screenshots and diagrams to support your discussion
+            Properly cite any external resources
+            For Option 1: Adapt structure to suit your project
+            For Option 2: Follow the report structure outlined below
+
+   2. Code and Conﬁguration Files
+
+            All relevant code, scripts, conﬁguration ﬁles etc
+            README.md with clear instructions for running/deploying your project
+            Submit as a Git repository (provide link) or ZIP ﬁle
+
+   3. Evidence of Implementation
+
+            Screenshots showing successful deployment/functionality
+            Application URLs (if publicly accessible)
+            Logs or output demonstrating your implementation works
+
+
+
+Option 2: Detailed Requirements
+1. Service Selection
+
+Choose any two AWS container services from the following options:
+
+Suggested AWS Services:
+
+      AWS Elastic Beanstalk - PaaS platform with automated container management
+      Amazon Elastic Container Service (ECS) - AWS-native container orchestration
+            ECS on EC2 (infrastructure visible)
+            ECS on Fargate (serverless containers)
+      Amazon Elastic Kubernetes Service (EKS) - Managed Kubernetes service
+      AWS App Runner - Fully managed container application service
+      AWS Lambda (with container image support) - Serverless functions using containers
+
+Note: If selecting ECS, you may choose ECS on EC2 and ECS on Fargate as your two services, as they
+represent diﬀerent operational models.
+
+2. Deployment Requirements
+
+For each of your two chosen services:
+
+      Deploy the catalog-service application successfully
+      Ensure the application is accessible and functional
+      Conﬁgure appropriate networking and security settings
+      Document the deployment process and conﬁguration
+      Capture evidence of successful deployment (screenshots, URLs, logs)
+
+3. Report Requirements
+
+Write a report (2,500-3,500 words) that includes:
+
+Introduction
+      Brief overview of the catalog-service application
+      Statement of which two AWS services you selected and why
+      Your deployment approach and methodology
+
+Deployment Process
+
+For each service:
+
+      Step-by-step summary of the deployment process
+      Key conﬁguration decisions made
+      Challenges encountered and how you resolved them
+      Infrastructure and resources created
+
+Comparative Analysis
+
+Compare and contrast your two deployments across multiple dimensions:
+
+Abstraction Levels:
+
+      What aspects of infrastructure are visible vs. hidden?
+      What control do you have over the underlying infrastructure?
+      How much operational responsibility does each service require?
+
+Cloud-Native Features:
+
+      Auto-scaling capabilities and conﬁguration
+      High availability and resilience features
+      Monitoring and observability tools provided
+      Integration with other AWS services
+      Service discovery and networking approaches
+
+Developer Experience:
+
+      Ease of initial deployment
+      Conﬁguration complexity
+      Learning curve and documentation quality
+      Deployment automation and CI/CD integration
+      Update and rollback procedures
+
+Operational Considerations:
+
+      Pricing model and cost implications
+      Operational overhead (maintenance, patching, monitoring)
+      Performance characteristics
+      Security model and controls
+
+Use Case Suitability:
+
+      What types of applications/teams would beneﬁt from each service?
+      Scenarios where each service would be the optimal choice
+Reﬂection and Recommendations
+
+      Which service did you prefer and why?
+      What surprised you during this exercise?
+      How does this hands-on experience inform your understanding of cloud service abstractions?
+      Recommendations for choosing between these services
+
+
+
+Assessment Criteria
+Your project will be evaluated using the following rubric:
+
+ Criterion                 Weight     Description
+
+ Successful                           Both services deployed correctly with functional applications;
+                           30%
+ Deployments                          appropriate conﬁguration and security
+
+ Technical                            Demonstrates clear understanding of deployment processes,
+                           25%
+ Understanding                        service features, and cloud concepts
+
+ Comparative                          Thorough, insightful comparison across multiple dimensions;
+                           25%
+ Analysis                             identiﬁes key diﬀerences in abstractions
+
+                                      Evaluates trade-oﬀs, identiﬁes use cases, provides reasoned
+ Critical Evaluation       10%
+                                      recommendations
+
+ Documentation &                      Clear report structure, professional writing, eﬀective use of
+                           10%
+ Presentation                         diagrams/screenshots, proper citations
+
+
+Learning Outcomes Addressed
+
+This assignment addresses the following module learning outcomes:
+
+      LO2: Critically appraise cloud application architectures and communication patterns
+      LO3: Implement modern strategies for building and deploying cloud applications
+      LO4: Automate cloud infrastructure management
+
+
+
+Cost Management
+Important: You are responsible for managing AWS costs during this project.
+
+      Leverage AWS Free Tier where available
+      Use t2.micro/t3.micro instances when possible
+      Shut down or delete resources when not actively testing
+      Consider setting up AWS billing alerts to monitor spending
+
+
+
+Academic Integrity
+All work submitted must represent your own eﬀort and understanding.
+You must:
+
+      Deploy and conﬁgure both services yourself
+      Write your analysis and comparison in your own words
+      Properly cite any external resources, documentation, or tutorials used
+      Include references to AWS documentation and any guides consulted
+
+Plagiarism includes:
+
+      Copying deployment scripts or reports from other students
+      Submitting work that is not your own implementation
+      Using AI tools to generate your analysis without critical engagement and original thought
+      Copying signiﬁcant portions of text from documentation without proper citation
+
+Violations will be handled according to ATU academic integrity policies.
+

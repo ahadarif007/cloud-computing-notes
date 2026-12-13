@@ -1,0 +1,600 @@
+Observability in Cloud Native Systems
+Metrics, Logs, and Traces
+
+
+
+
+John French
+ATU Galway
+Observability in Cloud Native
+Systems
+Learning Objectives
+
+
+
+
+   After this lecture, you will be able to:
+   • Explain why observability is essential in cloud native systems
+   • Distinguish between monitoring and observability
+   • Understand the three pillars of observability
+   • Identify appropriate tools for metrics, logs, and traces
+   • Apply observability patterns to distributed applications
+
+
+
+
+Observability in Cloud Native Systems   ▷   Observability in Cloud Native Systems   2 / 38
+The Problem
+A Debugging Scenario
+
+
+
+   Your catalog-service is deployed to Kubernetes with 3 replicas.
+   Users report: “The catalog is sometimes slow. Sometimes requests fail completely.”
+   Questions you need to answer:
+   • Which instance is failing?
+   • Why is it failing?
+   • When did it start?
+   • Is it affecting all users or just some?
+   How would you investigate this?
+
+
+
+Observability in Cloud Native Systems   ▷   Observability in Cloud Native Systems       3 / 38
+The Traditional Approach
+
+   On a single monolithic server, debugging was straightforward:
+   # SSH into the server
+   ssh production-server
+
+   # Check the logs
+   tail -f /var/log/application.log
+
+   # Monitor system resources
+   top
+   df -h
+
+   # Restart if needed
+   sudo systemctl restart application
+
+   This worked because everything was in one place.
+
+Observability in Cloud Native Systems   ▷   Observability in Cloud Native Systems   4 / 38
+Why This Breaks Down
+
+
+   In a cloud native environment with:
+   • 50+ microservices
+   • 200+ container instances
+   • Auto-scaling creating and destroying pods
+   • Multiple availability zones
+   • Ephemeral containers that disappear when they crash
+   The traditional approach is impossible.
+   • Which of 200 containers do you SSH into?
+   • Logs vanish when containers restart
+   • Problems span multiple services
+   • The failing instance might not exist anymore
+
+Observability in Cloud Native Systems   ▷   Observability in Cloud Native Systems   5 / 38
+The Visibility Problem
+
+
+
+
+   Flying blind:
+   What you can’t see:                                                              What happens:
+   • Internal application state                                                     • Incidents discovered by users
+   • Performance bottlenecks                                                        • Long mean time to resolution
+   • Error rates and patterns                                                       • Guesswork-based debugging
+   • User experience impact                                                         • Reactive rather than proactive
+   • Resource utilization trends                                                    • Poor user experience
+
+
+
+
+Observability in Cloud Native Systems   ▷   Observability in Cloud Native Systems                                      6 / 38
+With observability
+
+
+
+
+   Preferable
+   • Alerts before users notice
+   • Minutes to identify root cause
+   • Data-driven debugging
+   • Proactive capacity planning
+   • Shared understanding across teams
+
+
+
+
+Observability in Cloud Native Systems   ▷   Observability in Cloud Native Systems   7 / 38
+Monitoring vs Observability
+What is Monitoring?
+
+
+   Monitoring answers questions you know to ask in advance.
+   You define metrics and thresholds beforehand:
+   • Is CPU usage above 80%?
+   • Is the service responding to health checks?
+   • Are there more than 10 errors per minute?
+   • Is disk space running low?
+   You define what to measure in advance with metrics and alerts.
+
+
+       Monitoring tells you that something is wrong
+
+
+Observability in Cloud Native Systems   ▷   Monitoring vs Observability   9 / 38
+What is Observability?
+
+
+   Observability is the ability to understand a system’s internal state by examining its outputs.
+   • Control theory: a system is “observable” if you can determine its internal state from its
+     external outputs.
+   Observability answers questions you didn’t know you needed to ask:
+   • Why did request X take 5 seconds on Tuesday at 14:37?
+   • Why are requests from Germany slower than from Ireland?
+   • Which specific user is triggering this edge case?
+   You instrument the system to emit rich telemetry that enables exploration.
+
+
+       Observability helps you understand why something is wrong
+
+
+Observability in Cloud Native Systems   ▷   Monitoring vs Observability                          10 / 38
+Known Unknowns vs Unknown Unknowns
+
+
+
+
+                                                                          Observability: Unknown Unknowns
+   Monitoring: Known Unknowns
+                                                                          Questions you didn’t anticipate:
+   Questions you know to ask:
+                                                                          • Why do requests fail only on Tuesdays?
+   • What is the error rate?
+                                                                          • Why is this one customer affected?
+   • What is the p99 latency?
+                                                                          • What happens when services A, B, and C
+   • How much memory is used?
+                                                                            interact?
+   You instrument for these in advance.
+                                                                          You need rich data to explore.
+
+
+
+
+Observability in Cloud Native Systems   ▷   Monitoring vs Observability                                              11 / 38
+The Three Pillars of
+Observability
+The Three Pillars of Observability
+
+
+
+
+   Cloud native observability rests on three types of telemetry data:
+                    Metrics                                                      Logs                Traces
+
+       Numbers that represent                                   Discrete events that          The path of a request
+       system state over time                                occurred at a point in time   through distributed services
+
+   • Each pillar provides different insights
+   • Together, they enable comprehensive understanding
+
+
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability                                        13 / 38
+Pillar 1: Metrics
+
+
+   Metrics are numerical measurements recorded over time:
+
+   Examples:
+   • Request count: 1,523 requests in the last minute
+   • Error rate: 2.3% of requests returning 5xx
+   • Latency: p50 = 45ms, p95 = 230ms, p99 = 890ms
+   • Resource usage: 67% CPU, 2.1GB memory
+
+   Characteristics:
+   • Aggregated: statistical summaries, not individual events
+   • Efficient: small storage footprint
+   • Real-time: dashboards show current state
+   • Alertable: trigger notifications when thresholds crossed
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability   14 / 38
+Metric Types
+
+   Counter
+                                                                                 Gauge
+   Monotonically increasing value
+   • Total requests served                                                       Point-in-time value that can go up or down
+   • Total errors                                                                • Current memory usage
+   • Bytes transferred                                                           • Active connections
+                                                                                 • Queue depth
+   Use rate() to see change over time
+   Histogram                                                                     Summary
+   Distribution of values in buckets                                             Pre-calculated percentiles
+   • Request latency distribution                                                • Similar to histogram
+   • Response size distribution                                                  • Calculated client-side
+   Enables percentile calculations                                               • Cannot be aggregated
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability                                                15 / 38
+Pillar 2: Logs
+
+
+   Logs are immutable records of discrete events:
+   2025-11-24 14:23:17 INFO [catalog-service] Request received: GET /books/123
+   2025-11-24 14:23:17 DEBUG [catalog-service] Database query: SELECT * FROM books
+   WHERE id=123
+   2025-11-24 14:23:18 ERROR [catalog-service] Database connection timeout
+   2025-11-24 14:23:18 WARN [catalog-service] Retrying request (attempt 2/3)
+
+   Characteristics:
+   • Contextual: rich detail about specific events
+   • Unstructured or structured (JSON)
+   • Searchable: query for patterns
+   • High volume: can be expensive to store
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability   16 / 38
+Structured vs Unstructured Logs
+
+
+
+                                                                                 Structured (Modern)
+   Unstructured (Traditional)
+                                                                                 {"timestamp":"2024-03-15T10:23:45Z",
+   2024-03-15 10:23:45 ERROR
+                                                                                  "level":"ERROR",
+   Failed to fetch book
+                                                                                  "bookId":"978-0-13-235088-4",
+   978-0-13-235088-4: timeout
+                                                                                  "error":"timeout"}
+   • Human readable
+                                                                                 • Machine parseable
+   • Hard to query programmatically
+                                                                                 • Easy to filter and aggregate
+   • Inconsistent formats
+                                                                                 • Consistent schema
+   Always use structured logging in cloud native applications.
+
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability                                          17 / 38
+Log Levels
+
+
+
+
+   Use appropriate severity levels consistently:
+   • TRACE: Very detailed diagnostic info (usually disabled in production)
+   • DEBUG: Detailed diagnostic info for developers
+   • INFO: Normal operational events (startup, shutdown, key transactions)
+   • WARN: Potentially problematic situations (retries, degraded performance)
+   • ERROR: Failures that need attention but service continues
+   • FATAL: Critical failures causing service termination
+   Production typically runs at INFO level, with dynamic adjustment capability.
+
+
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability    18 / 38
+Pillar 3: Distributed Traces
+
+
+
+   Traces follow a single request as it flows through multiple services.
+   When a user requests /books/123:
+   1. API Gateway receives request → Span 1
+   2. Calls catalog-service → Span 2
+   3. catalog-service queries database → Span 3
+   4. catalog-service calls inventory-service → Span 4
+   5. Response flows back
+   All spans share a Trace ID, linking them together.
+   Each span has a parent, forming a tree structure.
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability   19 / 38
+Anatomy of a Trace
+
+
+
+   A Trace represents the entire journey of a request.
+   A Span represents a single operation within that journey.
+   Each span contains:
+   • Trace ID (shared across all spans in the trace)
+   • Span ID (unique to this span)
+   • Parent Span ID (links to parent operation)
+   • Operation name
+   • Start time and duration
+   • Tags/attributes (key-value metadata)
+   • Events/logs (timestamped annotations)
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability   20 / 38
+Why Traces Matter
+
+
+
+   Without traces, debugging distributed systems requires:
+   • Correlating logs across 10+ services manually
+   • Guessing which service caused the slowdown
+   • Hoping timestamps are synchronised
+   With traces:
+   • See the complete request flow in one view
+   • Identify exactly which service/operation is slow
+   • Understand dependencies between services
+   • Find the root cause in minutes, not hours
+
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability   21 / 38
+Context Propagation
+
+
+   For tracing to work, context must propagate between services.
+   When Service A calls Service B:
+   GET /api/inventory HTTP/1.1
+   Host: inventory-service
+   traceparent: 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01
+   tracestate: congo=t61rcWkgMzE
+
+   The W3C Trace Context standard defines these headers:
+   • traceparent: Version, trace ID, span ID, flags
+   • tracestate: Vendor-specific data
+   Tracing libraries handle this automatically.
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability   22 / 38
+Why All Three?
+
+
+   Each pillar addresses different questions:
+
+    Question               Metrics Logs Traces
+    Is there a problem?    ✓
+    Where is the problem?          ✓    ✓
+    What exactly happened?         ✓
+    How did we get here?                ✓
+    What’s the impact?     ✓
+
+
+   Example:
+   Metrics show response time increasing → Logs show database errors → Traces reveal the
+   slow query causing the bottleneck.
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability             23 / 38
+Correlating the Three Pillars
+
+
+   The real power comes from correlation:
+   1. Alert fires on high error rate metric
+   2. Query metrics to identify which endpoint is affected
+   3. Search logs filtered by that endpoint and time window
+   4. Find trace IDs in error logs
+   5. View traces to see the complete request flow
+   6. Identify root cause in a specific service/operation
+   This workflow requires:
+   • Consistent timestamps across all systems
+   • Shared identifiers (trace IDs in logs and traces)
+   • Unified querying interface
+
+
+Observability in Cloud Native Systems   ▷   The Three Pillars of Observability   24 / 38
+The Observability Pipeline
+The Observability Pipeline
+
+
+
+   • Plethora of observability tools now available
+   • But every observability system must address the same fundamental stages:
+   1. Instrumentation — How do applications emit telemetry data?
+   2. Collection — How is that data gathered from many sources?
+   3. Storage — Where is the data kept, and for how long?
+   4. Querying — How do you ask questions of the data?
+   5. Visualisation — How do you see patterns and explore?
+   6. Alerting — How do you get notified when things go wrong?
+   Different tools solve different parts of this pipeline. Understanding what you need helps you
+   evaluate any tooling choice.
+
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                             26 / 38
+Pillar 1: Metrics
+
+   • Metrics help you answer the question: “How is my system performing?”
+   • Consider the information you need:
+   • How many requests is my service handling right now?
+   • What percentage of requests are failing?
+   • How has latency changed over the past week?
+   • Are we approaching resource limits?
+   To answer these, you need:
+   • Numeric measurements captured over time
+   • Efficient storage — millions of data points per day
+   • Fast aggregation — sum, average, percentiles across dimensions
+   • Historical comparison — what was it like yesterday? last month?
+   This is the job of a time-series metrics system.
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline      27 / 38
+Metrics System Requirements
+
+
+   Any metrics solution must provide:
+   Data Collection                                                       Storage & Retention
+   • Gather metrics from applications                                    • Compress time-series efficiently
+   • Support many instances/pods                                         • Configurable retention periods
+   • Handle high write throughput                                        • Handle millions of series
+   • Add metadata (labels, tags)                                         • Downsample old data
+   Querying                                                              Alerting
+   • Filter by dimensions                                                • Evaluate conditions continuously
+   • Aggregate across series                                             • Avoid false positives
+   • Calculate rates and deltas                                          • Route to appropriate teams
+   • Compute percentiles                                                 • Integrate with notification systems
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                                           28 / 38
+Metrics: Tool Landscape
+
+   Many tools address these requirements:
+   Open Source:
+   • Prometheus — Pull-based, PromQL, de facto Kubernetes standard
+   • InfluxDB — Push-based, SQL-like query language
+   • Graphite — One of the earliest, still used in some organisations
+   • VictoriaMetrics — Prometheus-compatible, better scalability
+   Commercial/Cloud:
+   • Datadog — SaaS, unified platform
+   • AWS CloudWatch — Native AWS metrics
+   • Azure Monitor — Native Azure metrics
+   • New Relic, Dynatrace, Splunk — Enterprise APM platforms
+   Prometheus is the cloud native standard and integrates seamlessly with Kubernetes.
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                  29 / 38
+Pillar 2: Logs
+
+
+   Consider what happens without centralised logging:
+   • 50 pods across 10 nodes — which one has the error?
+   • A pod crashes and restarts — logs are gone
+   • Need to correlate events across services — impossible manually
+   • Compliance requires 90-day log retention — where do you store them?
+   To solve this, you need:
+   • Central collection from all sources
+   • Persistent storage that survives container restarts
+   • Search capability across massive volumes
+   • Structured parsing to filter by fields
+   This is the job of a log aggregation system.
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline     30 / 38
+Log Aggregation Requirements
+
+
+   Any log aggregation solution must provide:
+   Collection & Shipping                                                 Storage
+   • Gather logs from all containers                                     • Persist logs durably
+   • Handle high volume (GB/hour)                                        • Compress effectively
+   • Add contextual metadata                                             • Configurable retention
+   • Buffer during outages                                               • Handle unstructured and structured
+   Querying & Search                                                     Integration
+   • Full-text search                                                    • Link to metrics and traces
+   • Filter by fields (level, service)                                   • Support trace ID correlation
+   • Time-range queries                                                  • Access control for sensitive logs
+   • Pattern matching (regex)                                            • Export for compliance
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                                          31 / 38
+Logs: Tool Landscape
+
+   Many tools address these requirements:
+   Open Source:
+   • Loki — Label-indexed, cost-effective, Prometheus-inspired design
+   • Elasticsearch (ELK Stack) — Full-text indexed, powerful but resource-heavy
+   • Fluentd/Fluent Bit — Log shipping and transformation
+   Commercial/Cloud:
+   • Splunk — Enterprise standard, powerful but expensive
+   • AWS CloudWatch Logs — Native AWS logging
+   • Azure Log Analytics — Native Azure logging
+   • Datadog Logs, Sumo Logic — SaaS log management
+   Loki is cost-effective, integrates with Grafana, and follows the same label-based model as
+   Prometheus.
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                          32 / 38
+Pillar 3: Traces
+
+
+   Consider debugging a slow request in a microservices architecture:
+   • Request touches 8 services — which one is slow?
+   • Each service has its own logs — how do you correlate them?
+   • A downstream timeout causes upstream failures — where’s the root cause?
+   • Some requests are slow, others aren’t — what’s different about them?
+   To solve this, you need:
+   • Request-scoped context that follows the call chain
+   • Timing data for each operation
+   • Causal relationships — what called what
+   • Queryable storage to find specific traces
+   This is the job of a distributed tracing system.
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline         33 / 38
+Distributed Tracing Requirements
+
+   Any tracing solution must provide:
+   Instrumentation
+                                                                         Collection
+   • Capture span start/end times
+                                                                         • Receive spans from many services
+   • Record operation metadata
+                                                                         • Handle high throughput
+   • Propagate context across calls
+                                                                         • Support sampling strategies
+   • Support multiple protocols (HTTP, gRPC,
+                                                                         • Buffer during outages
+     messaging)
+   Storage & Querying                                                    Visualisation
+   • Store complete trace trees                                          • Render trace timelines
+   • Query by trace ID                                                   • Show service dependencies
+   • Search by service, operation, duration                              • Highlight slow operations
+   • Find error traces                                                   • Enable drill-down to spans
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                                        34 / 38
+Tracing: Tool Landscape
+
+   Many tools address these requirements:
+   Open Source:
+   • Tempo — Trace storage, relies on other tools for discovery
+   • Jaeger — Complete tracing platform from Uber
+   • Zipkin — Original distributed tracing system from Twitter
+   • OpenTelemetry Collector — Vendor-neutral collection and export
+   Commercial/Cloud:
+   • AWS X-Ray — Native AWS tracing
+   • Azure Application Insights — Native Azure tracing
+   • Datadog APM, New Relic, Dynatrace — Enterprise APM with tracing
+   • Honeycomb — High-cardinality trace analysis
+   Tempo with OpenTelemetry instrumentation is a popular solution — OpenTelemetry is
+   the emerging industry standard for telemetry APIs and SDKs.
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                 35 / 38
+Visualisation & Alerting
+
+
+   Consider an incident response scenario:
+   • Alert fires on high error rate (from metrics)
+   • You need to find error details (in logs)
+   • You need to trace the failing requests (in traces)
+   • Switching between three different UIs wastes precious time
+   To respond effectively, you need:
+   • Unified view — all data in one interface
+   • Correlation — jump from metric to logs to traces seamlessly
+   • Dashboards — pre-built views for common scenarios
+   • Exploration — ad-hoc investigation capability
+   This is the job of a unified observability frontend
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline   36 / 38
+Visualisation: Tool Landscape
+
+
+   Open Source:
+   • Grafana — Multi-datasource dashboards, exploration, alerting
+   • Kibana — Elasticsearch visualisation (part of ELK stack)
+   Commercial/Cloud:
+   • Datadog, New Relic, Dynatrace — Built-in visualisation
+   • AWS CloudWatch Dashboards — Native AWS visualisation
+   • Azure Monitor Workbooks — Native Azure visualisation
+   • Splunk Dashboards — Enterprise visualisation
+   Grafana is a popular choice:
+   • Connects to Prometheus, Loki, and Tempo, providing a unified experience across all three
+     pillars
+   • It’s the de facto standard in the cloud native ecosystem.
+
+Observability in Cloud Native Systems   ▷   The Observability Pipeline                          37 / 38
+The LGTM Stack
+
+   LGTM Stack — a set of popular tools designed to work together:
+   • L oki — Log aggregation (the “Prometheus for logs”)
+   • G rafana — Unified visualisation and exploration
+   • T empo — Distributed trace storage
+   • M imir (or Prometheus) — Metrics storage and querying
+   Why this combination?
+   • All open source, avoiding vendor lock-in
+   • Consistent design philosophy (label-based, cloud native)
+   • Seamless integration in Grafana
+   • Strong Kubernetes support
+   • Active community and commercial backing from Grafana Labs
+   The concepts and patterns apply to any tooling choice
+Observability in Cloud Native Systems   ▷   The Observability Pipeline   38 / 38
+

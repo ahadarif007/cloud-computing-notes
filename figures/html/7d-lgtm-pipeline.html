@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telemetry pipeline in the observability lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · Cloud Native Computing</p>
+    <h1>Telemetry pipeline in the observability lab</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="7d-lgtm-pipeline-title 7d-lgtm-pipeline-desc">
+<title id="7d-lgtm-pipeline-title">Telemetry pipeline in the observability lab</title>
+<desc id="7d-lgtm-pipeline-desc">A Spring Boot app exposes metrics scraped by Prometheus, writes JSON logs shipped to Loki, and pushes traces to Tempo; Grafana queries all three.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<path d="M 224,170 L 256,170 Q 264,170 264,162 L 264,88 Q 264,80 272,80 L 336,80" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 224,200 L 336,200" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 224,230 L 256,230 Q 264,230 264,238 L 264,312 Q 264,320 272,320 L 336,320" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 536,80 L 608,80 Q 616,80 616,88 L 616,168 Q 616,176 624,176 L 696,176" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 536,200 L 696,200" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 536,320 L 608,320 Q 616,320 616,312 L 616,232 Q 616,224 624,224 L 696,224" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<rect x="278.0" y="60.0" width="44" height="12" rx="2" fill="#f4f7fb"/>
+<text x="300" y="69.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SCRAPE</text>
+<rect x="269.0" y="180.0" width="54" height="12" rx="2" fill="#f4f7fb"/>
+<text x="296" y="189.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PROMTAIL</text>
+<rect x="270.0" y="300.0" width="60" height="12" rx="2" fill="#f4f7fb"/>
+<text x="300" y="309.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OTLP PUSH</text>
+<rect x="557.0" y="180.0" width="38" height="12" rx="2" fill="#f4f7fb"/>
+<text x="576" y="189.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">QUERY</text>
+<rect x="40" y="140" width="184" height="120" rx="6" fill="#f4f7fb"/>
+<rect x="40" y="140" width="184" height="120" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="48" y="147" width="39" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="67.7" y="156" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SOURCE</text>
+<text x="54" y="190.2" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Spring Boot app</text>
+<text x="54" y="209.0" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Actuator + Micrometer</text>
+<text x="54" y="224.2" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">JSON logs to stdout</text>
+<text x="54" y="239.5" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">OpenTelemetry agent</text>
+<rect x="336" y="48" width="200" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="336" y="48" width="200" height="64" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="436" y="76.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Prometheus</text>
+<text x="436" y="95.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">metrics · PromQL</text>
+<rect x="336" y="168" width="200" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="336" y="168" width="200" height="64" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="436" y="196.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Loki</text>
+<text x="436" y="215.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">logs · LogQL</text>
+<rect x="336" y="288" width="200" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="336" y="288" width="200" height="64" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="436" y="316.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Tempo</text>
+<text x="436" y="335.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">traces · TraceQL</text>
+<rect x="696" y="140" width="224" height="120" rx="6" fill="#f4f7fb"/>
+<rect x="696" y="140" width="224" height="120" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<rect x="704" y="147" width="30" height="12" rx="2" fill="none" stroke="#1b4f9c" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="718.8" y="156" fill="#1b4f9c" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VIEW</text>
+<text x="710" y="182.9" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Grafana</text>
+<text x="710" y="201.8" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">single pane of glass</text>
+<text x="710" y="216.3" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">dashboards (RED)</text>
+<text x="710" y="231.5" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Explore · alerts</text>
+<text x="710" y="246.7" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">log ↔ trace links</text>
+<text x="40" y="392" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Metrics are PULLED (Prometheus scrapes /actuator/prometheus); logs and traces are PUSHED. Pipeline: instrument → collect → store → query → alert.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

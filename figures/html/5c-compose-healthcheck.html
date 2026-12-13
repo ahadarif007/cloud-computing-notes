@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>depends_on starts containers, healthchecks wait for readiness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Timeline · Cloud Native Computing</p>
+    <h1>depends_on starts containers, healthchecks wait for readiness</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="5c-compose-healthcheck-title 5c-compose-healthcheck-desc">
+<title id="5c-compose-healthcheck-title">depends_on starts containers, healthchecks wait for readiness</title>
+<desc id="5c-compose-healthcheck-desc">Two timelines: with depends_on alone the API starts before Postgres is ready and fails; with a healthcheck and service_healthy it waits.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<rect x="40" y="56" width="880" height="128" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
+<rect x="40" y="208" width="880" height="128" rx="8" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="0.9"/>
+<rect x="232" y="114" width="448" height="28" rx="4" fill="#f4f7fb"/><rect x="232" y="114" width="448" height="28" rx="4" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/><text x="456" y="132" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">container running · Postgres still initialising</text>
+<rect x="680" y="114" width="192" height="28" rx="4" fill="#f4f7fb"/><rect x="680" y="114" width="192" height="28" rx="4" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="776" y="132" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ready ✓</text>
+<rect x="296" y="148" width="153.6" height="28" rx="4" fill="#f4f7fb"/><rect x="296" y="148" width="153.6" height="28" rx="4" fill="rgba(27,79,156,0.05)" stroke="rgba(27,79,156,0.50)" stroke-width="1" stroke-dasharray="4,4"/><text x="372.8" y="166" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">connect ✗ refused</text>
+<rect x="449.6" y="148" width="230.4" height="28" rx="4" fill="#f4f7fb"/><rect x="449.6" y="148" width="230.4" height="28" rx="4" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.20)" stroke-width="1" stroke-dasharray="4,3"/><text x="564.8" y="166" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">crashed / restart loop</text>
+<rect x="232" y="266" width="448" height="28" rx="4" fill="#f4f7fb"/><rect x="232" y="266" width="448" height="28" rx="4" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/><text x="456" y="284" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">container running · Postgres still initialising</text>
+<rect x="680" y="266" width="192" height="28" rx="4" fill="#f4f7fb"/><rect x="680" y="266" width="192" height="28" rx="4" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="776" y="284" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ready ✓</text>
+<rect x="296" y="300" width="384" height="28" rx="4" fill="#f4f7fb"/><rect x="296" y="300" width="384" height="28" rx="4" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.20)" stroke-width="1" stroke-dasharray="4,3"/><text x="488" y="318" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">waiting until db is healthy</text>
+<rect x="680" y="300" width="192" height="28" rx="4" fill="#f4f7fb"/><rect x="680" y="300" width="192" height="28" rx="4" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/><text x="776" y="318" fill="#1a2744" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">starts · connects ✓</text>
+<text x="56" y="84" fill="#1a2744" font-size="11" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="600">depends_on: [db]</text>
+<text x="56" y="102" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">order only</text>
+<text x="56" y="132" fill="#4a6285" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">db</text>
+<text x="56" y="166" fill="#4a6285" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">api</text>
+<text x="56" y="236" fill="#1a2744" font-size="11" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="600">depends_on: db:</text>
+<text x="56" y="254" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">condition: service_healthy</text>
+<text x="56" y="284" fill="#4a6285" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">db</text>
+<text x="56" y="318" fill="#4a6285" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">api</text>
+<circle cx="360" cy="262" r="3" fill="#1b4f9c"/>
+<circle cx="488" cy="262" r="3" fill="#1b4f9c"/>
+<circle cx="616" cy="262" r="3" fill="#1b4f9c"/>
+<text x="360" y="226" fill="#1b4f9c" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace">healthcheck: pg_isready every 2 s</text>
+<line x1="232" y1="352" x2="872" y2="352" stroke="#b7c3d4" stroke-width="1"/>
+<text x="232" y="368" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">0s</text>
+<text x="360" y="368" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">2s</text>
+<text x="488" y="368" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">4s</text>
+<text x="616" y="368" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">6s</text>
+<text x="744" y="368" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">8s</text>
+<text x="872" y="368" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">10s</text>
+<text x="40" y="400" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Container running ≠ application ready. Kubernetes solves the same problem with readiness probes.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

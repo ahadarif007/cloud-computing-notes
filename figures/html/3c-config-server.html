@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centralised configuration with Spring Cloud Config Server</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1240px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
+         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Cloud Native Computing</p>
+    <h1>Centralised configuration with Spring Cloud Config Server</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="3c-config-server-title 3c-config-server-desc">
+<title id="3c-config-server-title">Centralised configuration with Spring Cloud Config Server</title>
+<desc id="3c-config-server-desc">Config files live in Git, the Config Server serves them over HTTP per application and profile, and services fetch them at startup or on refresh.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+<path d="M 176,104 L 256,104" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 348,136 L 348,216" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 440,238 L 496,238 Q 504,238 504,230 L 504,196 Q 504,188 512,188 L 584,188" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 440,260 L 584,260" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 440,282 L 496,282 Q 504,282 504,290 L 504,324 Q 504,332 512,332 L 584,332" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 108,136 L 108,388 Q 108,396 116,396 L 676,396 Q 684,396 684,388 L 684,360" fill="none" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="181.0" y="84.0" width="70" height="12" rx="2" fill="#f4f7fb"/>
+<text x="216" y="93.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COMMIT + PR</text>
+<rect x="356.0" y="170.0" width="76" height="12" rx="2" fill="#f4f7fb"/>
+<text x="394" y="179.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLONE / PULL</text>
+<rect x="519.0" y="240.0" width="54" height="12" rx="2" fill="#f4f7fb"/>
+<text x="546" y="249.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTP GET</text>
+<rect x="355.0" y="376.0" width="82" height="12" rx="2" fill="#f4f7fb"/>
+<text x="396" y="385.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POST /REFRESH</text>
+<rect x="40" y="72" width="136" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="40" y="72" width="136" height="64" rx="6" fill="rgba(61,79,114,0.10)" stroke="#4a6285" stroke-width="1"/>
+<text x="108" y="100.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Dev / Ops</text>
+<text x="108" y="119.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">edits YAML</text>
+<rect x="256" y="72" width="184" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="256" y="72" width="184" height="64" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+<text x="348" y="101.0" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Git config-repo</text>
+<text x="348" y="119.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">catalog-service-prod.yml</text>
+<rect x="256" y="216" width="184" height="88" rx="6" fill="#f4f7fb"/>
+<rect x="256" y="216" width="184" height="88" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<rect x="264" y="223" width="34" height="12" rx="2" fill="none" stroke="#1b4f9c" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="281.2" y="232" fill="#1b4f9c" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">:8888</text>
+<text x="348" y="265.8" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Config Server</text>
+<text x="348" y="284.6" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">GET /{app}/{profile}</text>
+<rect x="584" y="160" width="200" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="584" y="160" width="200" height="56" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="684" y="184.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">catalog-service</text>
+<text x="684" y="203.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">@RefreshScope</text>
+<rect x="584" y="232" width="200" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="584" y="232" width="200" height="56" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="684" y="256.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">order-service</text>
+<text x="684" y="275.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">spring.config.import</text>
+<rect x="584" y="304" width="200" height="56" rx="6" fill="#f4f7fb"/>
+<rect x="584" y="304" width="200" height="56" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<text x="684" y="328.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">payment-service</text>
+<text x="684" y="347.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">fail-fast + retry</text>
+<text x="40" y="436" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Benefits: one edit reaches every service · Git history = audit + rollback · PR review · secrets handled in one place.</text>
+<text x="40" y="456" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Risk: single point of failure → run several instances, client retry with backoff, optional: fallback, fail-fast.</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

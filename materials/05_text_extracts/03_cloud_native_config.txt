@@ -1,0 +1,1132 @@
+Cloud Native Configuration
+Managing Configuration in Cloud-Native Environments
+
+
+
+
+John French
+ATU Galway
+Introduction
+Overview
+
+
+
+
+   Key Concepts Covered in This Section
+   • Configuration management principles
+   • Separation of code and configuration
+   • Environment-specific deployment patterns
+   • Centralized configuration strategies
+
+
+
+
+Cloud Native Configuration   ▷   Introduction   2 / 78
+What is Configuration?
+
+
+
+   Configuration is everything that varies between deployments of the same code:
+   • Database connection strings and credentials
+   • API endpoints and external service URLs
+   • Feature flags and toggles
+   • Resource limits (memory, timeouts, thread pools)
+   • Logging levels and output destinations
+   • Environment-specific settings (dev, test, staging, prod)
+
+   Key Principle: Code is the what, configuration is the where and how
+
+
+
+Cloud Native Configuration   ▷   Introduction                                      3 / 78
+Traditional Configuration
+Approaches
+Configuration in Monolithic Applications
+
+   Traditional Approach:
+   • Configuration files bundled with application
+   • Properties files packaged in WAR/EAR/JAR
+   • XML configuration (web.xml, application.xml)
+   • Build-time configuration decisions
+
+   Typical Structure:
+   myapp.war
+   ├── WEB-INF/
+   │   ├── classes/
+   │   │   ├── application.properties                                   ← Config here
+   │   │   └── log4j.properties
+   │   └── web.xml                                                      ← Config here
+   └── META-INF/
+Cloud Native Configuration   ▷   Traditional Configuration Approaches                   5 / 78
+Problems with Traditional Configuration
+
+
+
+   Challenges:
+   1. Tight coupling: Configuration bundled with code
+   2. Rebuild required: Changes need new build artifacts
+   3. Environment proliferation: Different artifacts per environment
+   4. No runtime flexibility: Cannot change without redeployment
+   5. Security risks: Credentials in version control
+   6. Audit trail gaps: Hard to track who changed what
+
+   These problems compound in distributed systems
+
+
+
+Cloud Native Configuration   ▷   Traditional Configuration Approaches   6 / 78
+The Fifteen-Factor App
+Methodology
+Fifteen-Factor Principles
+
+
+
+   Extension of [The Twelve-Factor App](https://12factor.net/) - Methodology for
+   building SaaS applications:
+   1. Codebase                                         7. Port binding
+   2. Dependencies                                     8. Concurrency       13. API First
+   3. Config                                           9. Disposability     14. Telemetry
+   4. Backing services                                10. Dev/prod parity   15. Authentication and
+   5. Build, release, run                             11. Logs                  Authorization
+   6. Processes                                       12. Admin processes
+
+   Originally from Heroku, now extended and widely adopted for cloud-native development
+
+
+Cloud Native Configuration   ▷   The Fifteen-Factor App Methodology                                  8 / 78
+Factor III: Configuration
+
+
+
+
+   “Store config in the environment”
+
+   Core Principle: “An app’s config is everything that is likely to vary between deployments.
+   A litmus test for whether an app has all config correctly factored out of the code is whether
+   the codebase could be made open source at any moment, without compromising any
+   credentials.”
+
+   Implication: Strict separation between code and configuration
+
+
+
+
+Cloud Native Configuration   ▷   The Fifteen-Factor App Methodology                                9 / 78
+Config and Code Separation
+
+
+
+
+   Figure 1: Each release is a combination of build and configuration, which is different for each
+                                           environment
+Cloud Native Configuration   ▷   The Fifteen-Factor App Methodology                              10 / 78
+Configuration vs Code
+
+   What belongs in code:
+   • Business logic
+   • Algorithm implementations
+   • Data structures
+   • Internal constants
+   • Default values
+
+   What belongs in configuration:
+   • Resource locations (URLs, file paths)
+   • Credentials and secrets
+   • Environment-specific values
+   • Operational parameters (timeouts, pool sizes)
+   • Feature flags
+
+Cloud Native Configuration   ▷   The Fifteen-Factor App Methodology   11 / 78
+Configuration Management
+Patterns
+Configuration Sources Hierarchy
+
+
+
+   Typical Priority Order (highest to lowest):
+   1. Runtime overrides (command-line arguments)
+   2. Environment variables (container/pod level)
+   3. External configuration service (centralized)
+   4. Configuration files (mounted volumes)
+   5. Default values (in code as fallbacks)
+
+   Each layer can override values from lower layers
+   Provides flexibility while maintaining sensible defaults
+
+
+
+Cloud Native Configuration   ▷   Configuration Management Patterns   13 / 78
+Configuration Strategies
+
+
+
+   Common Patterns:
+   1. Configuration Files: YAML, JSON, Properties files
+   2. Environment Variables: OS-level or container-level
+   3. Configuration Server: Centralized HTTP service
+   4. Service Registry: Combined with service discovery
+   5. Secret Managers: Specialized for credentials (Vault, AWS Secrets)
+   6. Feature Flags Service: Dynamic runtime behavior control
+
+   Often used in combination for different types of configuration
+
+
+
+Cloud Native Configuration   ▷   Configuration Management Patterns        14 / 78
+Centralized Configuration
+Management
+Why Centralize Configuration?
+
+
+
+
+   Drivers for Centralization:
+   • Scale: Managing config for dozens/hundreds of services
+   • Consistency: Ensure all instances use same configuration
+   • Auditability: Track who changed what and when
+   • Security: Centralized secrets management
+   • Flexibility: Update without redeploying services
+   • Operational efficiency: Single point of management
+
+
+
+
+Cloud Native Configuration   ▷   Centralized Configuration Management   16 / 78
+Centralized Configuration Architecture
+
+                                   Version Control (Git/SVN)
+                                           │
+                                           │ Configuration Files
+                                           ▼
+                                   ┌──────────────────┐
+                                   │ Configuration     │◄──── Administrators
+                                   │     Server        │      update config via Git
+                                   └────────┬─────────┘
+                                            │ HTTP/REST API
+                                            │
+                                   ┌────────┼────────┬────────┬────────┐
+                                   ▼        ▼        ▼         ▼        ▼
+                                 [App1] [App2] [App3] [App4] [App5]
+
+                                 Services fetch configuration at startup
+                                 and/or periodically refresh
+
+Cloud Native Configuration   ▷   Centralized Configuration Management                 17 / 78
+Configuration Server Responsibilities
+
+
+
+
+   Core Functions:
+   • Store configuration in version-controlled repository
+   • Serve configuration via standard API (REST)
+   • Support multiple environments (dev, test, prod)
+   • Handle secrets securely (encryption at rest/transit)
+   • Provide configuration versioning and rollback
+   • Support dynamic refresh without restart
+   • Audit all configuration access
+
+
+
+
+Cloud Native Configuration   ▷   Centralized Configuration Management   18 / 78
+Version Control for Configuration
+
+
+
+   Benefits of Git-backed Configuration:
+   1. History: Full audit trail of changes
+   2. Rollback: Revert to previous configurations
+   3. Branching: Test configuration changes safely
+   4. Review: Pull request workflow for changes
+   5. Backup: Distributed copies of configuration
+   6. Collaboration: Team-based configuration management
+
+   Treat configuration as code: version controlled, reviewed, tested
+
+
+
+Cloud Native Configuration   ▷   Centralized Configuration Management   19 / 78
+Configuration Best Practices
+Separation of Concerns
+
+
+
+
+   Layers of Configuration:
+   1. Application defaults: Sensible built-in values
+   2. Common configuration: Shared across all environments
+   3. Environment configuration: Environment-specific overrides
+   4. Service configuration: Service-specific settings
+   5. Instance configuration: Per-instance overrides (rare)
+
+   Use inheritance and composition to avoid duplication
+
+
+
+
+Cloud Native Configuration   ▷   Configuration Best Practices     21 / 78
+Configuration in Spring
+
+
+Properties and Profiles
+Spring Environment Abstraction
+
+
+
+
+      Figure 2: Spring Environment abstraction provides unified access to configuration sources
+Cloud Native Configuration   ▷   Configuration in Spring                                          23 / 78
+Properties: Key/Value Pairs for Configuration
+
+
+
+   e.g. application.yml
+   spring:
+       application:
+           name: catalog_service
+   server:
+     port: 9001
+     tomcat:
+       connection-timeout: 2s
+       keep-alive-timeout: 15s
+       threads:
+         max: 50
+         min-spare: 5
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring   24 / 78
+Properties: Order of Precedence
+
+
+
+
+   1. @TestPropertySource annotation on test classes
+   2. Command-line arguments
+   3. JVM System properties from System.getProperties()
+   4. OS environment variavles from System.getenv()
+   5. Configuration data files
+   6. @PropertySource annotation on @Configuration classes
+   7. Default properties from SpringApplication.getDefaultProperties()
+
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                 25 / 78
+Properties: Precedence and Profile-Specific Properties
+
+
+
+
+   Configuration data files can be further prioritized, starting with the highest
+   priority:
+   1. Profile-specific application properties files packaged outside your JAR
+   2. Default application properties packaged outside your JAR
+   3. Profile-specific application properties files packaged inside your JAR
+   4. Default application properties packaged inside your JAR
+
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                            26 / 78
+Managing Multiple Environments with Properties
+
+
+
+   Typical Deployment Pipeline:
+   Development → Testing → Staging → Production
+
+
+   Each environment needs different:
+   • Database connections
+   • External service endpoints
+   • Resource allocations
+   • Logging levels
+   • Feature flags
+   • Security policies
+
+
+Cloud Native Configuration   ▷   Configuration in Spring   27 / 78
+Configuration Profiles
+
+
+
+   Profile-based Configuration:
+   config-repo/
+   ├── application.yml                                     # Base config
+   ├── application-dev.yml                                 # Development overrides
+   ├── application-test.yml                                # Testing overrides
+   ├── application-staging.yml                             # Staging overrides
+   └── application-prod.yml                                # Production overrides
+
+
+   Activation: Select profile at runtime
+   Composition: Base + Profile = Final Configuration
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                             28 / 78
+How to Access Spring Properties?
+
+
+
+
+                                     Figure 3: Accessing Application Properties in Spring
+
+Cloud Native Configuration   ▷   Configuration in Spring                                    29 / 78
+Environment
+
+
+
+
+   • Most generic approach: use Environment abstraction
+   @Autowired
+   private Environment environment;
+   public String getServerPort() {
+     return environment.getProperty("server.port");
+   }
+
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring   30 / 78
+Property Injection
+
+
+
+
+   • Properties can also be injected without explicitly invoking the Environment object.
+   • Just like you use the @Autowired annotation for injecting Spring beans, you can apply the
+     @Value annotation to inject property values:
+
+
+
+   @Value("${server.port}")
+   private String serverPort;
+   public String getServerPort() {
+     return serverPort;
+   }
+
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                                         31 / 78
+Custom Properties
+
+
+
+
+                 @SpringBootApplication
+                 // Loads configuration data beans in the Spring context
+                 @ConfigurationPropertiesScan
+                 public class CatalogServiceApplication {
+                   public static void main(String[] args) {
+                     SpringApplication.run(CatalogServiceApplication.class, args);
+                   }
+                 }
+                             Listing 1: Enable scanning of configuration data Spring beans
+
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                                     32 / 78
+Custom Properties
+
+
+
+        // Marks the class as a source for config properties starting with “atu.”
+        @ConfigurationProperties(prefix = "atu")
+        public class AtuProperties {
+          // A message to welcome users.
+          // Field for the custom atu.greeting property, parsed as String
+          private String greeting;
+
+            public String getGreeting() { return greeting; }
+            public void setGreeting(String greeting) {this.greeting = greeting;}
+        }
+                                    Listing 2: Defining custom properties in a Spring bean
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                                     33 / 78
+Custom Properties
+
+
+
+
+                                    atu:
+                                      greeting: Welcome to the local book catalog!
+                                        Listing 3: Defining a value for a custom property
+
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                                    34 / 78
+Custom Properties
+
+       @RestController
+       // Bean to access the custom properties injected via constructor autowiring
+       public class HomeController {
+         private final AtuProperties atuProperties;
+
+           public HomeController(AtuProperties atuProperties) {
+             this.atuProperties = atuProperties;
+           }
+
+       // Uses the welcome message from the configuration data bean
+         @GetMapping("/")
+         public String getGreeting() {
+           return atuProperties.getGreeting();
+         }
+       }
+                     Listing 4: Using custom properties from a configuration properties bean
+Cloud Native Configuration   ▷   Configuration in Spring                                       35 / 78
+Property files packaged with code are useful for:
+• defining sensible default values for configuration
+• acting as specifications for what config properties your
+  application supports
+Profiles
+
+
+
+
+   Profiles are:
+   • logical groups of beans, only loaded if specified profile is active
+     ‣ e.g. bean responsible for generating test data
+   • Spring extends this to property files
+     ‣ define groups of config data only loaded if specific profile is active
+
+
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                        36 / 78
+Configuration Profiles
+
+
+   Profile-based Configuration:
+   config-repo/
+   ├── application.yml                                     # Base config
+   ├── application-dev.yml                                 # Development overrides
+   ├── application-test.yml                                # Testing overrides
+   ├── application-staging.yml                             # Staging overrides
+   └── application-prod.yml                                # Production overrides
+
+
+   Activation: Select profile at runtime
+   Composition: Base + Profile = Final Configuration
+   Precedence: Profile-specific properties take precedence
+
+
+Cloud Native Configuration   ▷   Configuration in Spring                             37 / 78
+Defining Active Profile
+
+
+     @Component
+     // Assigns the class to the testdata profile. It will be registered only when
+     the testdata profile is active.
+     @Profile("testdata")
+     public class BookDataLoader {
+       private final BookRepository bookRepository;
+       ...
+                         Listing 5: Loading book test data when the testdata profile is active
+
+                             bootRun {
+                               systemProperty 'spring.profiles.active', 'testdata'
+                             }
+                     Listing 6: Defining the active profiles for the development environment
+
+Cloud Native Configuration   ▷   Configuration in Spring                                         38 / 78
+Externalised Configuration
+
+
+One build, multiple
+configurations
+Config Sources
+
+
+
+
+     Figure 4: Spring Boot evaluates all property sources according to a precedence list. In the
+    end, each property will have the value defined from the source with the highest precedence.
+
+
+Cloud Native Configuration   ▷   Externalised Configuration                                        40 / 78
+Config via Commane-line Arguments
+
+
+
+
+   java -jar build/libs/catalog-service-0.0.1-SNAPSHOT.jar \
+       --atu.greeting="Welcome to the catalog from CLI"
+
+
+
+
+Cloud Native Configuration   ▷   Externalised Configuration    41 / 78
+Config via JVM System Properties
+
+
+
+
+   java -Datu.greeting="Welcome to the catalog from JVM" \
+       -jar build/libs/catalog-service-0.0.1-SNAPSHOT.jar
+
+
+
+
+Cloud Native Configuration   ▷   Externalised Configuration   42 / 78
+Config via Environment Variables
+
+
+
+
+   • Spring automatically reads environment variables
+   • Adds them to Environment object
+   $ ATU_GREETING="Welcome to the catalog from ENV"
+   $ java -jar build/libs/catalog-service-0.0.1-SNAPSHOT.jar
+
+   Relaxed Binding
+   • Linux convention: all capital letters with words separated by underscore, e.g.
+      ATU_GREETING
+   • Spring Boot automatically maps to the correct syntax, e.g. atu.greeting
+
+
+
+
+Cloud Native Configuration   ▷   Externalised Configuration                           43 / 78
+Config via Environment Variables
+
+
+
+
+   • Useful for config than depends on environment, e.g.
+     ‣ active profiles
+     ‣ port numbers
+     ‣ IP addresses
+     ‣ URLs
+   • Work on VMs, containers, Kubernetes clusters
+
+
+
+
+Cloud Native Configuration   ▷   Externalised Configuration   44 / 78
+Centralised Config with Spring
+Cloud Config Server
+Environment-Specific
+Configuration
+Managing Multiple Environments
+
+
+
+   Typical Deployment Pipeline:
+   Development → Testing → Staging → Production
+
+
+   Each environment needs different:
+   • Database connections
+   • External service endpoints
+   • Resource allocations
+   • Logging levels
+   • Feature flags
+   • Security policies
+
+
+Cloud Native Configuration   ▷   Environment-Specific Configuration   47 / 78
+Configuration Profiles
+
+
+
+   Profile-based Configuration:
+   config-repo/
+   ├── application.yml                                                # Base config
+   ├── application-dev.yml                                            # Development overrides
+   ├── application-test.yml                                           # Testing overrides
+   ├── application-staging.yml                                        # Staging overrides
+   └── application-prod.yml                                           # Production overrides
+
+
+   Activation: Select profile at runtime
+   Composition: Base + Profile = Final Configuration
+
+
+
+Cloud Native Configuration   ▷   Environment-Specific Configuration                             48 / 78
+Environment Variables vs Profiles
+
+
+   Environment Variables:
+   • Good for secrets and infrastructure details
+   • Platform-provided (Kubernetes, Cloud Foundry)
+   • Simple key-value pairs
+
+   Configuration Profiles:
+   • Good for structured configuration
+   • Application-level concerns
+   • Complex nested structures
+
+   Best Practice: Use both - profiles for structure, env vars for overrides
+
+
+Cloud Native Configuration   ▷   Environment-Specific Configuration           49 / 78
+Dynamic Configuration
+The Need for Runtime Configuration Changes
+
+
+
+   Scenarios requiring dynamic updates:
+   • Feature flag toggling
+   • Circuit breaker threshold adjustments
+   • Rate limiting changes
+   • Logging level modifications
+   • A/B testing parameter changes
+   • Emergency operational adjustments
+
+   Goal: Change behavior without restarting services
+
+
+
+Cloud Native Configuration   ▷   Dynamic Configuration   51 / 78
+Configuration Refresh Mechanisms
+
+
+
+
+   Approaches:
+   1. Polling: Periodically check for changes
+   2. Push notifications: Server notifies of changes
+   3. Event bus: Broadcast configuration change events
+   4. Watch mechanism: File system or API watchers
+   5. Manual trigger: Operator-initiated refresh
+
+   Trade-offs between timeliness, complexity, and load
+
+
+
+
+Cloud Native Configuration   ▷   Dynamic Configuration   52 / 78
+Handling Configuration Changes Safely
+
+
+
+
+   Considerations:
+   • Not all configuration can change at runtime
+   • Some requires graceful degradation
+   • Connection pools may need draining
+   • Circuit breakers need state management
+   • Cached values must be invalidated
+
+   Pattern: Mark refreshable vs immutable configuration clearly
+
+
+
+
+Cloud Native Configuration   ▷   Dynamic Configuration            53 / 78
+Configuration in Distributed
+Systems
+Consistency Challenges
+
+
+   Problems in Distributed Configuration:
+   • Service instances may have different configuration versions
+   • Network partitions can prevent updates
+   • Propagation delays create temporary inconsistency
+   • Some instances may fail to refresh
+
+   Mitigation:
+   • Version configuration explicitly
+   • Use health checks to verify configuration
+   • Implement gradual rollout mechanisms
+   • Monitor for configuration drift
+
+
+Cloud Native Configuration   ▷   Configuration in Distributed Systems   55 / 78
+Configuration and Service Discovery
+
+
+
+   Integration Patterns:
+   • Configuration server location via service registry
+   • Service endpoints in configuration
+   • Dynamic service routing based on config
+
+                                        Service → Service Registry → Config Server
+                                                  (find)              (fetch)
+
+
+   Bootstrap problem: How do services find the config server?
+
+
+
+Cloud Native Configuration   ▷   Configuration in Distributed Systems                56 / 78
+High Availability for Configuration
+
+
+   Configuration Server is Critical Infrastructure:
+   • Single point of failure if not HA
+   • All services depend on it at startup
+   • Must be highly available
+
+   HA Strategies:
+   • Multiple config server instances
+   • Client-side caching
+   • Fallback to local configuration
+   • Use of load balancers
+   • Quick failover mechanisms
+
+
+Cloud Native Configuration   ▷   Configuration in Distributed Systems   57 / 78
+Spring Cloud Config
+Implementation
+Spring Cloud Config Overview
+
+
+
+   Now that we understand the principles, let’s see an implementation:
+   Spring Cloud Config provides:
+   • HTTP-based configuration server
+   • Git/SVN backend support
+   • Client libraries for easy integration
+   • Encryption/decryption support
+   • Multiple environment support
+
+   It implements the patterns we’ve discussed
+
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation      59 / 78
+Architecture Components
+
+   Config Server:
+   • Spring Boot application with @EnableConfigServer
+   • Connects to Git repository
+   • Exposes REST API
+
+   Config Client:
+   • Dependency in service applications
+   • Fetches configuration at startup
+   • Can refresh configuration dynamically
+
+   Config Repository:
+   • Git repository containing YAML/Properties files
+   • Organized by application and profile
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   60 / 78
+Configuration Server Setup
+
+   Dependencies:
+   dependencies {
+       implementation 'org.springframework.cloud:spring-cloud-config-server'
+       implementation 'org.springframework.boot:spring-boot-starter-web'
+   }
+
+   Enable Config Server:
+   @SpringBootApplication
+   @EnableConfigServer
+   public class ConfigServiceApplication {
+       public static void main(String[] args) {
+           SpringApplication.run(
+               ConfigServiceApplication.class, args);
+       }
+   }
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation            61 / 78
+Config Server Configuration
+   application.yml:
+   server:
+     port: 8888
+
+   spring:
+     application:
+       name: config-service
+     cloud:
+       config:
+         server:
+           git:
+             uri: https://github.com/org/config-repo
+             default-label: main
+             search-paths:
+               - '{application}'
+
+   Points to Git repository containing configuration
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   62 / 78
+Git Repository Structure
+
+
+
+   Organizing Configuration Files:
+   config-repo/
+   ├── application.yml                                                # Default for all
+   ├── catalog-service.yml                                            # Catalog service base
+   ├── catalog-service-dev.yml                                        # Catalog dev
+   ├── catalog-service-prod.yml                                       # Catalog prod
+   ├── order-service.yml
+   ├── order-service-dev.yml
+   └── order-service-prod.yml
+
+
+   Naming: {application}-{profile}.yml
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation                            63 / 78
+Config Server REST API
+
+
+   Endpoints:
+   /{application}/{profile}[/{label}]
+   /{application}-{profile}.yml
+   /{label}/{application}-{profile}.yml
+
+
+   Examples:
+   http://localhost:8888/catalog-service/prod
+   http://localhost:8888/catalog-service-prod.yml
+   http://localhost:8888/main/catalog-service-prod.yml
+
+
+   Returns merged configuration as JSON or YAML
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   64 / 78
+Example Configuration Response
+
+   GET /catalog-service/prod
+   {
+       "name": "catalog-service",
+       "profiles": ["prod"],
+       "label": "main",
+       "version": "c3653ffec2",
+       "state": null,
+       "propertySources": [
+         {
+           "name": "catalog-service-prod.yml",
+           "source": {
+             "atu.greeting": "Welcome to production!",
+             "spring.datasource.url": "jdbc:..."
+           }
+           ...
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   65 / 78
+Spring Boot Configuration Sources
+
+
+
+
+   Spring Boot’s Configuration Hierarchy:
+   1. Command line arguments
+   2. Java System properties
+   3. OS environment variables
+   4. Profile-specific application properties
+   5. Default properties
+
+   Higher sources override lower sources
+
+
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   66 / 78
+Application Properties Files
+   application.yml Example:
+   spring:
+     application:
+       name: catalog-service
+     datasource:
+       url: jdbc:postgresql://localhost/catalog
+       username: ${DB_USER:postgres}
+       password: ${DB_PASSWORD}
+
+   server:
+     port: 8080
+
+   atu:
+     greeting: "Welcome to the catalog!"
+
+
+   Syntax: ${VAR:default} allows environment overrides
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   67 / 78
+Custom Configuration Properties
+
+   Type-Safe Configuration:
+   @ConfigurationProperties(prefix = "atu")
+   public class AtuProperties {
+       private String greeting;
+
+           public String getGreeting() {
+               return greeting;
+           }
+
+           public void setGreeting(String greeting) {
+               this.greeting = greeting;
+           }
+   }
+
+   Maps external properties to Java objects
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   68 / 78
+Using Configuration Properties
+
+   Dependency Injection:
+   @RestController
+   public class HomeController {
+       private final AtuProperties props;
+
+           public HomeController(AtuProperties props) {
+               this.props = props;
+           }
+
+           @GetMapping("/")
+           public String home() {
+               return props.getGreeting();
+           }
+   }
+
+   Spring Boot initializes configuration beans at startup
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   69 / 78
+Config Client Setup
+
+
+   1. Add Dependency:
+   implementation 'org.springframework.cloud:spring-cloud-starter-config'
+
+
+   2. Configure Connection:
+   spring:
+     application:
+       name: catalog-service
+     config:
+       import: "optional:configserver:http://localhost:8888"
+
+
+   optional: allows fallback to local config if server unavailable
+
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation         70 / 78
+Configuration Resolution Process
+
+
+
+   When application starts:
+   1. Client contacts Config Server
+   2. Requests config for application name and profile
+   3. Server fetches from Git repository
+   4. Server merges base + profile configuration
+   5. Server returns merged configuration
+   6. Client merges with local configuration
+   7. Client merges with environment variables
+   8. Application starts with final configuration
+
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   71 / 78
+Spring Profiles
+
+
+   Profile-based Configuration:
+   • application.yml - default
+   • application-dev.yml - development
+   • application-prod.yml - production
+   • application-testdata.yml - test data
+
+   Activation:
+   java -jar app.jar --spring.profiles.active=prod
+
+   export SPRING_PROFILES_ACTIVE=prod
+
+
+   Multiple profiles can be active simultaneously
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   72 / 78
+Configuration Refresh
+
+
+   Dynamic Configuration Updates:
+   Add actuator:
+   implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+
+   Mark beans for refresh:
+   @RefreshScope
+   @RestController
+   public class HomeController { }
+
+
+   Trigger:
+   curl -X POST http://localhost:8080/actuator/refresh
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation         73 / 78
+Alternative Backends
+
+
+
+   Config Server supports multiple backends:
+   • Git - Version control, audit trail
+   • SVN - Legacy version control
+   • Native - Local filesystem (dev only)
+   • Vault - HashiCorp Vault for secrets
+   • JDBC - Database-backed
+   • AWS Parameter Store - AWS native
+   • Azure Key Vault - Azure native
+
+   Can use multiple backends simultaneously
+
+
+Cloud Native Configuration   ▷   Spring Cloud Config Implementation   74 / 78
+Summary
+Configuration Evolution
+
+
+
+
+   Maturity Journey:
+
+    Level Approach
+      1 Hard-coded values in source
+      2 Properties files in deployment artifact
+      3 Environment variables
+      4 External configuration files
+      5 Centralized configuration server
+      6 Dynamic refresh capability
+
+
+
+
+Cloud Native Configuration   ▷   Summary          76 / 78
+Key Principles Recap
+
+
+
+
+   1. Separate code from configuration
+   2. Store config in version control (not credentials)
+   3. Use environment variables for overrides
+   4. Centralize configuration for distributed systems
+   5. Support multiple environments with profiles
+   6. Encrypt sensitive data always
+   7. Validate configuration at startup
+   8. Enable dynamic refresh where possible
+
+
+
+
+Cloud Native Configuration   ▷   Summary                  77 / 78
+Cloud Native Configuration Characteristics
+
+
+
+
+   Cloud-native configuration is:
+   • External: Separated from deployment artifacts
+   • Centralized: Single source of truth
+   • Versioned: Tracked in version control
+   • Environment-aware: Different configs per environment
+   • Dynamic: Changeable without redeployment
+   • Secure: Encrypted sensitive values
+   • Auditable: Full history of changes
+
+
+
+
+Cloud Native Configuration   ▷   Summary                    78 / 78
+

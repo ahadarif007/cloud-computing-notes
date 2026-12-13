@@ -1,0 +1,80 @@
+                        Atlantic Technological University
+                                     SAMPLE EXAM
+
+ MODULE:                        COMP09034 – Cloud Native Computing
+ PROGRAMME(S):                  MASTER OF SCIENCE IN COMPUTING
+ EXAMINERS:                     Dr. John French        (Internal)
+                                Dr. Irina Tal          (External)
+
+
+ TIME ALLOWED:                  2 hours
+ INSTRUCTIONS:                  Answer 3 questions
+
+
+
+
+ Please do not turn this page until you are instructed to do so.
+
+There are no additional requirements for this paper.
+
+
+COMP09034 – Cloud Native Computing                                   Page 1 of 3
+SAMPLE EXAM
+Question 1 (50 marks)
+   The Cloud Native Computing Foundation (CNCF) definition describes cloud native ap-
+   plications as being scalable, loosely coupled, resilient, manageable, and observable.
+    (a) Select any three of these properties and explain what each means in the context of
+        a distributed application.                                                      (20 marks)
+
+    (b) For each property you selected, describe a specific architectural pattern or practice
+        that helps achieve it.                                                             (15 marks)
+
+     (c) Explain why these properties become increasingly important as applications grow
+         from serving hundreds of users to serving millions of users globally.         (15 marks)
+
+
+Question 2 (50 marks)
+    (a) Explain the key differences between containers and virtual machines in terms of what
+        is virtualised, resource overhead, and startup time                               (20 marks)
+
+    (b) A developer is designing a three-tier application (web frontend, API backend, database).
+        Propose a network architecture using Docker networks that implements the principle
+        of least privilege, and explain your reasoning.                                    (15 marks)
+
+     (c) Explain why centralised configuration becomes valuable as the number of services
+         and environments increases. What problems does it solve that local configuration
+         files cannot?                                                                 (15 marks)
+
+
+Question 3 (50 marks)
+    (a) Describe the concept of ”known unknowns” versus ”unknown unknowns” and explain
+        how this distinction relates to monitoring versus observability.
+                                                                                          (20 marks)
+
+    (b) Describe the main components of the Kubernetes control plane and explain the
+        responsibility of each component.                                         (15 marks)
+
+     (c) Describe how Kubernetes achieves self-healing for Pods. What happens when a Pod
+         fails, and what components are involved in the recovery process?             (15 marks)
+
+
+Question 4 (50 marks)
+    (a) Describe the problems that Continuous Integration addresses, particularly around
+        integration, feedback loops, and build reliability.                           (20 marks)
+
+
+
+COMP09034 – Cloud Native Computing                                                Page 2 of 3
+SAMPLE EXAM
+    (b) Explain the role of container registries in a CI/CD pipeline and describe the workflow
+        from source code to deployed container.                                              (15 marks)
+
+     (c) Explain the core principles of GitOps and how the pull-based deployment model
+         differs from traditional CI/CD push-based deployment.                      (15 marks)
+
+
+
+
+COMP09034 – Cloud Native Computing                                                 Page 3 of 3
+SAMPLE EXAM
+
