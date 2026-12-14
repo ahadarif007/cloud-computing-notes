@@ -22,7 +22,7 @@ Approx. time per question: 40 min. Split it as (a) 16 min, (b) 12 min, (c) 12 mi
 
 ### 1(b) A pattern or practice for each (15)
 
-![Five properties mapped to patterns](figures/2c-five-properties.png)
+![Five properties mapped to patterns](figures/img/2c-five-properties.png)
 
 - **Scalable → stateless horizontal scaling behind a load balancer.** Keep session and state out of the instance (in a DB or cache, per 12-factor VI *Processes*) so any replica can serve any request. A load balancer (K8s Service, AWS ALB) spreads traffic. An auto-scaler (K8s Horizontal Pod Autoscaler, EC2 Auto Scaling) adds or removes replicas from metrics such as CPU or queue depth.
 - **Loosely coupled → asynchronous messaging.** The producer puts work on a queue (SQS) or publishes an event to a topic (SNS) instead of calling the consumer directly. Producer and consumer no longer need to be up at the same time or run at the same speed, and either can scale or change on its own. The queue also buffers traffic spikes. Combined with microservices that each own their data, this removes hidden coupling.
@@ -32,7 +32,7 @@ Approx. time per question: 40 min. Split it as (a) 16 min, (b) 12 min, (c) 12 mi
 
 ### 1(c) Why these matter more from hundreds to millions of users globally (15)
 
-![Failure probability at scale](figures/qa-1c-failure-at-scale.png)
+![Failure probability at scale](figures/img/qa-1c-failure-at-scale.png)
 
 | Hundreds of users | Millions of users, global |
 |---|---|
@@ -53,7 +53,7 @@ Approx. time per question: 40 min. Split it as (a) 16 min, (b) 12 min, (c) 12 mi
 
 ### 2(a) Containers vs virtual machines: what is virtualised, overhead, startup time (20)
 
-![Virtual machines vs containers](figures/4a-vm-vs-container.png)
+![Virtual machines vs containers](figures/img/4a-vm-vs-container.png)
 
 **What is virtualised.**
 - *VM (hardware virtualisation):* a hypervisor presents virtual CPU, memory, disk and network devices. Type 1 (ESXi, KVM, Xen) runs on bare metal; Type 2 (VirtualBox) runs on a host OS. Each VM boots a **complete guest OS with its own kernel**, so different OSes can share one host. Isolation is strong because the boundary is the hardware abstraction.
@@ -78,7 +78,7 @@ Approx. time per question: 40 min. Split it as (a) 16 min, (b) 12 min, (c) 12 mi
 
 ### 2(b) Three-tier Docker network design with least privilege (15)
 
-![Least-privilege three-tier Docker networks](figures/5a-docker-three-tier-networks.png)
+![Least-privilege three-tier Docker networks](figures/img/5a-docker-three-tier-networks.png)
 
 ```bash
 docker network create frontend-net
@@ -99,7 +99,7 @@ Reasoning:
 
 ### 2(c) Why centralised configuration matters as services and environments grow (15)
 
-![Config sprawl vs centralised config](figures/qa-2c-config-sprawl.png)
+![Config sprawl vs centralised config](figures/img/qa-2c-config-sprawl.png)
 
 Config sprawl grows multiplicatively: *services × environments × instances* (for example 30 services × 4 environments = 120 config sets, on hundreds of instances). Local config files bundled with or placed beside each service cannot keep up:
 
@@ -120,7 +120,7 @@ Caveats worth mentioning: the config server becomes critical infrastructure, so 
 
 ### 3(a) Known unknowns vs unknown unknowns; monitoring vs observability (20)
 
-![Monitoring vs observability](figures/7a-monitoring-vs-observability.png)
+![Monitoring vs observability](figures/img/7a-monitoring-vs-observability.png)
 
 - **Known unknowns** are questions you can anticipate even though the answer changes: *what is the error rate? p99 latency? memory use? is the health check passing? is the disk filling up?* You decide in advance what to measure and set thresholds.
 - **Unknown unknowns** are problems you did not predict and so did not instrument for specifically: *why do requests fail only on Tuesdays? why is only this one customer affected? why are requests from Germany slower than from Ireland? what happens when services A, B and C interact under load?*
@@ -130,7 +130,7 @@ Caveats worth mentioning: the config server becomes critical infrastructure, so 
 
 ### 3(b) Kubernetes control plane components and responsibilities (15)
 
-![Kubernetes cluster architecture](figures/6a-k8s-architecture.png)
+![Kubernetes cluster architecture](figures/img/6a-k8s-architecture.png)
 
 | Component | Responsibility |
 |---|---|
@@ -146,9 +146,9 @@ Caveats worth mentioning: the config server becomes critical infrastructure, so 
 
 Self-healing comes from the **declarative desired-state model plus continuous reconciliation**. A Deployment declares `replicas: 3`; the system keeps working to make actual = desired.
 
-![Two self-healing paths](figures/qa-3c-self-healing-paths.png)
+![Two self-healing paths](figures/img/qa-3c-self-healing-paths.png)
 
-![Self-healing message sequence](figures/6d-self-healing-sequence.png)
+![Self-healing message sequence](figures/img/6d-self-healing-sequence.png)
 
 1. **Container-level failure (process crash or hang).** The **kubelet** on the node watches its containers. If the process exits, or the **liveness probe** (e.g. HTTP `/actuator/health`) fails `failureThreshold` times, the kubelet **restarts the container** in the same Pod under the `restartPolicy`, with exponential backoff (CrashLoopBackOff) if it keeps failing. It reports status to the API server.
 2. **Pod-level failure (Pod deleted or evicted, or the node lost).** The kubelet stops heartbeating, so the **node controller** marks the node `NotReady` and its Pods are evicted. The **ReplicaSet controller** (in kube-controller-manager), watching through the API server, sees actual replicas (2) < desired (3) and **creates a replacement Pod** object, stored in **etcd**.
@@ -164,7 +164,7 @@ Components involved: kubelet, container runtime, API server, etcd, controller ma
 
 ### 4(a) Problems Continuous Integration addresses (20)
 
-![Without CI vs with CI](figures/qa-4a-ci-feedback.png)
+![Without CI vs with CI](figures/img/qa-4a-ci-feedback.png)
 
 **Definition:** developers integrate small changes into a shared mainline frequently (at least daily). Every push triggers an **automated build and test** on a CI server (e.g. GitHub Actions). Broken builds are fixed immediately and the build is kept fast.
 
@@ -180,7 +180,7 @@ Components involved: kubelet, container runtime, API server, etcd, controller ma
 - **Traceability and rollback** through tags (the commit SHA maps an image to exact source); redeploying a previous tag is a rollback.
 - **Access control** (private repos, pull secrets/IAM), **vulnerability scanning**, and layer de-duplication and caching for fast pulls.
 
-![Registry hand-off](figures/qa-4b-registry-flow.png)
+![Registry hand-off](figures/img/qa-4b-registry-flow.png)
 
 1. **Commit/push** triggers the pipeline.
 2. **Commit stage:** compile, run tests and a security scan; stop if anything fails.
@@ -201,7 +201,7 @@ Components involved: kubelet, container runtime, API server, etcd, controller ma
 | **Pulled automatically** | software agents (Argo CD, Flux) running *inside* the cluster pull approved state from Git |
 | **Continuously reconciled** | agents constantly compare actual vs desired and correct **drift** (self-heal) |
 
-![Push vs pull deployment](figures/8c-push-vs-pull.png)
+![Push vs pull deployment](figures/img/8c-push-vs-pull.png)
 
 | | Push (traditional CD) | Pull (GitOps) |
 |---|---|---|

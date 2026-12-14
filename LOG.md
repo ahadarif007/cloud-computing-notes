@@ -34,6 +34,10 @@
 | 22:55 | Rewrote `README.md`: removed all Mermaid and the sample-exam marks chart; added ★/★★/★★★ importance per section and sub-topic; embedded all 36 PNGs | ✓ |
 | 23:20 | QA diagrams: built 5 answer-specific figures (`figures/qa-*`: failure-at-scale chart, config sprawl, self-healing paths, CI feedback timeline, registry hand-off); all pass skill checks; exported at 2x | ✓ |
 | 23:25 | `SAMPLE_EXAM_QA.md`: replaced all 10 Mermaid blocks with PNGs (5 new + 5 shared with README), added the scale chart to 1(c) and the self-healing sequence to 3(c); 12 images, 0 Mermaid | ✓ |
+| 2026-12-14 | README rewrite: added short reading text per section and diagram, filled Docker/K8s gaps found against lecture headings (port publishing, masquerading, default-bridge limits, Dockerfile instructions, labels/selectors, multi-container Pods, Service types, namespaces, rolling-update params), removed §11 project | ✓ |
+| 2026-12-14 | Recolour: added warning red `#b3261e` (failure/blocked states only) to the blueprint palette; retagged failure nodes in 7 diagrams; rebuilt and re-exported all 41 PNGs; checks 0 findings | ✓ |
+| 2026-12-14 | Palette switched to diagram-design Default (paper #f5f5f5, ink #2d3142, accent #bf4520); failure states now dashed slate instead of red; project marker set to `profile: default`; all 41 PNGs rebuilt and re-exported, checks 0 findings | ✓ |
+| 2026-12-14 | Moved PNGs to `figures/img/` and updated README/QA links (forces Markdown preview to reload the recoloured images) | ✓ |
 ## Not captured
 - `presentation.pdf` (paper presentation brief) and your submission `Cloud Container Technologies.pptx`: not among the downloaded files
 - Verbatim copies of the 6 private lab repos: content read and summarised as concepts only

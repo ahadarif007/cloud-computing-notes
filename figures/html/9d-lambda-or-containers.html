@@ -7,14 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f5f5f5; color: #2d3142;
            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
     .frame { max-width: 1240px; width: 100%; }
     .diagram-container { width: 100%; overflow-x: auto; }
     .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
-               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+               text-transform: uppercase; color: #4f5d75; margin-bottom: 0.5rem; }
     h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
-         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+         line-height: 1.15; color: #2d3142; margin-bottom: 1.5rem; }
     svg { width: 100%; min-width: 960px; display: block; }
     @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
   </style>
@@ -28,61 +28,61 @@
 <title id="9d-lambda-or-containers-title">Lambda or containers?</title>
 <desc id="9d-lambda-or-containers-desc">Three yes/no questions about duration, resources and load pattern that route a workload to containers or to Lambda.</desc>
 <defs>
-<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
-<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
-<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#bf4520"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 </defs>
-<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
 <rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
-<path d="M 240,108 L 300,108" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-<path d="M 500,108 L 560,108" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-<path d="M 760,108 L 820,108" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-<path d="M 140,144 L 140,240" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<path d="M 400,144 L 400,240" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<path d="M 660,144 L 660,240" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<rect x="259.0" y="88.0" width="22" height="12" rx="2" fill="#f4f7fb"/>
-<text x="270" y="97.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
-<rect x="519.0" y="88.0" width="22" height="12" rx="2" fill="#f4f7fb"/>
-<text x="530" y="97.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
-<rect x="779.0" y="88.0" width="22" height="12" rx="2" fill="#f4f7fb"/>
-<text x="790" y="97.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
-<rect x="148.0" y="186.0" width="28" height="12" rx="2" fill="#f4f7fb"/>
-<text x="162" y="195.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
-<rect x="408.0" y="186.0" width="28" height="12" rx="2" fill="#f4f7fb"/>
-<text x="422" y="195.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
-<rect x="668.0" y="186.0" width="28" height="12" rx="2" fill="#f4f7fb"/>
-<text x="682" y="195.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
-<rect x="40" y="72" width="200" height="72" rx="6" fill="#f4f7fb"/>
-<rect x="40" y="72" width="200" height="72" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<rect x="48" y="79" width="28" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
-<text x="62.0" y="88" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">Q1</text>
-<text x="140" y="114.0" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Runs &gt; 15 min?</text>
-<text x="140" y="132.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Lambda hard limit</text>
-<rect x="300" y="72" width="200" height="72" rx="6" fill="#f4f7fb"/>
-<rect x="300" y="72" width="200" height="72" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<rect x="308" y="79" width="28" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
-<text x="322.0" y="88" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">Q2</text>
-<text x="400" y="114.0" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&gt; 10 GB RAM or GPU?</text>
-<text x="400" y="132.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Lambda resource limit</text>
-<rect x="560" y="72" width="200" height="72" rx="6" fill="#f4f7fb"/>
-<rect x="560" y="72" width="200" height="72" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<rect x="568" y="79" width="28" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
-<text x="582.0" y="88" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">Q3</text>
-<text x="660" y="114.0" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Steady 24/7 load?</text>
-<text x="660" y="132.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">always busy</text>
-<rect x="820" y="72" width="100" height="72" rx="6" fill="#f4f7fb"/>
-<rect x="820" y="72" width="100" height="72" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
-<text x="870" y="105.0" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Lambda</text>
-<text x="870" y="123.8" fill="#3d4f72" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">pay per ms</text>
-<rect x="40" y="240" width="720" height="64" rx="6" fill="#f4f7fb"/>
-<rect x="40" y="240" width="720" height="64" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
-<text x="400" y="268.8" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Containers: ECS · EKS · Fargate · App Runner</text>
-<text x="400" y="287.6" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">long-running, big, legacy, or steady (fixed cost is cheaper)</text>
-<text x="870" y="168" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">spiky, event-</text>
-<text x="870" y="184" fill="#3d4f72" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">driven, short</text>
-<text x="40" y="340" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Lambda: max 15 min, up to 10 GB memory, sync / async / event-source (SQS, streams) invocation, scales to zero.</text>
+<path d="M 240,108 L 300,108" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 500,108 L 560,108" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 760,108 L 820,108" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 140,144 L 140,240" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 400,144 L 400,240" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 660,144 L 660,240" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="259.0" y="88.0" width="22" height="12" rx="2" fill="#f5f5f5"/>
+<text x="270" y="97.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="519.0" y="88.0" width="22" height="12" rx="2" fill="#f5f5f5"/>
+<text x="530" y="97.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="779.0" y="88.0" width="22" height="12" rx="2" fill="#f5f5f5"/>
+<text x="790" y="97.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<rect x="148.0" y="186.0" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="162" y="195.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="408.0" y="186.0" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="422" y="195.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="668.0" y="186.0" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="682" y="195.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<rect x="40" y="72" width="200" height="72" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="72" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="48" y="79" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="62.0" y="88" fill="#2d3142" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">Q1</text>
+<text x="140" y="114.0" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Runs &gt; 15 min?</text>
+<text x="140" y="132.8" fill="#4f5d75" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Lambda hard limit</text>
+<rect x="300" y="72" width="200" height="72" rx="6" fill="#f5f5f5"/>
+<rect x="300" y="72" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="308" y="79" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="322.0" y="88" fill="#2d3142" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">Q2</text>
+<text x="400" y="114.0" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&gt; 10 GB RAM or GPU?</text>
+<text x="400" y="132.8" fill="#4f5d75" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">Lambda resource limit</text>
+<rect x="560" y="72" width="200" height="72" rx="6" fill="#f5f5f5"/>
+<rect x="560" y="72" width="200" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="568" y="79" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="582.0" y="88" fill="#2d3142" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">Q3</text>
+<text x="660" y="114.0" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Steady 24/7 load?</text>
+<text x="660" y="132.8" fill="#4f5d75" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">always busy</text>
+<rect x="820" y="72" width="100" height="72" rx="6" fill="#f5f5f5"/>
+<rect x="820" y="72" width="100" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="870" y="105.0" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Lambda</text>
+<text x="870" y="123.8" fill="#4f5d75" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">pay per ms</text>
+<rect x="40" y="240" width="720" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="240" width="720" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="400" y="268.8" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Containers: ECS · EKS · Fargate · App Runner</text>
+<text x="400" y="287.6" fill="#4f5d75" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">long-running, big, legacy, or steady (fixed cost is cheaper)</text>
+<text x="870" y="168" fill="#4f5d75" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">spiky, event-</text>
+<text x="870" y="184" fill="#4f5d75" font-size="10" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">driven, short</text>
+<text x="40" y="340" fill="#4f5d75" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Lambda: max 15 min, up to 10 GB memory, sync / async / event-source (SQS, streams) invocation, scales to zero.</text>
 </svg>
     </div>
   </div>

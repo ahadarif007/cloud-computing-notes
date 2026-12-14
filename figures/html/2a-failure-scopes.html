@@ -7,14 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f5f5f5; color: #2d3142;
            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
     .frame { max-width: 1240px; width: 100%; }
     .diagram-container { width: 100%; overflow-x: auto; }
     .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
-               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+               text-transform: uppercase; color: #4f5d75; margin-bottom: 0.5rem; }
     h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
-         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+         line-height: 1.15; color: #2d3142; margin-bottom: 1.5rem; }
     svg { width: 100%; min-width: 960px; display: block; }
     @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
   </style>
@@ -28,84 +28,84 @@
 <title id="2a-failure-scopes-title">Designing for failure: single AZ vs multi-AZ vs multi-region</title>
 <desc id="2a-failure-scopes-desc">Three deployments of increasing redundancy and the largest failure each one survives.</desc>
 <defs>
-<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
-<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
-<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#bf4520"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 </defs>
-<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
 <rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
-<rect x="40" y="40" width="264" height="300" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
-<rect x="52" y="34" width="68" height="12" rx="2" fill="#f4f7fb"/>
-<text x="58" y="43" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">SINGLE AZ</text>
-<rect x="56" y="84" width="232" height="188" rx="6" fill="none" stroke="#b7c3d4" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="64" y="98" fill="#4a6285" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION A</text>
-<rect x="348" y="40" width="264" height="300" rx="8" fill="rgba(26,39,68,0.025)" stroke="rgba(26,39,68,0.16)" stroke-width="0.9"/>
-<rect x="360" y="34" width="62" height="12" rx="2" fill="#f4f7fb"/>
-<text x="366" y="43" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">MULTI-AZ</text>
-<rect x="364" y="84" width="232" height="188" rx="6" fill="none" stroke="#b7c3d4" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="372" y="98" fill="#4a6285" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION A</text>
-<rect x="656" y="40" width="264" height="300" rx="8" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="0.9"/>
-<rect x="668" y="34" width="87" height="12" rx="2" fill="#f4f7fb"/>
-<text x="674" y="43" fill="#1b4f9c" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">MULTI-REGION</text>
-<rect x="672" y="84" width="232" height="88" rx="6" fill="none" stroke="#b7c3d4" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="680" y="98" fill="#4a6285" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION A</text>
-<rect x="672" y="180" width="232" height="88" rx="6" fill="none" stroke="#b7c3d4" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="680" y="194" fill="#4a6285" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION B</text>
-<rect x="68" y="106" width="64" height="138" rx="6" fill="#f4f7fb"/>
-<rect x="68" y="106" width="64" height="138" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="140" y="106" width="64" height="138" rx="6" fill="#f4f7fb"/>
-<rect x="140" y="106" width="64" height="138" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="212" y="106" width="64" height="138" rx="6" fill="#f4f7fb"/>
-<rect x="212" y="106" width="64" height="138" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="376" y="106" width="64" height="138" rx="6" fill="#f4f7fb"/>
-<rect x="376" y="106" width="64" height="138" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="448" y="106" width="64" height="138" rx="6" fill="#f4f7fb"/>
-<rect x="448" y="106" width="64" height="138" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="520" y="106" width="64" height="138" rx="6" fill="#f4f7fb"/>
-<rect x="520" y="106" width="64" height="138" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="684" y="106" width="64" height="56" rx="6" fill="#f4f7fb"/>
-<rect x="684" y="106" width="64" height="56" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="756" y="106" width="64" height="56" rx="6" fill="#f4f7fb"/>
-<rect x="756" y="106" width="64" height="56" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="828" y="106" width="64" height="56" rx="6" fill="#f4f7fb"/>
-<rect x="828" y="106" width="64" height="56" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="684" y="202" width="64" height="56" rx="6" fill="#f4f7fb"/>
-<rect x="684" y="202" width="64" height="56" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="756" y="202" width="64" height="56" rx="6" fill="#f4f7fb"/>
-<rect x="756" y="202" width="64" height="56" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<rect x="828" y="202" width="64" height="56" rx="6" fill="#f4f7fb"/>
-<rect x="828" y="202" width="64" height="56" rx="6" fill="#f4f7fb" stroke="#b7c3d4" stroke-width="1"/>
-<text x="172" y="66" fill="#4a6285" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">e.g. IMDb (2015)</text>
-<text x="100" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
-<rect x="78" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="100" y="189.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="172" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
-<text x="244" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
-<text x="172" y="312" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">survives: one server</text>
-<text x="480" y="66" fill="#4a6285" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">e.g. Nest (2015)</text>
-<text x="408" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
-<rect x="386" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="408" y="189.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="480" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
-<rect x="458" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="480" y="189.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="552" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
-<rect x="530" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="552" y="189.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="480" y="312" fill="#1a2744" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">survives: a data-centre (AZ) outage</text>
-<text x="788" y="66" fill="#4a6285" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">e.g. Netflix (2015)</text>
-<text x="716" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
-<rect x="694" y="132.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="716" y="147.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="788" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
-<rect x="766" y="132.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="788" y="147.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="860" y="120" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
-<rect x="838" y="132.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="860" y="147.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="716" y="216" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
-<rect x="694" y="228.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="716" y="243.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="788" y="216" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
-<rect x="766" y="228.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="788" y="243.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="860" y="216" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
-<rect x="838" y="228.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/><text x="860" y="243.0" fill="#1a2744" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
-<text x="788" y="312" fill="#1b4f9c" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">survives: a whole region outage</text>
-<text x="40" y="372" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">At scale failure is normal (10,000 servers ≈ one failure a day). In the 2015 US-East-1 outage, only the multi-region design stayed up.</text>
+<rect x="40" y="40" width="264" height="300" rx="8" fill="rgba(45,49,66,0.025)" stroke="rgba(45,49,66,0.16)" stroke-width="0.9"/>
+<rect x="52" y="34" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="58" y="43" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">SINGLE AZ</text>
+<rect x="56" y="84" width="232" height="188" rx="6" fill="none" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="64" y="98" fill="#5a6580" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION A</text>
+<rect x="348" y="40" width="264" height="300" rx="8" fill="rgba(45,49,66,0.025)" stroke="rgba(45,49,66,0.16)" stroke-width="0.9"/>
+<rect x="360" y="34" width="62" height="12" rx="2" fill="#f5f5f5"/>
+<text x="366" y="43" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">MULTI-AZ</text>
+<rect x="364" y="84" width="232" height="188" rx="6" fill="none" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="372" y="98" fill="#5a6580" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION A</text>
+<rect x="656" y="40" width="264" height="300" rx="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="0.9"/>
+<rect x="668" y="34" width="87" height="12" rx="2" fill="#f5f5f5"/>
+<text x="674" y="43" fill="#bf4520" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">MULTI-REGION</text>
+<rect x="672" y="84" width="232" height="88" rx="6" fill="none" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="680" y="98" fill="#5a6580" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION A</text>
+<rect x="672" y="180" width="232" height="88" rx="6" fill="none" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="680" y="194" fill="#5a6580" font-size="7.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" letter-spacing="0.12em">REGION B</text>
+<rect x="68" y="106" width="64" height="138" rx="6" fill="#f5f5f5"/>
+<rect x="68" y="106" width="64" height="138" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="140" y="106" width="64" height="138" rx="6" fill="#f5f5f5"/>
+<rect x="140" y="106" width="64" height="138" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="212" y="106" width="64" height="138" rx="6" fill="#f5f5f5"/>
+<rect x="212" y="106" width="64" height="138" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="376" y="106" width="64" height="138" rx="6" fill="#f5f5f5"/>
+<rect x="376" y="106" width="64" height="138" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="448" y="106" width="64" height="138" rx="6" fill="#f5f5f5"/>
+<rect x="448" y="106" width="64" height="138" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="520" y="106" width="64" height="138" rx="6" fill="#f5f5f5"/>
+<rect x="520" y="106" width="64" height="138" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="684" y="106" width="64" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="684" y="106" width="64" height="56" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="756" y="106" width="64" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="756" y="106" width="64" height="56" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="828" y="106" width="64" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="828" y="106" width="64" height="56" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="684" y="202" width="64" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="684" y="202" width="64" height="56" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="756" y="202" width="64" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="756" y="202" width="64" height="56" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="828" y="202" width="64" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="828" y="202" width="64" height="56" rx="6" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="172" y="66" fill="#5a6580" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">e.g. IMDb (2015)</text>
+<text x="100" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
+<rect x="78" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="100" y="189.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="172" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
+<text x="244" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
+<text x="172" y="312" fill="#2d3142" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">survives: one server</text>
+<text x="480" y="66" fill="#5a6580" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">e.g. Nest (2015)</text>
+<text x="408" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
+<rect x="386" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="408" y="189.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="480" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
+<rect x="458" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="480" y="189.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="552" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
+<rect x="530" y="174.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="552" y="189.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="480" y="312" fill="#2d3142" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">survives: a data-centre (AZ) outage</text>
+<text x="788" y="66" fill="#5a6580" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">e.g. Netflix (2015)</text>
+<text x="716" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
+<rect x="694" y="132.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="716" y="147.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="788" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
+<rect x="766" y="132.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="788" y="147.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="860" y="120" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
+<rect x="838" y="132.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="860" y="147.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="716" y="216" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ a</text>
+<rect x="694" y="228.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="716" y="243.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="788" y="216" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ b</text>
+<rect x="766" y="228.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="788" y="243.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="860" y="216" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">AZ c</text>
+<rect x="838" y="228.0" width="44" height="22" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="860" y="243.0" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<text x="788" y="312" fill="#bf4520" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-weight="600" text-anchor="middle">survives: a whole region outage</text>
+<text x="40" y="372" fill="#4f5d75" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">At scale failure is normal (10,000 servers ≈ one failure a day). In the 2015 US-East-1 outage, only the multi-region design stayed up.</text>
 </svg>
     </div>
   </div>

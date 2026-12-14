@@ -7,14 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f5f5f5; color: #2d3142;
            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
     .frame { max-width: 1240px; width: 100%; }
     .diagram-container { width: 100%; overflow-x: auto; }
     .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
-               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+               text-transform: uppercase; color: #4f5d75; margin-bottom: 0.5rem; }
     h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
-         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+         line-height: 1.15; color: #2d3142; margin-bottom: 1.5rem; }
     svg { width: 100%; min-width: 960px; display: block; }
     @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
   </style>
@@ -28,77 +28,77 @@
 <title id="6b-k8s-objects-title">Core Kubernetes objects and how they connect</title>
 <desc id="6b-k8s-objects-desc">A Deployment creates a ReplicaSet that keeps three Pods running; a Service selects the Pods by label and load-balances client traffic; a ConfigMap feeds configuration.</desc>
 <defs>
-<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
-<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
-<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#bf4520"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 </defs>
-<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
 <rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
-<path d="M 152,200 L 216,200" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-<path d="M 384,176 L 416,176 Q 424,176 424,168 L 424,104 Q 424,96 432,96 L 464,96" fill="none" stroke="#1b4f9c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
-<path d="M 384,200 L 464,200" fill="none" stroke="#1b4f9c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
-<path d="M 384,224 L 416,224 Q 424,224 424,232 L 424,296 Q 424,304 432,304 L 464,304" fill="none" stroke="#1b4f9c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
-<path d="M 812,128 L 812,168" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<path d="M 704,184 L 648,184 Q 640,184 640,176 L 640,104 Q 640,96 632,96 L 600,96" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<path d="M 704,200 L 600,200" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<path d="M 704,216 L 648,216 Q 640,216 640,224 L 640,296 Q 640,304 632,304 L 600,304" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<path d="M 532,384 L 532,336" fill="none" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-<rect x="168.0" y="180.0" width="32" height="12" rx="2" fill="#f4f7fb"/>
-<text x="184" y="189.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTP</text>
-<rect x="820.0" y="142.0" width="50" height="12" rx="2" fill="#f4f7fb"/>
-<text x="845" y="151.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CREATES</text>
-<rect x="540.0" y="354.0" width="50" height="12" rx="2" fill="#f4f7fb"/>
-<text x="565" y="363.0" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INJECTS</text>
-<rect x="40" y="168" width="112" height="64" rx="6" fill="#f4f7fb"/>
-<rect x="40" y="168" width="112" height="64" rx="6" fill="rgba(61,79,114,0.10)" stroke="#4a6285" stroke-width="1"/>
-<text x="96" y="196.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Client</text>
-<text x="96" y="215.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">other service</text>
-<rect x="216" y="152" width="168" height="96" rx="6" fill="#f4f7fb"/>
-<rect x="216" y="152" width="168" height="96" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
-<rect x="224" y="159" width="44" height="12" rx="2" fill="none" stroke="#1b4f9c" stroke-opacity="0.45" stroke-width="0.8"/>
-<text x="246.2" y="168" fill="#1b4f9c" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NETWORK</text>
-<text x="300" y="198.5" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Service</text>
-<text x="300" y="217.3" fill="#3d4f72" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">ClusterIP · stable DNS</text>
-<text x="300" y="231.1" fill="#3d4f72" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">selector: app=catalog</text>
-<rect x="464" y="64" width="136" height="64" rx="6" fill="#f4f7fb"/>
-<rect x="464" y="64" width="136" height="64" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="532" y="93.1" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Pod</text>
-<text x="532" y="112.0" fill="#3d4f72" font-size="8.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">app=catalog · 10.1.0.4</text>
-<rect x="464" y="168" width="136" height="64" rx="6" fill="#f4f7fb"/>
-<rect x="464" y="168" width="136" height="64" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="532" y="197.1" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Pod</text>
-<text x="532" y="216.0" fill="#3d4f72" font-size="8.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">app=catalog · 10.1.0.5</text>
-<rect x="464" y="272" width="136" height="64" rx="6" fill="#f4f7fb"/>
-<rect x="464" y="272" width="136" height="64" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="532" y="301.1" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Pod</text>
-<text x="532" y="320.0" fill="#3d4f72" font-size="8.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">app=catalog · 10.1.0.6</text>
-<rect x="704" y="64" width="216" height="64" rx="6" fill="#f4f7fb"/>
-<rect x="704" y="64" width="216" height="64" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<rect x="712" y="71" width="44" height="12" rx="2" fill="none" stroke="#1a2744" stroke-opacity="0.45" stroke-width="0.8"/>
-<text x="734.1" y="80" fill="#1a2744" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DESIRED</text>
-<text x="812" y="101.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Deployment</text>
-<text x="812" y="120.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">replicas: 3 · image: v2</text>
-<rect x="704" y="168" width="216" height="64" rx="6" fill="#f4f7fb"/>
-<rect x="704" y="168" width="216" height="64" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="812" y="196.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">ReplicaSet</text>
-<text x="812" y="215.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">keeps exactly 3 Pods</text>
-<rect x="448" y="384" width="168" height="56" rx="6" fill="#f4f7fb"/>
-<rect x="448" y="384" width="168" height="56" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
-<text x="532" y="408.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">ConfigMap / Secret</text>
-<text x="532" y="427.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">env vars · files</text>
-<text x="704" y="280" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Pods are ephemeral: IPs change,</text>
-<text x="704" y="298" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">so clients use the Service, never</text>
-<text x="704" y="316" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">a Pod IP.</text>
-<line x1="40" y1="448" x2="920" y2="448" stroke="rgba(26,39,68,0.12)" stroke-width="0.8"/>
-<text x="40" y="466" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">LEGEND</text>
-<rect x="104" y="457" width="14" height="10" rx="2" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
-<text x="124" y="465.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Stable entry point</text>
-<line x1="245.2" y1="462" x2="271.2" y2="462" stroke="#1b4f9c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
-<text x="279.2" y="465.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Label selector (load balanced)</text>
-<line x1="465.2" y1="462" x2="491.2" y2="462" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="499.2" y="465.5" fill="#3d4f72" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Owns / manages</text>
+<path d="M 152,200 L 216,200" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 384,176 L 416,176 Q 424,176 424,168 L 424,104 Q 424,96 432,96 L 464,96" fill="none" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<path d="M 384,200 L 464,200" fill="none" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<path d="M 384,224 L 416,224 Q 424,224 424,232 L 424,296 Q 424,304 432,304 L 464,304" fill="none" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<path d="M 812,128 L 812,168" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 704,184 L 648,184 Q 640,184 640,176 L 640,104 Q 640,96 632,96 L 600,96" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 704,200 L 600,200" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 704,216 L 648,216 Q 640,216 640,224 L 640,296 Q 640,304 632,304 L 600,304" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 532,384 L 532,336" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="168.0" y="180.0" width="32" height="12" rx="2" fill="#f5f5f5"/>
+<text x="184" y="189.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTP</text>
+<rect x="820.0" y="142.0" width="50" height="12" rx="2" fill="#f5f5f5"/>
+<text x="845" y="151.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CREATES</text>
+<rect x="540.0" y="354.0" width="50" height="12" rx="2" fill="#f5f5f5"/>
+<text x="565" y="363.0" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INJECTS</text>
+<rect x="40" y="168" width="112" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="168" width="112" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="96" y="196.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Client</text>
+<text x="96" y="215.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">other service</text>
+<rect x="216" y="152" width="168" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="216" y="152" width="168" height="96" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<rect x="224" y="159" width="44" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="246.2" y="168" fill="#bf4520" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NETWORK</text>
+<text x="300" y="198.5" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Service</text>
+<text x="300" y="217.3" fill="#4f5d75" font-size="9.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">ClusterIP · stable DNS</text>
+<text x="300" y="231.1" fill="#4f5d75" font-size="10.5" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">selector: app=catalog</text>
+<rect x="464" y="64" width="136" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="464" y="64" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="532" y="93.1" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Pod</text>
+<text x="532" y="112.0" fill="#4f5d75" font-size="8.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">app=catalog · 10.1.0.4</text>
+<rect x="464" y="168" width="136" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="464" y="168" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="532" y="197.1" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Pod</text>
+<text x="532" y="216.0" fill="#4f5d75" font-size="8.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">app=catalog · 10.1.0.5</text>
+<rect x="464" y="272" width="136" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="464" y="272" width="136" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="532" y="301.1" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Pod</text>
+<text x="532" y="320.0" fill="#4f5d75" font-size="8.5" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">app=catalog · 10.1.0.6</text>
+<rect x="704" y="64" width="216" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="704" y="64" width="216" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="712" y="71" width="44" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="734.1" y="80" fill="#2d3142" font-size="7" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DESIRED</text>
+<text x="812" y="101.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Deployment</text>
+<text x="812" y="120.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">replicas: 3 · image: v2</text>
+<rect x="704" y="168" width="216" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="704" y="168" width="216" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="812" y="196.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">ReplicaSet</text>
+<text x="812" y="215.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">keeps exactly 3 Pods</text>
+<rect x="448" y="384" width="168" height="56" rx="6" fill="#f5f5f5"/>
+<rect x="448" y="384" width="168" height="56" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="532" y="408.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">ConfigMap / Secret</text>
+<text x="532" y="427.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">env vars · files</text>
+<text x="704" y="280" fill="#4f5d75" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Pods are ephemeral: IPs change,</text>
+<text x="704" y="298" fill="#4f5d75" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">so clients use the Service, never</text>
+<text x="704" y="316" fill="#4f5d75" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">a Pod IP.</text>
+<line x1="40" y1="448" x2="920" y2="448" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="40" y="466" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.18em">LEGEND</text>
+<rect x="104" y="457" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="124" y="465.5" fill="#4f5d75" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Stable entry point</text>
+<line x1="245.2" y1="462" x2="271.2" y2="462" stroke="#bf4520" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<text x="279.2" y="465.5" fill="#4f5d75" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Label selector (load balanced)</text>
+<line x1="465.2" y1="462" x2="491.2" y2="462" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="499.2" y="465.5" fill="#4f5d75" font-size="9" font-family="&#x27;Geist&#x27;, system-ui, sans-serif">Owns / manages</text>
 </svg>
     </div>
   </div>

@@ -49,7 +49,7 @@ def config_sprawl():
         d.text(72, y + 21, f"svc {s}", size=11, color=C["ink"], weight=600)
         for j in range(4):
             x = 152 + j * 76
-            kind = "security" if (i, j) in drift else "plain"
+            kind = "warn" if (i, j) in drift else "plain"
             d.node(x, y, 64, 32, "drift" if (i, j) in drift else ".yml", kind=kind, name_size=10)
     d.text(56, 328, "5 services × 4 envs = 20 copies · edit N places", size=10.5, color=C["muted"])
     g = d.node(528, 96, 168, 64, "Git config-repo", "{app}-{profile}.yml", kind="store", sub_size=9)
@@ -72,10 +72,10 @@ def heal_paths():
           w=960, h=400, eyebrow="Flowchart")
     d.zone(24, 48, 912, 128, "Container-level failure · fixed locally on the node")
     d.zone(24, 216, 912, 128, "Pod / node lost · fixed by the control plane", kind="focal", label_color=C["accent"])
-    row1 = [("Container fails", ["process exits or", "liveness probe fails"], "security"),
+    row1 = [("Container fails", ["process exits or", "liveness probe fails"], "warn"),
             ("kubelet restarts", ["same Pod, same node", "per restartPolicy"], "backend"),
             ("Backs off", ["CrashLoopBackOff", "if it keeps failing"], "store")]
-    row2 = [("Pod or node lost", ["Pod deleted/evicted", "or node NotReady"], "security"),
+    row2 = [("Pod or node lost", ["Pod deleted/evicted", "or node NotReady"], "warn"),
             ("ReplicaSet ctrl", ["sees 2 ≠ 3", "creates a Pod"], "focal"),
             ("Scheduler", ["binds Pod to a", "healthy node"], "backend"),
             ("kubelet", ["pulls image,", "starts container"], "backend"),
@@ -109,9 +109,9 @@ def ci_feedback():
     d.text(56, 80, "Without CI", size=13, color=C["ink"], weight=600)
     d.text(56, 98, "integrate late", size=10, color=C["muted"], family=MONO)
     bar(0, 2.8, 72, "feature branch · weeks without integrating", "optional")
-    bar(2.8, 3.6, 72, "merge hell", "security")
+    bar(2.8, 3.6, 72, "merge hell", "warn")
     bar(3.6, 4.2, 72, "manual build", "store")
-    bar(4.3, 5.0, 72, "bug in prod", "security")
+    bar(4.3, 5.0, 72, "bug in prod", "warn")
     d.arrow([(X(0), 132), (X(4.3), 132)], kind="soft", dashed=True)
     d.label((X(0) + X(4.3)) / 2, 146, "FEEDBACK: WEEKS")
 
@@ -123,9 +123,9 @@ def ci_feedback():
         t = 0.1 + i * 0.38
         cx = X(t)
         bad = i == 5
-        d.raw(f'<rect x="{cx - 10:.1f}" y="238" width="20" height="20" rx="3" fill="{C["accent"] if bad else C["white"]}" stroke="{C["accent"] if bad else C["ink"]}" stroke-width="1"/>'
+        d.raw(f'<rect x="{cx - 10:.1f}" y="238" width="20" height="20" rx="3" fill="{C["warn"] if bad else C["white"]}" stroke="{C["warn"] if bad else C["ink"]}" stroke-width="1"/>'
               f'<text x="{cx:.1f}" y="252" fill="{C["white"] if bad else C["ink"]}" font-size="11" font-family="{SANS}" text-anchor="middle">{"✗" if bad else "✓"}</text>', "nodes")
-    d.text(X(0.1 + 5 * 0.38), 280, "red build fixed in minutes", size=10, color=C["accent"], anchor="middle")
+    d.text(X(0.1 + 5 * 0.38), 280, "failed build fixed in minutes", size=10, color=C["warn"], anchor="middle")
     d.text(X(0), 312, "each push: build + test + scan automatically · main always green · small diffs = cheap debugging",
            size=10.5, color=C["ink"])
     for t in range(6):

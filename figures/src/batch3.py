@@ -138,8 +138,8 @@ def compose_health():
         bar(0, 7, y0 + 58, "container running · Postgres still initialising", "store")
         bar(7, 10, y0 + 58, "ready ✓", "backend")
         if not good:
-            bar(1, 3.4, y0 + 92, "connect ✗ refused", "security")
-            bar(3.4, 7, y0 + 92, "crashed / restart loop", "optional")
+            bar(1, 3.4, y0 + 92, "connect ✗ refused", "warn")
+            bar(3.4, 7, y0 + 92, "crashed / restart loop", "warn")
         else:
             bar(1, 7, y0 + 92, "waiting until db is healthy", "optional")
             bar(7, 10, y0 + 92, "starts · connects ✓", "focal")
@@ -224,7 +224,7 @@ def self_heal():
         x = lx[k]
         d.raw(f'<line x1="{x}" y1="96" x2="{x}" y2="452" stroke="{C["rules"]}" stroke-width="1" stroke-dasharray="4,4"/>', "zones")
         d.node(x - 84, 40, 168, 56, n, s, kind="focal" if k == "rs" else "backend", sub_size=9)
-    d.node(40, 116, 160, 36, "Pod crashes / node dies", kind="security", name_size=10.5)
+    d.node(40, 116, 160, 36, "Pod crashes / node dies", kind="warn", name_size=10.5)
     msgs = [(180, "kubelet", "api", "1 POD FAILED", None),
             (224, "rs", "api", "2 SEE 2 ≠ 3", None),
             (268, "rs", "api", "3 CREATE POD", None),

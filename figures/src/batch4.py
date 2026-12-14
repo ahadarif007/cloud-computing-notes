@@ -12,7 +12,7 @@ def mon_vs_obs():
     x0, y0, W, H = 200, 48, 480, 336
     d.raw(f'<rect x="{x0}" y="{y0}" width="{W}" height="{H}" fill="{C["white"]}" stroke="{C["rules"]}" stroke-width="1"/>', "zones")
     d.raw(f'<rect x="{x0 + W / 2}" y="{y0}" width="{W / 2}" height="{H / 2}" fill="{C["tint"]}"/>', "zones")
-    d.raw(f'<rect x="{x0}" y="{y0 + H / 2}" width="{W / 2}" height="{H / 2}" fill="rgba(26,39,68,0.05)"/>', "zones")
+    d.raw(f'<rect x="{x0}" y="{y0 + H / 2}" width="{W / 2}" height="{H / 2}" fill="rgba(45,49,66,0.05)"/>', "zones")
     d.raw(f'<line x1="{x0 + W / 2}" y1="{y0}" x2="{x0 + W / 2}" y2="{y0 + H}" stroke="{C["rules"]}" stroke-dasharray="4,4"/>', "zones")
     d.raw(f'<line x1="{x0}" y1="{y0 + H / 2}" x2="{x0 + W}" y2="{y0 + H / 2}" stroke="{C["rules"]}" stroke-dasharray="4,4"/>', "zones")
     d.eyebrow_txt(x0 + W - 12, y0 + 20, "observability", color=C["accent"], anchor="end", size=9)
@@ -191,7 +191,7 @@ def push_pull():
     d.zone(40, 40, 420, 296, "Push · traditional CD")
     d.zone(500, 40, 420, 296, "Pull · GitOps", kind="focal", label_color=C["accent"])
     d.zone(280, 104, 164, 160, "cluster", kind="security")
-    ci = d.node(64, 152, 136, 64, "CI pipeline", "holds kubeconfig", kind="security", sub_size=9)
+    ci = d.node(64, 152, 136, 64, "CI pipeline", "holds kubeconfig", kind="warn", sub_size=9)
     cl = d.node(300, 152, 128, 64, "Workloads", "Pods")
     d.arrow([(ci.r, 184), (cl.x, 184)])
     d.label_h(ci.r, cl.x, 184, "KUBECTL APPLY")
@@ -206,8 +206,8 @@ def push_pull():
     d.label(706, 114, "PULL")
     d.arrow([(806, ag.b), (806, wl.y)], kind="accent")
     d.label_v(806, ag.b, wl.y, "APPLY + HEAL")
-    d.text(60, 296, "credentials outside the cluster ·", size=10.5, color=C["muted"])
-    d.text(60, 314, "inbound access · drift unnoticed", size=10.5, color=C["muted"])
+    d.text(60, 296, "credentials outside the cluster ·", size=10.5, color=C["warn"])
+    d.text(60, 314, "inbound access · drift unnoticed", size=10.5, color=C["warn"])
     d.text(40, 368, "GitOps principles: declarative · versioned and immutable (Git) · pulled automatically · continuously reconciled.",
            size=11, color=C["ink"])
     d.text(40, 388, "Rollback = git revert. Argo CD options: auto-sync, prune, self-heal.  “If it’s not in Git, it doesn’t exist.”",
@@ -271,7 +271,7 @@ def sqs_seq():
         dirn = 1 if x2 > x1 else -1
         d.arrow([(x1, y), (x2 - dirn * off, y)], kind="accent" if lab.endswith("DELETE") else "muted", dashed=ret)
         d.label(lp or (x1 + x2) / 2, y - 14, lab)
-    d.node(40, 396, 880, 64, None, kind="security", align="left", line_size=11, line_color=C["ink"],
+    d.node(40, 396, 880, 64, None, kind="plain", align="left", line_size=11, line_color=C["ink"],
            lines=["If A crashes before DELETE, the message becomes visible again after the timeout and B gets it (at-least-once delivery).",
                   "After maxReceiveCount failed attempts it moves to a dead-letter queue. Long polling (WaitTime > 0) cuts empty receives."])
     d.text(40, 488, "Standard: at-least-once, best-effort order · FIFO: exactly-once, ordered · message ≤ 256 KB · retention up to 14 days.",

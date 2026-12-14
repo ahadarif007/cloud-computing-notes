@@ -3,9 +3,10 @@ from __future__ import annotations
 import html, math, pathlib
 
 C = dict(
-    paper="#f4f7fb", paper2="#e8eef5", ink="#1a2744", muted="#3d4f72", soft="#4a6285",
-    rule="rgba(26,39,68,0.12)", rules="#b7c3d4", accent="#1b4f9c",
-    tint="rgba(27,79,156,0.08)", white="#ffffff",
+    paper="#f5f5f5", paper2="#ececec", ink="#2d3142", muted="#4f5d75", soft="#5a6580",
+    rule="rgba(45,49,66,0.12)", rules="#bfc0c0", accent="#bf4520",
+    tint="rgba(191,69,32,0.08)", white="#ffffff",
+    warn="#4f5d75", warn_tint="rgba(45,49,66,0.04)",
 )
 SANS = "'Geist', system-ui, sans-serif"
 MONO = "'Geist Mono', ui-monospace, monospace"
@@ -13,11 +14,12 @@ MONO = "'Geist Mono', ui-monospace, monospace"
 KIND = {  # fill, stroke, dash, tag colour
     "focal":    (C["tint"], C["accent"], None, C["accent"]),
     "backend":  (C["white"], C["ink"], None, C["ink"]),
-    "store":    ("rgba(26,39,68,0.05)", C["muted"], None, C["muted"]),
-    "external": ("rgba(26,39,68,0.03)", "rgba(26,39,68,0.30)", None, C["soft"]),
-    "input":    ("rgba(61,79,114,0.10)", C["soft"], None, C["soft"]),
-    "optional": ("rgba(26,39,68,0.02)", "rgba(26,39,68,0.20)", "4,3", C["soft"]),
-    "security": ("rgba(27,79,156,0.05)", "rgba(27,79,156,0.50)", "4,4", C["accent"]),
+    "store":    ("rgba(45,49,66,0.05)", C["muted"], None, C["muted"]),
+    "external": ("rgba(45,49,66,0.03)", "rgba(45,49,66,0.30)", None, C["soft"]),
+    "input":    ("rgba(79,93,117,0.10)", C["soft"], None, C["soft"]),
+    "optional": ("rgba(45,49,66,0.02)", "rgba(45,49,66,0.20)", "4,3", C["soft"]),
+    "security": ("rgba(191,69,32,0.05)", "rgba(191,69,32,0.50)", "4,4", C["accent"]),
+    "warn":     (C["warn_tint"], C["warn"], "5,3", C["warn"]),
     "plain":    (C["paper"], C["rules"], None, C["soft"]),
 }
 ARROW = {"muted": (C["muted"], "arrow", 1.2), "accent": (C["accent"], "arrow-accent", 1.6),
@@ -84,8 +86,8 @@ class D:
 
     # ---------- zones ----------
     def zone(self, x, y, w, h, label=None, kind="plain", label_color=None, dashed=False, fill=None):
-        fill = fill or ("rgba(26,39,68,0.025)" if kind == "plain" else KIND[kind][0])
-        stroke = "rgba(26,39,68,0.16)" if kind == "plain" else KIND[kind][1]
+        fill = fill or ("rgba(45,49,66,0.025)" if kind == "plain" else KIND[kind][0])
+        stroke = "rgba(45,49,66,0.16)" if kind == "plain" else KIND[kind][1]
         dash = ' stroke-dasharray="5,4"' if dashed or KIND[kind][2] else ""
         self.zones.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{fill}" '
                           f'stroke="{stroke}" stroke-width="0.9"{dash}/>')
@@ -192,7 +194,7 @@ class D:
             f'<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{C["accent"]}"/></marker>',
             f'<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="{C["muted"]}"/></marker>',
             f'<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="{C["accent"]}"/></marker>',
-            '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>',
+            '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>',
         ]
         body = [f'<rect width="100%" height="100%" fill="{C["paper"]}"/>']
         if self.dots:

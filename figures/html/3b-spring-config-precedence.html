@@ -7,14 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Geist', system-ui, sans-serif; background: #f4f7fb; color: #1a2744;
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f5f5f5; color: #2d3142;
            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
     .frame { max-width: 1240px; width: 100%; }
     .diagram-container { width: 100%; overflow-x: auto; }
     .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
-               text-transform: uppercase; color: #3d4f72; margin-bottom: 0.5rem; }
+               text-transform: uppercase; color: #4f5d75; margin-bottom: 0.5rem; }
     h1 { font-family: 'Geist', system-ui, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em;
-         line-height: 1.15; color: #1a2744; margin-bottom: 1.5rem; }
+         line-height: 1.15; color: #2d3142; margin-bottom: 1.5rem; }
     svg { width: 100%; min-width: 960px; display: block; }
     @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
   </style>
@@ -28,67 +28,67 @@
 <title id="3b-spring-config-precedence-title">Spring Boot property precedence: who wins?</title>
 <desc id="3b-spring-config-precedence-desc">Six property sources stacked by priority, with an example showing the environment variable overriding the files below it.</desc>
 <defs>
-<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
-<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#3d4f72"/></marker>
-<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1b4f9c"/></marker>
-<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#bf4520"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 </defs>
-<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
 <rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
-<path d="M 140,384 L 140,72" fill="none" stroke="#1b4f9c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-<rect x="200" y="64" width="360" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="200" y="64" width="360" height="48" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="380" y="84.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Command-line args</text>
-<text x="380" y="103.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">--atu.greeting=…</text>
-<rect x="600" y="64" width="320" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="600" y="64" width="320" height="48" rx="6" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="760" y="92.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">(not set)</text>
-<rect x="200" y="120" width="360" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="200" y="120" width="360" height="48" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="380" y="140.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">JVM system properties</text>
-<text x="380" y="159.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">-Datu.greeting=…</text>
-<rect x="600" y="120" width="320" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="600" y="120" width="320" height="48" rx="6" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-<text x="760" y="148.1" fill="#1a2744" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">(not set)</text>
-<rect x="200" y="176" width="360" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="200" y="176" width="360" height="48" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
-<text x="380" y="196.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">OS environment variables</text>
-<text x="380" y="215.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">ATU_GREETING=…</text>
-<rect x="600" y="176" width="320" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="600" y="176" width="320" height="48" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
-<text x="760" y="196.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hi from ENV&quot;</text>
-<text x="760" y="215.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">effective value ✓</text>
-<rect x="200" y="232" width="360" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="200" y="232" width="360" height="48" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="380" y="252.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Profile file</text>
-<text x="380" y="271.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">application-prod.yml</text>
-<rect x="600" y="232" width="320" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="600" y="232" width="320" height="48" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
-<text x="760" y="252.6" fill="#1a2744" font-size="12" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hi prod&quot;</text>
-<text x="760" y="269.9" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">overridden by ENV</text>
-<rect x="200" y="288" width="360" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="200" y="288" width="360" height="48" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="380" y="308.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Default file</text>
-<text x="380" y="327.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">application.yml</text>
-<rect x="600" y="288" width="320" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="600" y="288" width="320" height="48" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
-<text x="760" y="308.6" fill="#1a2744" font-size="12" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hello&quot;</text>
-<text x="760" y="325.9" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">overridden by ENV</text>
-<rect x="200" y="344" width="360" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="200" y="344" width="360" height="48" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
-<text x="380" y="364.6" fill="#1a2744" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Defaults in code</text>
-<text x="380" y="383.4" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">@ConfigurationProperties</text>
-<rect x="600" y="344" width="320" height="48" rx="6" fill="#f4f7fb"/>
-<rect x="600" y="344" width="320" height="48" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
-<text x="760" y="364.6" fill="#1a2744" font-size="12" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hello world&quot;</text>
-<text x="760" y="381.9" fill="#3d4f72" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">overridden by ENV</text>
-<text x="200" y="52" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">PROPERTY SOURCE (HIGH → LOW)</text>
-<text x="600" y="52" fill="#4a6285" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">EXAMPLE: VALUE OF ATU.GREETING</text>
-<text x="124" y="84" fill="#1b4f9c" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.14em">WINS</text>
-<text x="124" y="380" fill="#4a6285" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.14em">LOSES</text>
-<text x="40" y="412" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Relaxed binding: ATU_GREETING → atu.greeting. Profiles add on top of the default file (--spring.profiles.active=prod).</text>
-<text x="40" y="432" fill="#3d4f72" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Use env vars for secrets and infrastructure details; use profile files for structured app settings.</text>
+<path d="M 140,384 L 140,72" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<rect x="200" y="64" width="360" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="64" width="360" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="380" y="84.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Command-line args</text>
+<text x="380" y="103.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">--atu.greeting=…</text>
+<rect x="600" y="64" width="320" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="600" y="64" width="320" height="48" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="760" y="92.1" fill="#2d3142" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">(not set)</text>
+<rect x="200" y="120" width="360" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="120" width="360" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="380" y="140.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">JVM system properties</text>
+<text x="380" y="159.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">-Datu.greeting=…</text>
+<rect x="600" y="120" width="320" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="600" y="120" width="320" height="48" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="760" y="148.1" fill="#2d3142" font-size="11" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">(not set)</text>
+<rect x="200" y="176" width="360" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="176" width="360" height="48" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="380" y="196.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">OS environment variables</text>
+<text x="380" y="215.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">ATU_GREETING=…</text>
+<rect x="600" y="176" width="320" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="600" y="176" width="320" height="48" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="760" y="196.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hi from ENV&quot;</text>
+<text x="760" y="215.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">effective value ✓</text>
+<rect x="200" y="232" width="360" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="232" width="360" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="380" y="252.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Profile file</text>
+<text x="380" y="271.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">application-prod.yml</text>
+<rect x="600" y="232" width="320" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="600" y="232" width="320" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="760" y="252.6" fill="#2d3142" font-size="12" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hi prod&quot;</text>
+<text x="760" y="269.9" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">overridden by ENV</text>
+<rect x="200" y="288" width="360" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="288" width="360" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="380" y="308.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Default file</text>
+<text x="380" y="327.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">application.yml</text>
+<rect x="600" y="288" width="320" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="600" y="288" width="320" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="760" y="308.6" fill="#2d3142" font-size="12" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hello&quot;</text>
+<text x="760" y="325.9" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">overridden by ENV</text>
+<rect x="200" y="344" width="360" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="200" y="344" width="360" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="380" y="364.6" fill="#2d3142" font-size="13" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">Defaults in code</text>
+<text x="380" y="383.4" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">@ConfigurationProperties</text>
+<rect x="600" y="344" width="320" height="48" rx="6" fill="#f5f5f5"/>
+<rect x="600" y="344" width="320" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="760" y="364.6" fill="#2d3142" font-size="12" font-weight="600" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" text-anchor="middle">&quot;Hello world&quot;</text>
+<text x="760" y="381.9" fill="#4f5d75" font-size="10" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" text-anchor="middle">overridden by ENV</text>
+<text x="200" y="52" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">PROPERTY SOURCE (HIGH → LOW)</text>
+<text x="600" y="52" fill="#5a6580" font-size="8" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" letter-spacing="0.16em">EXAMPLE: VALUE OF ATU.GREETING</text>
+<text x="124" y="84" fill="#bf4520" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.14em">WINS</text>
+<text x="124" y="380" fill="#5a6580" font-size="9" font-family="&#x27;Geist Mono&#x27;, ui-monospace, monospace" font-weight="500" text-anchor="end" letter-spacing="0.14em">LOSES</text>
+<text x="40" y="412" fill="#4f5d75" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Relaxed binding: ATU_GREETING → atu.greeting. Profiles add on top of the default file (--spring.profiles.active=prod).</text>
+<text x="40" y="432" fill="#4f5d75" font-size="11" font-family="&#x27;Geist&#x27;, system-ui, sans-serif" font-style="italic">Use env vars for secrets and infrastructure details; use profile files for structured app settings.</text>
 </svg>
     </div>
   </div>
