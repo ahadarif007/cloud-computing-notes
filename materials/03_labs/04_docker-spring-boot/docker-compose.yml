@@ -1,0 +1,15 @@
+services:
+
+  config-service:
+    image: "config-service"
+    container_name: "config-service"
+    ports:
+      - 8888:8888
+
+  catalog-service:
+    depends_on:
+      - config-service
+    image: "catalog-service"
+    container_name: "catalog-service"
+    ports:
+      - 9001:9001

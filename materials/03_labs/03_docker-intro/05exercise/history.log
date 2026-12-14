@@ -1,0 +1,20 @@
+arif@Arifs-MacBook-Pro comp09034-26-lab-docker-intro-ahadarif007 % docker history inefficient:v1
+IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+52cedb2b2606   About a minute ago   RUN /bin/sh -c apt-get install -y vim # buil…   65.6MB    buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c apt-get install -y wget # bui…   1.1MB     buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c apt-get install -y curl # bui…   8.02MB    buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c apt-get update # buildkit        80.6MB    buildkit.dockerfile.v0
+<missing>      13 days ago          /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B
+<missing>      13 days ago          /bin/sh -c #(nop) ADD file:58bfc1b17a1e2fc6a…   79.5MB
+<missing>      13 days ago          /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B
+<missing>      13 days ago          /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B
+<missing>      13 days ago          /bin/sh -c #(nop)  ARG RELEASE                  0B
+arif@Arifs-MacBook-Pro comp09034-26-lab-docker-intro-ahadarif007 % docker history optimized:v2
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+d365e4e1faa9   34 seconds ago   RUN /bin/sh -c apt-get update && apt-get ins…   73.6MB    buildkit.dockerfile.v0
+<missing>      13 days ago      /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B
+<missing>      13 days ago      /bin/sh -c #(nop) ADD file:58bfc1b17a1e2fc6a…   79.5MB
+<missing>      13 days ago      /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B
+<missing>      13 days ago      /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B
+<missing>      13 days ago      /bin/sh -c #(nop)  ARG RELEASE                  0B
+arif@Arifs-MacBook-Pro comp09034-26-lab-docker-intro-ahadarif007 %

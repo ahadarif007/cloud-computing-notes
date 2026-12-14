@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+.idea/
+
+# Local Python env used to render figures (figures/src)
+.venv-diagrams/
+__pycache__/
+
+# Build output inside lab clones
+materials/03_labs/**/build/
+materials/03_labs/**/.gradle/

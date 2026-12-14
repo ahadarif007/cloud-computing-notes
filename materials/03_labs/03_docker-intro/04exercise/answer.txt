@@ -1,0 +1,15 @@
+Exercise 4 Answer
+
+The command fails because both containers are not on the same Docker network.
+ -p 8080:80 only exposes Nginx to the host.
+
+Create a custom network:
+
+docker network create my-network
+docker network connect my-network api-server
+docker run --rm --network my-network alpine:latest wget -qO- http://api-server:80
+
+Output:
+API Response: Success
+
+Docker's custom network provides DNS resolution for api-server. --link is deprecated.

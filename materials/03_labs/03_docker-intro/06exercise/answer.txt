@@ -1,0 +1,11 @@
+Exercise 6 Answers
+- docker ps shows only currently running containers.
+- docker ps -a shows all containers, including stopped/exited ones.
+  sleeper appears as Exited (0) after the 60 seconds.
+- docker run creates a new container from an image and starts it.
+- docker start starts an existing stopped container again. It does not create a new container.
+
+-   docker attach sleeper can attach to a running container's standard input/output.
+    For sleep container, there is no output, so the terminal will appear blank.
+    sleep then exits when its timer finishes.
+    Docker inspect confirms the container was running with sleep 120, and docker top shows the running sleep 120 process.    Pasted text

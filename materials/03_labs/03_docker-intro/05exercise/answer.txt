@@ -1,0 +1,4 @@
+V1 creates 4 application layers, while V2 creates 1. V2 is smaller because it combines the
+installation commands and removes the APT package lists.
+Combining commands reduces Docker layers and image size.
+rm -rf /var/lib/apt/lists/* removes unnecessary APT metadata after package installation.

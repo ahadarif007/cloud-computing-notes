@@ -1,0 +1,3 @@
+Stopped container: Existing container that can be restarted; new container: Fresh container created from an image.
+docker commit: Use it to save changes made inside a container as a new image.
+Best way to persist data: No; use Docker volumes instead.

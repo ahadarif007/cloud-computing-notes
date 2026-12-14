@@ -42,3 +42,10 @@
 - `presentation.pdf` (paper presentation brief) and your submission `Cloud Container Technologies.pptx`: not among the downloaded files
 - Verbatim copies of the 6 private lab repos: content read and summarised as concepts only
 - AWS Academy lab step instructions (inside the external lab tool)
+
+## 2026-12-14
+
+| Time | Action | Result |
+|---|---|---|
+| — | Rewrote `README.md` (fuller concepts, exam technique section); added `.gitignore`; untracked `.idea/` | ✓ |
+| — | Copied own lab repos from `~/Desktop/cloud-lab` into `materials/03_labs/01–06_*` (no `.git`, IDE or build output); renamed `lab-cicd-gitops` → `07_cicd-gitops`; copied `assignment 01` → `materials/04_assignments/assignment-01/` | ✓ |

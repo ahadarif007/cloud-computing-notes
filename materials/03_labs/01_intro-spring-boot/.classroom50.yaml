@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "comp09034-26"
+assignment: "introduction"
+owner:
+  username: "ahadarif007"
+  id: 39007524
+  accepted_at: "2026-09-24T14:22:27Z"
+source:
+  owner: "COMP09034-26"
+  owner_id: 333363436
+  repo: "introduction"
+  branch: "main"

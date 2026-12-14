@@ -5,8 +5,10 @@ materials/
 ├── 00_course_info/      course_page_text.md (sections, syllabus, assessment, lab objectives)
 ├── 01_exam/             Cloud_Native_Sample_Exam.pdf
 ├── 02_lectures/         01–08 lecture handouts (PDF), 09–10 AWS Academy decks (PPTX)
-├── 03_labs/             LAB_LINKS.md, lab-cicd-gitops/ (repo clone)
-├── 04_assignments/      project_spec.pdf
+├── 03_labs/             LAB_LINKS.md + one folder per lab, in course order:
+│                        01_intro-spring-boot, 02_cloud-config, 03_docker-intro,
+│                        04_docker-spring-boot, 05_k8s-intro, 06_observability, 07_cicd-gitops
+├── 04_assignments/      project_spec.pdf, assignment-01/ (container technologies review + slides)
 └── 05_text_extracts/    plain-text extracts of every PDF/PPTX (searchable)
 ```
 

@@ -1,0 +1,29 @@
+arif@Arifs-MacBook-Pro comp09034-26-lab-docker-intro-ahadarif007 % docker images python
+                                                                        i Info →   U  In Use
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+python:3.9          da5aee29682d        1.6GB          412MB
+python:3.9-alpine   c99b6eb43b3a       85.1MB         20.8MB
+python:3.9-slim     2d97f6910b16        211MB         47.5MB
+arif@Arifs-MacBook-Pro comp09034-26-lab-docker-intro-ahadarif007 % docker run -it python:3.9 bash
+root@7562d2a2cf27:/# pip --version
+pip 23.0.1 from /usr/local/lib/python3.9/site-packages/pip (python 3.9)
+root@7562d2a2cf27:/# gcc --version
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+root@7562d2a2cf27:/# ls /usr/bin | wc -l
+655
+root@7562d2a2cf27:/# cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.1
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+root@7562d2a2cf27:/#

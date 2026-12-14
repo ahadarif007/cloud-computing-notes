@@ -1,0 +1,29 @@
+arif@Arifs-MacBook-Pro comp09034-26-lab-docker-intro-ahadarif007 % docker run -it python:3.9-alpine sh
+/ # pip --version
+
+pip 23.0.1 from /usr/local/lib/python3.9/site-packages/pip (python 3.9)
+/ # gcc --version
+sh: gcc: not found
+/ # ls /usr/bin | wc -l
+145
+/ # cat /etc/os-release
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.22.2
+PRETTY_NAME="Alpine Linux v3.22"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+/ # pip --version
+pip 23.0.1 from /usr/local/lib/python3.9/site-packages/pip (python 3.9)
+/ # gcc --version
+sh: gcc: not found
+/ # ls /usr/bin | wc -l
+145
+/ # cat /etc/os-release
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.22.2
+PRETTY_NAME="Alpine Linux v3.22"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+/ #

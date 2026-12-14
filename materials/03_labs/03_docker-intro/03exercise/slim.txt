@@ -1,0 +1,19 @@
+arif@Arifs-MacBook-Pro comp09034-26-lab-docker-intro-ahadarif007 % docker run -it python:3.9-slim bash
+root@3c97cf16badf:/# pip --version
+gcc --version
+ls /usr/bin | wc -l
+cat /etc/os-release
+pip 23.0.1 from /usr/local/lib/python3.9/site-packages/pip (python 3.9)
+bash: gcc: command not found
+259
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.1
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+root@3c97cf16badf:/#
