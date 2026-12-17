@@ -1,653 +1,795 @@
 # Cloud Native Computing (COMP09034): Study Notes
 
-**Exam:** Thu 17 Dec, 15:00–17:00 · closed book · answer **3 of 4** questions (50 marks each, ~40 min each)
-**Practice:** [SAMPLE_EXAM_QA.md](SAMPLE_EXAM_QA.md) has worked answers to the sample paper.
+- **Exam:** Thursday 17 December, 15:00–17:00. Closed book. Answer 3 questions, 50 marks each, about 40 minutes per question.
+- **Practice:** [sample paper with worked answers](SAMPLE_EXAM_QA.md)
 
-**How to use these notes:** look at the diagram, then read the text under it. If you can redraw a ★★★ diagram from memory and explain every box, you know that topic.
-
-| Stars | Meaning |
+| Priority | Sections |
 |---|---|
-| ★★★ | Core. Be able to draw it and explain it from memory |
-| ★★ | Important. Needed for explain/compare answers |
-| ★ | Context. Know the definitions |
+| ★★★ Explain and draw from memory | [2 Cloud native](#2-cloud-native) · [4 Containers](#4-virtualisation-and-containers) · [6 Kubernetes](#6-kubernetes) · [7 Observability](#7-observability) · [8 CI/CD and GitOps](#8-cicd-and-gitops) |
+| ★★ Explain and compare | [3 Configuration](#3-configuration) · [5 Docker in practice](#5-docker-networking-storage-and-compose) · [9 AWS](#9-aws-architectures) · [10 Labs](#10-labs) |
+| ★ Know the definitions | [1 Cloud foundations](#1-cloud-foundations) |
 
-| § | Topic | Importance |
-|---|---|---|
-| 1 | Cloud foundations | ★ |
-| 2 | Cloud native principles | ★★★ |
-| 3 | Configuration | ★★ |
-| 4 | Virtualisation and containers | ★★★ |
-| 5 | Docker networking, storage, Compose | ★★ |
-| 6 | Kubernetes | ★★★ |
-| 7 | Observability | ★★★ |
-| 8 | CI/CD and GitOps | ★★★ |
-| 9 | AWS: decoupled, serverless, microservices | ★★ |
-| 10 | Labs (concepts) | ★★ |
-| 11 | Exam technique and last-minute checklist | ★★★ |
+**New to the subject?** Sections 1 to 9 each open with **Key definitions**. Read these first, then the diagrams and explanations.
+
+Sections 1 to 9 each end with a **Remember** line. Revise those and [section 11](#11-exam-checklist) last.
 
 ![How the course fits together](figures/img/00-course-map.png)
 
-**The course in one line:** failure and change are constant at cloud scale, so we package apps as **containers**, run them with a **declarative orchestrator** (Kubernetes), keep **config outside** the image, **observe** them through telemetry, and ship them through **automated pipelines** (CI/CD, GitOps).
+**The course in one paragraph:** At cloud scale, failure and change are constant. Applications are therefore packaged as containers, configured from outside the image, run by Kubernetes, observed through telemetry, and released through automated pipelines.
 
 ---
 
-## 1. Cloud Computing Foundations ★
+## 1. Cloud Foundations
 
-Computing moved from owning machines (mainframes, PCs, client–server) to renting capacity on demand (AWS, 2006), and then to declaring desired state and letting platforms run it (Docker 2013, Kubernetes 2014).
+### Key definitions
+
+| Term | Definition |
+|---|---|
+| **Server** | A computer that provides a service to other computers over a network |
+| **Client** | A program or device that requests a service, such as a browser |
+| **Data centre** | A building that houses many servers with power, cooling and networking |
+| **Operating system (OS)** | Software that manages a computer's hardware and runs programs, such as Linux |
+| **Kernel** | The core of the OS; it controls CPU, memory and devices |
+| **Process** | A program that is currently running |
+| **Runtime** | Software an application needs in order to run, such as the Java runtime |
+| **Infrastructure** | The servers, storage and networks that applications run on |
+| **Provision** | To create and prepare a resource, such as a server, for use |
+| **Deploy** | To install and start a version of an application in an environment |
+| **Environment** | A place where the application runs: development, test or production (real users) |
+| **Virtualisation** | Using software to divide one physical machine into several isolated ones |
+| **Multi-tenancy** | Several customers sharing the same system while kept separate |
+| **Business logic** | The code that does the organisation's actual work, such as processing an order |
+| **Region** | A geographic area where a cloud provider has data centres |
+| **Availability Zone (AZ)** | An isolated location inside a Region, made of one or more data centres |
+| **NIST** | US National Institute of Standards and Technology; source of the standard cloud definition |
+
+### Core ideas
+
+**Cloud computing (NIST):** on-demand network access to a shared pool of configurable computing resources that can be provisioned and released quickly with minimal management effort.
 
 ![Timeline from mainframes to cloud native](figures/img/1a-cloud-timeline.png)
 
-**NIST definition:** on-demand network access to a shared pool of configurable computing resources (networks, servers, storage, applications, services) that can be provisioned and released quickly with minimal management effort.
-
-| 5 essential characteristics | Meaning |
+| Essential characteristic | Meaning |
 |---|---|
-| On-demand self-service | provision resources yourself, no human at the provider |
-| Broad network access | reachable over the network from any device |
-| Resource pooling | many tenants share the hardware (multi-tenancy) |
-| Rapid elasticity | scale out and in quickly, often automatically |
-| Measured service | metered, pay per use (**CapEx → OpEx**) |
+| On-demand self-service | Users provision resources without contacting the provider |
+| Broad network access | Services are reachable over the network from any device |
+| Resource pooling | Many customers share the same hardware |
+| Rapid elasticity | Capacity grows and shrinks quickly with demand |
+| Measured service | Usage is metered and billed |
 
-**Why companies move to the cloud:** no up-front hardware (CapEx becomes OpEx), the provider's economies of scale, elasticity instead of overprovisioning for peak load, global reach in minutes, and teams focus on business logic, not infrastructure.
+**Business case:** no up-front hardware (capital cost becomes operating cost), no overprovisioning for peak load, global reach, and more time for business logic.
 
 ### Service models
 
-Service models differ in **who manages which layer**. Moving up the stack, you operate less and control less.
+The models differ in who manages each layer. Moving from IaaS to SaaS, you manage less and control less.
 
 ![Who manages what in each service model](figures/img/1b-service-models.png)
 
-| Model | You manage | Provider manages | Example |
-|---|---|---|---|
-| On-premises | everything | nothing | own data centre |
-| **IaaS** | OS, runtime, app, data | hardware, network, virtualisation | AWS EC2, Azure VMs |
-| **CaaS** | containers and app | cluster, OS, hardware | EKS, ECS, GKE |
-| **PaaS** | app and data | runtime, OS, scaling | Heroku, Elastic Beanstalk |
-| **FaaS** (serverless) | function code | everything else, scales to zero | AWS Lambda |
-| **SaaS** | only your data/usage | the whole application | Gmail, Salesforce |
+| Model | You manage | Example |
+|---|---|---|
+| **IaaS** (Infrastructure as a Service) | OS, runtime, application, data | Amazon EC2 (virtual machines) |
+| **CaaS** (Containers as a Service) | Containers and application | Amazon EKS, Amazon ECS |
+| **PaaS** (Platform as a Service) | Application and data | Heroku, Elastic Beanstalk |
+| **FaaS** (Function as a Service) | Function code | AWS Lambda |
+| **SaaS** (Software as a Service) | Your data and settings | Gmail |
 
-| Deployment model | Key point |
-|---|---|
-| Public | provider-owned, shared by many customers (AWS, Azure, GCP) |
-| Private | one organisation only; more control and compliance, higher cost |
-| Hybrid | public + private connected; workloads move between them |
-| Multi-cloud | several public providers; avoids lock-in, adds complexity |
+### Deployment models
 
-**AWS building blocks for resilience:** a **Region** is a geographic area; each region has several **Availability Zones (AZs)**, which are separate data centres with independent power and networking.
+- **Public:** provider-owned and shared by many customers.
+- **Private:** used by one organisation; more control, higher cost.
+- **Hybrid:** public and private clouds connected.
+- **Multi-cloud:** several public providers; less lock-in, more complexity.
+
+**Remember:** IaaS → CaaS → PaaS → FaaS → SaaS: at each step the provider manages more and you control less.
 
 ---
 
-## 2. Cloud Native ★★★
+## 2. Cloud Native
 
-### Why it exists
+### Key definitions
 
-At scale, **failure is normal**. Even with very reliable servers (30-year MTBF), a system of 10,000 of them sees about one failure per day; every year 1–5% of disks die and networks fail too. Fault tolerance has to be in the software.
-
-Users also expect things a traditional monolith cannot deliver:
-- **zero downtime** and **many releases a day** (short feedback cycles)
-- **mobile and multi-device** support (mobile overtook desktop in 2015)
-- **IoT scale** (billions of devices, huge data volumes)
-- **data-driven apps** (many smaller distributed databases instead of one big one)
-
-**Case study:** in the September 2015 AWS US-East-1 outage, a DynamoDB issue cascaded across many services. Sites deployed in a single region (Reddit, Airbnb, Tinder) went down; **Netflix**, deployed across multiple regions and designed to expect failure (Chaos Monkey), stayed up.
-
-![Failure scopes: single AZ, multi-AZ, multi-region](figures/img/2a-failure-scopes.png)
-
-| Deployment | Survives |
+| Term | Definition |
 |---|---|
-| Single AZ (e.g. IMDb example) | server failure only |
-| Multi-AZ, one region (e.g. Nest) | loss of a data centre |
-| Multi-AZ, multi-region (Netflix) | loss of a whole region |
+| **Distributed system** | Several computers that work together over a network as one system |
+| **Instance / replica** | One running copy of an application |
+| **API** | A defined way for one program to request something from another |
+| **Monolith** | An application built and deployed as one unit |
+| **Microservice** | A small, independently deployed service that provides one business capability |
+| **Service mesh** | An infrastructure layer that manages, secures and observes traffic between services |
+| **Declarative** | Stating the result you want, not the steps to reach it |
+| **Load balancer** | A component that spreads requests across several instances |
+| **Latency** | The time taken to respond to a request |
+| **Redundancy** | Running extra copies so that one failure does not stop the service |
+| **Fault tolerance** | The ability to keep working when a part fails |
+| **Elasticity** | Automatic adjustment of resources to demand |
+| **Cascading failure** | A failure in one component that causes failures in others |
+| **Timeout / retry** | Stopping a wait after a set time / trying a failed request again |
+| **DevOps** | Development and operations working together, supported by automation |
+| **Auto-scaling** | Adding or removing instances automatically as load changes |
+| **Session** | Data kept about one user's current visit, such as a shopping basket |
+| **CNCF** | Cloud Native Computing Foundation; the organisation that hosts Kubernetes |
 
-### Definition (CNCF)
+### Core ideas
 
-Cloud native technologies let organisations build and run **scalable** applications in modern, dynamic environments (public, private, hybrid clouds). Typical ingredients:
-- **containers**
-- **microservices**
-- **service meshes**
-- **immutable infrastructure**
-- **declarative APIs**
-
-These produce **loosely coupled** systems that are **resilient, manageable and observable**. Combined with **robust automation**, engineers can make high-impact changes **frequently and predictably** with minimal toil.
-
-**The three Ps:** **platforms** (cloud, Kubernetes, containers) and **practices** (DevOps, CI/CD, 12/15-factor, microservices) together produce the **properties** (scalable, loosely coupled, resilient, manageable, observable).
+**Definition (CNCF):** cloud native technologies let organisations build and run scalable applications in dynamic environments such as public, private and hybrid clouds. Containers, microservices, service meshes, immutable infrastructure and declarative APIs are typical examples. The resulting systems are loosely coupled, resilient, manageable and observable. With automation, engineers can make high-impact changes frequently and predictably.
 
 ![Platforms and practices produce properties](figures/img/2b-three-ps.png)
 
-### ★★★ The five properties
+**Three Ps:** **platforms** (cloud, containers, Kubernetes) and **practices** (DevOps, CI/CD, microservices) produce the **properties** below.
 
-For each property, give **meaning → mechanism → example**.
+### Why it is needed
+
+- **Failure is normal.** With 10,000 servers that each average 30 years between failures, about one fails every day. Fault tolerance must be in the software.
+- **Users expect more.** They expect zero downtime, frequent new features and support for many devices. Connected devices also produce very large volumes of data.
+
+### The five properties
 
 ![Five properties mapped to patterns](figures/img/2c-five-properties.png)
 
-| Property | Meaning | Mechanism / pattern | Example |
+| Property | Meaning | How it is achieved | Example |
 |---|---|---|---|
-| **Scalable** | handles more (or less) load by adding/removing resources | **horizontal** scaling of **stateless** instances behind a load balancer; auto-scaling | K8s HPA adds Pods when CPU rises; EC2 Auto Scaling |
-| **Loosely coupled** | parts depend only on stable interfaces, so they deploy, scale and fail independently | APIs/contracts, **asynchronous messaging**, each service owns its data | order service puts a message on SQS instead of calling billing directly |
-| **Resilient** | keeps acceptable service when parts fail and recovers automatically | redundancy across AZs, self-healing, **timeouts, retries with backoff, circuit breakers, bulkheads** | K8s restarts a crashed Pod; Netflix survives a region outage |
-| **Manageable** | easy to change behaviour and operate without rebuilding | externalised, centralised config; declarative desired state; automation | change a flag in the Config Server's Git repo, then `/actuator/refresh` |
-| **Observable** | internal state can be inferred from outputs; can answer new questions | metrics, logs, traces with correlation (trace) IDs | Grafana: alert on error rate → logs → trace shows the slow service |
+| **Scalable** | Handles changing load by adding or removing resources | Stateless instances, load balancer, auto-scaling | Kubernetes adds Pods when CPU rises |
+| **Loosely coupled** | Components change, scale and fail independently | Stable APIs, messaging, separate data stores | Orders go to a queue, not directly to billing |
+| **Resilient** | Keeps working when parts fail, then recovers | Redundancy, timeouts, retries, circuit breakers | A crashed container is restarted |
+| **Manageable** | Behaviour changes without code changes | External configuration, declarative state, automation | A feature flag is changed in Git |
+| **Observable** | Internal state can be inferred from outputs | Correlated metrics, logs and traces | A trace identifies the slow service |
 
-**Related ideas to use in answers:**
-- **Horizontal vs vertical scaling:** horizontal = more instances (no ceiling, no single point of failure); vertical = a bigger machine (has a ceiling, needs downtime).
-- **Stateless processes:** keep sessions and data in a database or cache, so any replica can serve any request and can be killed at any time.
-- **Immutable infrastructure:** never patch a running server or container; build a new image and replace it. "Cattle, not pets": instances are interchangeable and disposable.
-- **Circuit breaker:** after repeated failures, stop calling a broken dependency for a while and return a fallback, so threads are not exhausted and failure does not **cascade**.
-- **Graceful degradation:** if a non-critical service is down, keep the core working (e.g. hide recommendations, still allow checkout).
+**Why they matter more at global scale:** more components mean constant failure (resilience). Load varies by region and time (scalability). Many teams release independently (loose coupling). No one person understands the whole system (observability, manageability).
 
-**Why it matters more at millions of users:** more components → something is always broken (resilience); spiky global load → elasticity (scalability); many teams → independent releases (loose coupling); nobody can hold the system in their head → telemetry and automation (observability, manageability).
+### Supporting concepts
+
+- **Horizontal scaling** adds instances and improves redundancy. **Vertical scaling** uses a bigger machine, which has a size limit.
+- **Stateless:** sessions and data are kept in a database or cache, so any replica can serve any request.
+- **Immutable infrastructure:** running servers are never patched; they are replaced with a new version.
+- **Circuit breaker:** stops calls to a failing dependency for a period, which prevents cascading failure.
+- **Graceful degradation:** core functions continue when a non-critical service is down.
+
+### Deploying for failure
+
+![Failure scopes: single AZ, multi-AZ, multi-region](figures/img/2a-failure-scopes.png)
+
+| Deployment | Survives the loss of |
+|---|---|
+| Several servers, one AZ | A server |
+| Several AZs, one region | An AZ |
+| Several regions | A region |
+
+**Case study:** in September 2015, a fault in DynamoDB (an AWS database service) in the US-East-1 Region cascaded to other services and took down major sites. Netflix was affected but recovered quickly, because it was designed to run across regions.
+
+**Remember:** for each property, write *meaning → mechanism → example*.
 
 ---
 
-## 3. Cloud Native Configuration ★★
+## 3. Configuration
 
-**Config** is everything that varies between deployments: URLs, credentials, feature flags, timeouts, resource limits. *Code is the what; config is the where and how.* Config must live **outside** the artifact (**15-factor III**). Test: could you open-source the code right now without leaking a secret?
+### Key definitions
 
-### ★★★ Build once, configure per environment
+| Term | Definition |
+|---|---|
+| **Artifact** | The packaged output of a build, such as a JAR file or container image |
+| **Immutable** | Never changed after creation; replaced by a new version instead |
+| **Environment variable** | A named value given to a process from outside its code |
+| **Credential / secret** | Sensitive data that grants access, such as a password or API key |
+| **Feature flag** | A setting that turns a feature on or off without new code |
+| **Git** | A version control system that records every change to files |
+| **Repository** | A Git-managed store of files and their history |
+| **Pull request** | A proposed change that others review before it is merged |
+| **Backing service** | An external service the application uses, such as a database |
+| **Spring Boot** | A Java framework for building applications that run on their own |
+| **Actuator** | The Spring Boot module that provides health, metrics and management endpoints |
+| **Exponential backoff** | Waiting longer after each failed retry |
+| **Fail fast** | Stopping immediately with an error when something essential is missing |
 
-One image is **built once**, then combined with each environment's config at **release** time and **run**. Changing config never needs a rebuild, and dev, test and prod run the *same* image (**dev/prod parity**). If prod breaks, the difference must be config, not code.
+### Core ideas
+
+**Configuration** is everything that varies between deployments: URLs, credentials, feature flags, timeouts. It must be kept outside the code.
+
+**Test:** could the code be made public now without exposing a credential?
+
+### Build once, configure per environment
 
 ![Build, release, run](figures/img/3a-build-release-run.png)
 
-| Traditional config | Cloud native config |
-|---|---|
-| bundled inside the JAR/WAR | **external** to the artifact |
-| rebuild per environment | **environment-aware** (profiles, env vars) |
-| restart to change | **dynamic** (refresh at runtime) |
-| secrets in Git | **secure** (secret store, encryption) |
-| scattered files, no history | **centralised + versioned** (Git) |
+1. **Build:** create one immutable image.
+2. **Release:** combine the image with one environment's configuration.
+3. **Run:** start that release.
 
-### 12-factor and 15-factor
+Development, test and production run the same image, so a configuration change needs no rebuild.
 
-**15-factor app** = 12-factor (Heroku, 2011) + **API first**, **telemetry**, **authentication/authorisation**. The factors that come up most:
+### The 15-factor app
 
-| Factor | Rule |
-|---|---|
-| I Codebase | one codebase in version control, many deploys |
-| III Config | store config in the environment, not the code |
-| V Build, release, run | strictly separate stages; build artifacts are immutable |
-| VI Processes | stateless processes; state lives in backing services |
-| IX Disposability | fast start-up, graceful shutdown, can be killed at any time |
-| X Dev/prod parity | keep environments as similar as possible |
-| XI Logs | treat logs as event streams written to stdout |
+The **15-factor app** is a checklist of 15 rules for building applications that run well in the cloud. The first 12 came from **Heroku**, a cloud platform company. Three were added later:
 
-### Spring Boot config
+- **API first:** design the API before writing the code behind it.
+- **Telemetry:** build in metrics, logs and traces from the start.
+- **Authentication and authorisation:** check who the user is, and what they may do.
 
-- Several sources can set the same property; the **higher one in the precedence order wins** (command-line args > env vars > profile-specific files > `application.yml` defaults).
-- **Profiles** (`application-prod.yml`, activated with `--spring.profiles.active=prod`) layer environment settings on top of the defaults.
-- **Relaxed binding** maps env var `ATU_GREETING` to property `atu.greeting`.
-- `@ConfigurationProperties` binds a prefix into a typed, validated object (better than scattered `@Value`).
+The most important of the original 12 are below. The numeral is the rule's number in that list.
+
+| Factor | Rule | Why |
+|---|---|---|
+| Codebase (I) | Keep one codebase and deploy it to every environment | Every environment comes from the same source |
+| Config (III) | Keep configuration outside the code | No rebuild for each environment; no secrets in code |
+| Build, release, run (V) | Keep the three stages separate | Each release can be traced and rolled back |
+| Processes (VI) | Keep no user data inside the running process | Any instance can be replaced or added |
+| Disposability (IX) | Start fast and shut down cleanly | Scaling and recovery are quick |
+| Dev/prod parity (X) | Keep development and production similar | Fewer faults that appear only in production |
+| Logs (XI) | Write logs to standard output (stdout), not to local files | The platform can collect them centrally |
+
+### Spring Boot
 
 ![Spring property precedence](figures/img/3b-spring-config-precedence.png)
 
-### ★★ Centralised config
+- **Precedence:** command-line arguments > environment variables > profile-specific files > default `application.yml`.
+- **Profiles** add environment-specific values: `--spring.profiles.active=prod` loads `application-prod.yml`.
+- **Relaxed binding** accepts different name styles: the environment variable `ATU_GREETING` sets the property `atu.greeting`.
+- **`@ConfigurationProperties`** binds related properties to a typed object.
 
-**Problem (config sprawl):** with many services × environments × regions, local files drift apart, one change means editing many places, and nobody knows who changed what.
+### Centralised configuration
 
-A **Config Server** (Spring Cloud Config) serves `{app}-{profile}.yml` from a Git repo at `/{app}/{profile}`. Benefits:
-- **one source of truth** for all services
-- **audit and rollback** through Git history; changes go through **PR review**
-- **refresh without redeploying** (`@RefreshScope` + `POST /actuator/refresh`)
-- secrets can be encrypted or kept in a secret store (Vault, AWS Secrets Manager)
-
-**Risk:** the Config Server becomes a critical dependency. Mitigate with several instances, **retry with exponential backoff**, and either **fail-fast** (refuse to start without config) or an optional local fallback.
+With many services and environments, local files drift apart, changes are repeated in many places, and there is no audit trail. A **Config Server** solves this by serving configuration from one Git repository at `/{application}/{profile}`.
 
 ![Spring Cloud Config Server](figures/img/3c-config-server.png)
 
+- **Consistency:** one source of truth.
+- **Audit and rollback:** Git history and pull-request review.
+- **Runtime updates:** calling `POST /actuator/refresh` reloads values in components marked `@RefreshScope`, without a restart.
+- **Security:** encrypted values or a dedicated secret store.
+
+**Risk:** the server becomes a critical dependency. Run several instances and retry with exponential backoff. Then either fail fast or use a local fallback.
+
+**Remember:** same image everywhere, different configuration.
+
 ---
 
-## 4. Virtualisation and Containers ★★★
+## 4. Virtualisation and Containers
 
-**Why isolate processes:**
-- **stability:** one crash doesn't spread
-- **resource guarantees:** no process starves the others ("noisy neighbour")
-- **multi-tenancy:** many customers on one machine
-- **security:** a compromised process can't see the others
+### Key definitions
 
-**History:** chroot (1979) → FreeBSD jails (2000) → Linux namespaces (2002+) and cgroups (2007) → LXC (2008) → Docker (2013) → OCI standards (2015).
+| Term | Definition |
+|---|---|
+| **Virtual machine (VM)** | A software-based computer with its own operating system |
+| **Hypervisor** | Software that creates and runs virtual machines |
+| **Host / guest** | The machine that provides the resources / the VM that runs on it |
+| **Container** | An isolated process packaged with everything it needs except the kernel |
+| **Docker** | A platform for building, distributing and running containers |
+| **Dockerfile** | A text file of instructions for building an image |
+| **Layer** | A set of file changes in an image; layers are stacked, cached and shared |
+| **Tag** | A label that identifies a version of an image |
+| **Daemon** | A program that runs continuously in the background, such as `dockerd` |
+| **OCI** | Open Container Initiative; defines standard formats for images and runtimes |
+| **Multi-stage build** | Building in one image, then copying only the result into a smaller one |
+| **Root filesystem** | The complete set of files and folders that a process sees |
+| **Legacy application** | An older system that is still in use |
 
-### ★★★ VM vs container
+### Core ideas
 
-A **VM** virtualises **hardware**: a hypervisor gives each VM virtual CPU, memory and devices, and each VM boots its own full OS and kernel. A **container** virtualises the **operating system**: all containers share the host kernel and each gets only its own isolated user-space view. That one difference explains every row of the table.
+**Why isolate processes:** stability, fair use of resources, multi-tenancy and security.
+
+### Virtual machines and containers
+
+A **VM** virtualises hardware and boots its own OS and kernel. A **container** virtualises the operating system and shares the host kernel. The other differences follow from this.
 
 ![Virtual machines vs containers](figures/img/4a-vm-vs-container.png)
 
 | | Virtual machine | Container |
 |---|---|---|
-| Virtualises | hardware | operating system |
-| Each instance carries | full guest OS + kernel | app + libraries only |
-| Size · start time | GBs · minutes | MBs · milliseconds |
-| Overhead · density | high · tens per host | low · hundreds per host |
-| Isolation | strong (hypervisor boundary) | weaker (shared kernel: one kernel bug affects all) |
-| Different OS kernels | yes (Windows VM on Linux host) | no (Linux containers need a Linux kernel) |
-| Hypervisor types | Type 1 bare metal (ESXi, KVM, Xen) · Type 2 hosted (VirtualBox) | n/a |
+| Contains | Guest OS, kernel, application | Application and libraries |
+| Typical size | Gigabytes | Megabytes |
+| Start-up | Tens of seconds to minutes | Milliseconds to seconds |
+| Overhead | High; tens per host | Low; hundreds per host |
+| Isolation | Strong (hypervisor) | Weaker (shared kernel) |
+| Best for | Different OSs, strong isolation, legacy applications | Microservices, fast scaling, CI/CD |
 
-**When to use which:** VMs for strong isolation, different OS kernels, or legacy apps. Containers for microservices, fast scaling, CI/CD and dense packing. In the cloud they are often combined: containers run inside VMs.
+**Hypervisors:** Type 1 runs on hardware (ESXi, Xen, KVM). Type 2 runs on a host OS (VirtualBox).
 
-### ★★★ How isolation works
+**In practice** they are often combined: cloud providers usually run containers inside VMs.
 
-A container is just an ordinary Linux process with three things added:
-- **Namespaces** limit what it can **see**: PID, NET, MNT, UTS (hostname), IPC, USER. Each container thinks it is PID 1 and has its own network stack and hostname.
-- **cgroups** (control groups) limit what it can **use**: CPU, memory (OOM kill when exceeded), I/O, number of PIDs.
-- An **image** supplies its root filesystem (its userland).
+### How container isolation works
 
-The lab proved this: `uname -r` (the kernel) is the same inside and outside the container, but `/etc/os-release` (the userland) differs.
+A container is a Linux process with three additions:
+
+- **Namespaces** limit what it can **see**: processes, network, mounts, hostname, inter-process communication (IPC), users.
+- **cgroups** limit what it can **use**: CPU, memory, I/O, number of processes.
+- **An image** provides its root filesystem.
 
 ![Namespaces and cgroups](figures/img/4b-namespaces-cgroups.png)
 
-### ★★ Docker engine
+**Lab evidence:** on a Linux host, `uname -r` shows the same kernel inside and outside a container, while `/etc/os-release` can differ.
 
-**Image vs container.** An **image** is a read-only template made of stacked layers. A **container** is a running instance of an image plus a thin **writable layer**. One image can start many containers. A **registry** (Docker Hub, GHCR, ECR) stores and distributes images.
+### Docker
 
-`docker run` goes through this chain:
-1. The **CLI** sends a REST call to **dockerd** (manages images, networks, volumes).
-2. dockerd asks **containerd** to manage the container lifecycle (pull, start, stop).
-3. containerd uses **runc**, which creates the namespaces and cgroups and starts the process.
-
-**OCI standards** (image spec + runtime spec) make images and runtimes interchangeable, which is why Kubernetes can run Docker-built images on containerd.
+- **Image:** a read-only template built from layers.
+- **Container:** a running instance of an image with a thin writable layer.
+- **Registry:** stores and distributes images (Docker Hub, GitHub Container Registry, Amazon ECR).
 
 ![What happens on docker run](figures/img/4c-docker-architecture.png)
 
-### ★★ Dockerfile, layers and caching
+**`docker run` sequence:** CLI → `dockerd` (Docker API) → `containerd` (container lifecycle) → `runc` (creates namespaces and cgroups, starts the process).
+
+The **OCI** image and runtime standards let Kubernetes run Docker-built images on containerd.
+
+### Dockerfile
 
 | Instruction | Purpose |
 |---|---|
-| `FROM` | base image |
-| `WORKDIR` | working directory |
-| `COPY` | copy files into the image |
-| `RUN` | run a command **at build time** (makes a layer) |
-| `ENV` | variable that persists **at runtime** |
-| `ARG` | variable for **build time only** |
-| `EXPOSE` | documents a port (does **not** publish it) |
-| `USER` | user the process runs as |
-| `CMD` / `ENTRYPOINT` | default command when the container starts |
-
-**Caching:** each layer is cached. When one layer changes, **every layer after it is rebuilt**, so put rarely-changing steps first (copy dependency files and install them before copying source code).
+| `FROM` | Set the base image |
+| `WORKDIR`, `COPY` | Set the directory; add files |
+| `RUN` | Execute a command during the build |
+| `ARG` / `ENV` | Build-time variable / variable that persists at runtime |
+| `EXPOSE` | Document a port without publishing it |
+| `USER` | Set the user that runs the process |
+| `ENTRYPOINT`, `CMD` | Set the start command and its defaults |
 
 ![Image layers and build cache](figures/img/4d-image-layers.png)
 
-**Image best practices:**
-- small base image (alpine, slim, distroless): faster pulls, smaller attack surface
-- **multi-stage builds:** compile in stage 1 (JDK), copy only the artifact into a small runtime image (JRE)
-- run as a **non-root user**
-- combine `RUN` steps and clean package caches
-- **layered JARs:** dependencies in their own cached layer, so code changes rebuild only a tiny layer
-- **Cloud Native Buildpacks** build a best-practice image with no Dockerfile
-- tag images with a version or commit SHA, not `latest`
+**Layer caching:** when a layer changes, every later layer is rebuilt. Install dependencies before copying source code.
+
+**Good practice:** use a small base image, a multi-stage build, a non-root user, and a version or commit SHA as the tag. Spring Boot also supports layered JARs, and Buildpacks create images without a Dockerfile.
+
+**Remember:** namespaces control what a process *sees*; cgroups control what it *uses*.
 
 ---
 
-## 5. Docker Networking, Storage, Compose ★★
+## 5. Docker Networking, Storage and Compose
 
-**Networking basics:**
-- Each container has its own network namespace; it can only reach containers on a network it shares.
-- **Port publishing** (`-p host_port:container_port`) exposes a container port on the host.
-- **Masquerading** (NAT) rewrites the private source IP (172.17.x.x) so containers can reach the internet.
+### Key definitions
 
-The **default bridge** has no DNS by container name, IPs change on restart, and every container shares one network. Use a **user-defined bridge** instead.
-
-| Driver | Behaviour |
+| Term | Definition |
 |---|---|
-| **bridge** (default) | single host, NAT to the outside, no name DNS |
-| **user-defined bridge** | adds **DNS by container name**, isolation, attach/detach live |
-| **host** | shares the host network stack; fastest, no isolation, port clashes |
-| **none** | loopback only, maximum isolation |
-| **overlay** | spans several hosts (Swarm, Kubernetes) |
-| `container:<name>` | shares another container's network namespace (the Pod idea) |
+| **IP address** | The number that identifies a device on a network |
+| **Port** | A number that identifies a specific service on a device, such as 443 for HTTPS |
+| **DNS** | The system that translates names into IP addresses |
+| **NAT** | Network Address Translation; replaces one IP address with another as traffic passes |
+| **Bridge network** | A virtual network that connects containers on one host |
+| **Least privilege** | Giving each component only the access it needs |
+| **Defence in depth** | Using several layers of security, so one failure does not expose everything |
+| **Three-tier application** | An application split into web (interface), API (logic) and database (data) |
+| **Volume** | Storage that exists independently of a container |
+| **Health check** | A repeated test of whether a service is working |
+| **YAML** | A readable text format used for configuration files |
+| **Mount** | Storage from outside the container made available at a path inside it |
+| **Loopback** | A network address (`localhost`) that reaches only the machine or container itself |
 
-### ★★★ Least-privilege network design
+### Networking
 
-Put each tier only on the networks it needs:
-- **web** on `frontend-net` only; the only container with a published port.
-- **db** on an `internal` `backend-net` only: no published ports, no internet.
-- **api** on **both** networks; the single controlled bridge between tiers.
+| Network | Behaviour |
+|---|---|
+| Default bridge | Single host; no DNS by container name |
+| **User-defined bridge** | DNS by container name; better isolation |
+| Host | Shares the host network; no network isolation |
+| None | Loopback only |
+| Overlay | Connects containers across hosts |
+| `container:<name>` | Shares another container's network, as in a Pod |
 
-Result: a compromised web container still cannot reach the database (**defence in depth**). Add secrets via env/secret files, not in the image.
+- `-p host_port:container_port` publishes a port on the host.
+- Outbound traffic uses NAT (masquerading) to replace the container's private IP.
+
+### Least-privilege design
 
 ![Three-tier Docker networks](figures/img/5a-docker-three-tier-networks.png)
 
-### ★★ Storage
+| Container | Network | Access |
+|---|---|---|
+| Web | `frontend-net` | Only published port |
+| API | `frontend-net` and `backend-net` | Only link between the tiers |
+| Database | `backend-net` (internal) | No published port, no internet |
 
-A container's writable layer is **ephemeral**: it is lost on `docker rm`. Anything that must survive needs a mount:
-- **Named volume:** managed by Docker; best for databases.
-- **Bind mount:** any host path; good for live-reloading code in development.
-- **tmpfs:** memory only, never written to disk; good for secrets and scratch data.
+**Reasoning:** a compromised web container has no direct route to the database. This is defence in depth.
+
+### Storage
+
+The writable layer is deleted with the container, so persistent data needs a mount.
 
 ![Volumes, bind mounts, tmpfs](figures/img/5b-docker-storage.png)
 
-### ★★ Docker Compose
+- **Named volume:** managed by Docker; suited to databases.
+- **Bind mount:** a host path; suited to development.
+- **tmpfs:** memory only; suited to temporary or sensitive data.
 
-Compose describes a multi-container app (services, networks, volumes, env) in one YAML file and starts it with `docker compose up -d`.
+### Docker Compose
 
-**Trap:** `depends_on` only controls **start order**; it does not wait until the app inside is ready. Add a `healthcheck` and `condition: service_healthy`. This "**running ≠ ready**" idea returns as Kubernetes readiness probes.
+Compose defines a multi-container application in one YAML file and starts it with `docker compose up -d`.
 
 ![depends_on vs healthcheck](figures/img/5c-compose-healthcheck.png)
 
+By default, `depends_on` controls start order only. To wait until a service is ready, add a `healthcheck` and `condition: service_healthy`.
+
+**Remember:** running does not mean ready.
+
 ---
 
-## 6. Kubernetes ★★★
+## 6. Kubernetes
 
-**Why orchestration.** Docker on a single host gives you:
-- a **single point of failure**
-- **manual** scaling
-- **no automatic recovery**
-- poor use of resources across machines
+### Key definitions
 
-**Kubernetes** (open-sourced by Google in 2014, based on its internal Borg system; now CNCF) runs containers across a **cluster** of machines and automates:
-- **scheduling** (which node runs what)
-- **service discovery** and **load balancing**
-- **self-healing**
-- **horizontal scaling** (manual or with the HorizontalPodAutoscaler)
-- **rolling updates and rollbacks**
-- config and secret management
+| Term | Definition |
+|---|---|
+| **Orchestration** | Automatic placement, scaling and recovery of containers across machines |
+| **Cluster** | A group of machines managed as one system |
+| **Node** | One machine in a cluster |
+| **Desired state** | The declared target state of a system, such as "3 replicas" |
+| **Controller** | A program that keeps actual state matched to desired state |
+| **Reconciliation** | The continuous correction of actual state towards desired state |
+| **Manifest** | A YAML file that describes Kubernetes objects |
+| **kubectl** | The command-line tool for Kubernetes |
+| **Scheduling** | Choosing the node on which a Pod runs |
+| **Service discovery** | Finding a service by name although its address changes |
+| **Self-healing** | Automatic detection and replacement of failed parts |
+| **Probe** | A health test that the kubelet runs on a container |
+| **HorizontalPodAutoscaler** | The object that changes the number of Pods based on load |
 
-### ★★★ Architecture
+### Core ideas
 
-The **control plane** decides; **worker nodes** run the work. Every component talks through the **API server**, and only the API server talks to **etcd**, which stores the cluster state.
+Docker on one host is a single point of failure and needs manual scaling. **Kubernetes** runs containers across a cluster and automates scheduling, service discovery, load balancing, scaling, self-healing and rolling updates.
+
+### Architecture
+
+The **control plane** makes decisions; **worker nodes** run the workloads.
 
 ![Kubernetes cluster architecture](figures/img/6a-k8s-architecture.png)
 
-| Component | Job |
+| Control plane | Responsibility |
 |---|---|
-| **kube-apiserver** | REST front door for `kubectl` and all components; authentication, authorisation, validation; the only client of etcd |
-| **etcd** | consistent, distributed key-value store; source of truth for desired and actual state |
-| **kube-scheduler** | watches for unscheduled Pods and picks a node (resources, affinity, taints) |
-| **kube-controller-manager** | runs control loops (ReplicaSet, Deployment, Node, Endpoints controllers) |
-| **cloud-controller-manager** | talks to the cloud: load balancers, volumes, routes |
-| **kubelet** (node) | agent on each node; starts Pods through the runtime, runs probes, reports status |
-| **kube-proxy** (node) | programs networking rules so Service traffic reaches Pods |
-| **container runtime** (node) | containerd or CRI-O, through the CRI |
+| **kube-apiserver** | Entry point for all requests; authenticates, authorises and validates; the only component that accesses etcd |
+| **etcd** | Consistent key-value store for all cluster state |
+| **kube-scheduler** | Assigns new Pods to suitable nodes |
+| **kube-controller-manager** | Runs the controllers that maintain desired state |
+| **cloud-controller-manager** | Manages cloud load balancers, routes and nodes |
 
-### ★★★ Objects
+| Worker node | Responsibility |
+|---|---|
+| **kubelet** | Starts Pods, runs probes, reports status |
+| **kube-proxy** | Directs Service traffic to Pods |
+| **Container runtime** | Runs containers (containerd, CRI-O) |
+
+### Objects
 
 ![Kubernetes objects](figures/img/6b-k8s-objects.png)
 
-- **Pod:** the smallest deployable unit. One or more containers that share an IP (they talk over localhost), volumes and lifecycle, always scheduled together. Pods are **ephemeral**: a replacement gets a new name and IP.
-- **Labels and selectors:** key/value tags (`app=catalog`). Services and ReplicaSets find their Pods **by label**, not by name.
-- **ReplicaSet:** keeps N identical Pods running.
-- **Deployment:** manages ReplicaSets; adds declarative updates, rolling updates, revision history and `rollout undo`. You normally create Deployments, not Pods.
-- **Service:** a stable DNS name and virtual IP that load-balances across **ready** Pods.
-  - **ClusterIP** (default, internal only)
-  - **NodePort** (a fixed port on every node)
-  - **LoadBalancer** (provisions a cloud load balancer)
-  - **ExternalName** (DNS alias)
-- **ConfigMap / Secret:** config injected as env vars or mounted files. Secrets are only **base64-encoded, not encrypted** by default.
-- **Namespace:** splits one cluster into logical areas (teams, environments, the observability stack).
+| Object | Purpose |
+|---|---|
+| **Pod** | Smallest deployable unit; its containers share an IP and volumes; replaceable |
+| **ReplicaSet** | Keeps a set number of identical Pods running |
+| **Deployment** | Manages ReplicaSets, rolling updates and rollbacks |
+| **Service** | Stable address that load-balances across ready Pods |
+| **ConfigMap / Secret** | Supplies configuration; Secrets are base64-encoded, not encrypted by default |
+| **Namespace** | Divides a cluster into logical areas (not the same as a Linux namespace) |
 
-**Useful commands:** `kubectl apply -f deploy.yaml` · `kubectl get pods -o wide` · `kubectl describe pod <p>` · `kubectl logs <p>` · `kubectl scale deploy/catalog --replicas=5` · `kubectl rollout status|undo deploy/catalog`.
+**Labels and selectors** connect objects: a Service finds its Pods by label, not by name.
 
-### ★★★ Declarative vs imperative
+**Service types:** ClusterIP (internal, default), NodePort (port on every node), LoadBalancer (cloud load balancer), ExternalName (DNS alias).
 
-- **Imperative:** you give step-by-step commands (`docker run`, `kubectl run`, `kubectl scale`). Nothing remembers your intent.
-- **Declarative:** you describe the **desired state** in YAML (`kubectl apply -f`), stored in etcd. **Controllers** loop forever: **observe** actual state → **diff** with desired state → **act** to close the gap.
+### Declarative model
 
-This **reconcile loop** is the foundation of self-healing, drift correction, scaling and GitOps.
+- **Imperative:** specify each action, such as `kubectl scale`.
+- **Declarative:** describe the desired state in YAML and run `kubectl apply -f`.
 
 ![Reconcile loop](figures/img/6c-reconcile-loop.png)
 
-### ★★★ Self-healing, probes, rolling updates
+Controllers continuously **observe** the actual state, **compare** it with the desired state, and **act** to remove the difference. This **reconcile loop** underlies self-healing, scaling and GitOps.
 
-Two levels of recovery:
-- **Container crashes or fails its liveness probe:** the **kubelet** restarts the container in place (restart policy, with back-off: `CrashLoopBackOff`).
-- **Pod deleted or node lost:** the **ReplicaSet controller** sees fewer replicas than desired and creates a new Pod object; the **scheduler** assigns it to a healthy node; that node's **kubelet** starts it. Meanwhile the **Service** only sends traffic to ready Pods.
+### Self-healing
 
 ![Self-healing sequence](figures/img/6d-self-healing-sequence.png)
 
-**Probes** tell Kubernetes the difference between "running" and "healthy":
+**Container failure:** the kubelet restarts the container in the same Pod. Repeated failures lead to increasing delays (`CrashLoopBackOff`).
 
-| Probe | Question | On failure |
-|---|---|---|
-| **Readiness** | can it serve traffic now? | Pod removed from Service endpoints (**not** restarted) |
-| **Liveness** | is it stuck/dead? | container **restarted** |
-| **Startup** | has a slow app finished booting? | holds back the other two until it passes |
+**Pod or node failure:**
 
-In Spring Boot these map to `/actuator/health/readiness` and `/actuator/health/liveness`.
+1. If a node stops responding, the node controller marks it `NotReady` and its Pods are evicted.
+2. The ReplicaSet controller detects too few Pods and creates a replacement.
+3. The scheduler assigns the new Pod to a healthy node.
+4. That node's kubelet starts it through the container runtime.
+5. The Service sends traffic once the Pod is ready.
+
+### Probes
 
 ![Readiness vs liveness probes](figures/img/6e-probes.png)
 
-**Rolling update** (default Deployment strategy):
-- Pods are replaced a few at a time; a new ReplicaSet grows while the old one shrinks.
-- `maxSurge` = extra Pods allowed during the update; `maxUnavailable` = Pods allowed to be down.
-- Only **ready** Pods get traffic, so users see **zero downtime**.
-- `kubectl rollout undo` scales the previous ReplicaSet back up.
+| Probe | Question | On failure |
+|---|---|---|
+| **Readiness** | Can it accept traffic? | Pod receives no Service traffic; no restart |
+| **Liveness** | Is it still working? | Container is restarted |
+| **Startup** | Has it finished starting? | Container is restarted; other probes wait until this one passes |
+
+### Rolling updates
 
 ![Rolling update](figures/img/6f-rolling-update.png)
 
+A new ReplicaSet grows while the old one shrinks. `maxSurge` limits extra Pods and `maxUnavailable` limits missing Pods. With correct readiness probes, users see no downtime. `kubectl rollout undo` restores the previous version.
+
+**Essential commands:** `kubectl apply -f`, `get pods`, `describe pod`, `logs`, `scale`, `rollout status`, `rollout undo`.
+
+**Remember:** Deployment → ReplicaSet → Pod. Observe → compare → act.
+
 ---
 
-## 7. Observability ★★★
+## 7. Observability
 
-| | Monitoring | Observability |
-|---|---|---|
-| Answers | **known unknowns**: questions decided in advance ("is CPU > 80%?") | **unknown unknowns**: new questions after the fact ("why are German users slower only on iOS?") |
-| Tells you | **that** something is wrong | **why** it is wrong |
-| Based on | predefined dashboards and thresholds | rich, correlated telemetry you can slice freely |
+### Key definitions
 
-The term comes from **control theory**: how well a system's internal state can be inferred from its external outputs. Monitoring is a subset of observability.
+| Term | Definition |
+|---|---|
+| **Telemetry** | Data a system emits about its behaviour: metrics, logs and traces |
+| **Instrumentation** | Adding code or tools that produce telemetry |
+| **Span** | One timed operation within a trace |
+| **Trace ID** | A unique identifier shared by all spans of one request |
+| **Structured log** | A log entry with named fields, usually JSON, that can be searched |
+| **Threshold / alert** | A set limit / the notification sent when it is crossed |
+| **Percentile** | The value below which a given share of results fall; p95 = 200 ms means 95% of requests took 200 ms or less |
+| **Cardinality** | The number of distinct label combinations in a metric; high values are costly |
+| **Scrape** | Collecting metrics by requesting them at regular intervals |
+| **Prometheus** | A system that collects and stores metrics |
+| **Loki / Tempo** | Storage systems for logs / traces |
+| **Grafana** | A tool for dashboards, queries and alerts |
+| **OpenTelemetry (OTel)** | An open standard and toolset for producing and sending telemetry |
 
-**Why microservices need it:**
-- many services and short-lived Pods; auto-scaling changes the set constantly
-- logs disappear with their containers
-- one user request crosses many services, so the failing one is hard to find
+### Core ideas
 
-"SSH in and `tail -f` the log" no longer works.
+**Observability** is the ability to infer a system's internal state from its external outputs. The term comes from control theory.
 
 ![Monitoring vs observability](figures/img/7a-monitoring-vs-observability.png)
 
-### ★★★ The three pillars
+| | Monitoring | Observability |
+|---|---|---|
+| Addresses | **Known unknowns**: questions chosen in advance | **Unknown unknowns**: questions that arise later |
+| Example | Is CPU above 80%? | Why are only German iOS users slow? |
+| Shows | **That** something is wrong | **Why** it is wrong |
+| Uses | Fixed dashboards and thresholds | Rich, correlated telemetry |
+
+The two work together: monitoring raises the alert, and observability lets you find the cause.
+
+**Why microservices need it:** one request crosses many services, Pods are short-lived, and local logs may disappear with them.
+
+### Three pillars
 
 ![Three pillars](figures/img/7b-three-pillars.png)
 
-| Pillar | What it is | Strengths | Key details |
-|---|---|---|---|
-| **Metrics** | numbers aggregated over time | cheap, fast, **alertable**, show trends | **Counter** (only goes up; query with `rate()`) · **Gauge** (up and down, e.g. memory) · **Histogram** (buckets → p95/p99 latency) |
-| **Logs** | timestamped records of discrete events | rich detail and context | **structured JSON**, levels DEBUG < INFO < WARN < ERROR, include the **traceId**; centralise them |
-| **Traces** | the path of one request through all services | show **where** time is spent | a trace is a tree of **spans** (trace ID, span ID, parent ID, start, duration); the W3C `traceparent` header propagates context |
+| Pillar | Content | Best for |
+|---|---|---|
+| **Metrics** | Numeric measurements over time | Alerts and trends |
+| **Logs** | Timestamped events, ideally structured JSON with a trace ID | Detail and context |
+| **Traces** | The path of one request, made of timed **spans** | Locating delay or failure |
 
-**RED method** for services: **R**ate (requests/s), **E**rrors (failed requests/s), **D**uration (latency distribution). Average latency hides outliers; use **percentiles** (p95, p99).
+- **Metric types:** a *counter* only increases (use `rate()`), a *gauge* rises and falls, and a *histogram* groups values into buckets for percentiles.
+- **RED method:** three measures for every service: **R**ate (requests per second), **E**rrors (failed requests) and **D**uration (time taken).
+- **Percentiles:** p95 and p99 reveal slow requests that an average hides.
+- **Context propagation:** the standard `traceparent` HTTP header carries the trace ID between services.
 
-**Correlation is the point:** metrics tell you *something* is wrong → filter logs in the same time window → follow the **trace ID** to the exact service and operation that is slow.
+### Investigation workflow
 
 ![Correlation workflow](figures/img/7c-correlation-workflow.png)
 
-### ★★ The stack used in the lab (LGTM)
+**Metric** raises an alert → **logs** for that period provide a trace ID → **trace** shows the responsible service.
 
-Pipeline: **instrument → collect → store → query/visualise → alert**.
-- **Micrometer** (Spring Boot) exposes metrics at `/actuator/prometheus`; **Prometheus** *pulls* (scrapes) them.
-- Logs are shipped to **Loki** (queried with LogQL).
-- **OpenTelemetry** instruments traces and pushes them to **Tempo** via OTLP.
-- **Grafana** queries all three (PromQL, LogQL, TraceQL), draws dashboards, and alerts.
+### Lab stack (LGTM)
+
+LGTM stands for Loki, Grafana, Tempo and Mimir. The lab uses Prometheus for metrics.
 
 ![LGTM telemetry pipeline](figures/img/7d-lgtm-pipeline.png)
 
+| Signal | Path | Query language |
+|---|---|---|
+| Metrics | Micrometer (Java metrics library) → Prometheus (pulls from `/actuator/prometheus`) | PromQL |
+| Logs | JSON logs → Loki | LogQL |
+| Traces | OpenTelemetry → Tempo (pushed using OTLP, its transfer protocol) | TraceQL |
+
+**Grafana** queries all three and provides dashboards and alerts.
+
+**Remember:** metrics show *that*, traces show *where*, logs help explain *why*.
+
 ---
 
-## 8. CI/CD and GitOps ★★★
+## 8. CI/CD and GitOps
+
+### Key definitions
+
+| Term | Definition |
+|---|---|
+| **CI/CD** | Continuous Integration and Continuous Delivery or Deployment |
+| **Pipeline** | An automated sequence of steps from code change to release |
+| **Commit** | A saved change in Git, identified by a unique code (SHA) |
+| **Main branch** | The shared, current version of the code |
+| **Build** | Turning source code into a runnable artifact |
+| **Unit test** | An automated test of one small part of the code |
+| **Vulnerability scan** | An automated search for known security weaknesses |
+| **Release** | Making a version available to users |
+| **Rollback** | Returning to a previous working version |
+| **Drift** | A difference between the actual and the declared state |
+| **GitOps agent** | Software in the cluster that applies the state stored in Git, such as Argo CD or Flux |
 
 ### Continuous Integration
 
-**CI** means every developer integrates small changes into the main branch **at least daily**. Every push triggers an **automated build and test**; a broken build is fixed immediately. CI solves:
-- "**works on my machine**" (builds run in a clean, standard environment)
-- **merge hell** (big, late merges full of conflicts)
-- **bugs found weeks later** (fast feedback: the bug is found minutes after the commit that caused it)
-- **unreliable manual builds** (automation makes builds repeatable)
+Developers merge small changes into the main branch at least daily. Each push triggers an automated build and test.
 
-### Continuous Delivery vs Continuous Deployment
-
-| Continuous **Delivery** | Continuous **Deployment** |
+| Problem | How CI helps |
 |---|---|
-| every change is **deployable** | every change is **deployed** |
-| production release needs a **manual approval** ("push button") | **no manual gate**; fully automated |
-| human decides when to release | requires very high test confidence |
+| Large, difficult merges | Small, frequent integration |
+| Bugs found weeks later | Feedback within minutes |
+| "Works on my machine" | Clean, standard build environment |
+| Unreliable manual builds | Repeatable automated steps |
 
-Continuous Deployment = Continuous Delivery with the final step automated.
+### Delivery and deployment
 
 ![Delivery vs deployment](figures/img/8b-delivery-vs-deployment.png)
 
-### ★★★ Pipeline
+- **Continuous Delivery:** every change is ready for production; a person approves the release.
+- **Continuous Deployment:** every change that passes the tests is released automatically.
 
-**Build → Test → Package → Deploy.**
+### Pipeline
 
 ![CI/CD with GitOps](figures/img/8a-cicd-gitops-pipeline.png)
 
-1. **Commit stage:** compile, unit tests, code quality and a **vulnerability scan** (Grype) act as a **gate** (shift security left).
-2. **Package stage:** build the image and tag it with the **commit SHA**, so every image traces back to exact code.
-3. **Registry** (GHCR, ECR, Docker Hub): the versioned **hand-off point** between CI and runtime; stores immutable, scanned images.
-4. **Deploy:** the **same immutable image** is promoted through dev → test → prod (only config changes, 12-factor V).
+1. **Commit stage:** compile, test and scan for vulnerabilities; stop on failure.
+2. **Package stage:** build the image and tag it with the commit SHA.
+3. **Registry:** store the versioned image. This is the hand-off point between CI and runtime.
+4. **Deploy:** promote the same image through each environment.
 
-Avoid `latest` in production: it is mutable and untraceable. **Rollback = redeploy the previous tag.**
+Avoid `latest` in production because it can change and cannot be traced to a commit. To roll back, redeploy the previous tag.
 
-**Release strategies:** **rolling** (replace gradually), **blue-green** (two full environments, switch traffic at once, instant rollback), **canary** (send a small % of traffic to the new version first, then increase).
+**Release strategies:** *rolling* replaces instances gradually, *blue-green* switches traffic between two environments, and *canary* sends a small share of traffic to the new version first.
 
-**GitHub Actions vocabulary:**
-- **workflow:** YAML file in `.github/workflows/`
-- **event:** what triggers it (`push`, `pull_request`, `workflow_run`)
-- **job:** runs on a fresh **runner**; jobs run in parallel unless linked with `needs:`
-- **step:** a shell command or a reusable **action** (e.g. `actions/checkout`)
-- **secrets:** `${{ secrets.X }}`, masked in logs
+**GitHub Actions:** an **event** triggers a **workflow**, which contains **jobs**. Each job runs on a **runner** and consists of **steps**. Jobs run in parallel unless linked by `needs`.
 
-### ★★★ GitOps
+### GitOps
 
-**GitOps** (Weaveworks, 2017) makes **Git the single source of truth** for the desired state of the system. Four principles:
-1. **Declarative:** the whole system is described as desired state (YAML manifests).
-2. **Versioned and immutable:** desired state is stored in Git; every change is a reviewed commit.
-3. **Pulled automatically:** an agent **inside the cluster** pulls the desired state.
-4. **Continuously reconciled:** the agent detects **drift** between Git and the cluster and corrects it.
+Git is the single source of truth for the desired state of the system. Four principles apply:
 
-| Push-based CD | Pull-based (GitOps) |
-|---|---|
-| CI server runs `kubectl apply` into the cluster | agent in the cluster (Argo CD, Flux) pulls from Git |
-| CI needs **cluster credentials** (big attack surface) | credentials never leave the cluster |
-| manual changes in the cluster go unnoticed (drift) | drift is detected and **reverted automatically** |
-| rollback = rerun an old pipeline | rollback = **`git revert`** |
-
-**Argo CD** (web UI, app-centric) vs **Flux** (CLI, modular toolkit). Argo CD options used in the lab: **auto-sync**, **prune** (delete resources removed from Git), **self-heal** (undo manual changes).
+1. **Declarative:** the desired state is described, not scripted.
+2. **Versioned and immutable:** every change is a Git commit.
+3. **Pulled automatically:** an agent retrieves the state from Git.
+4. **Continuously reconciled:** the agent corrects **drift** between Git and the cluster.
 
 ![Push vs pull](figures/img/8c-push-vs-pull.png)
 
+| | Push-based CD | Pull-based GitOps |
+|---|---|---|
+| Deployed by | External CI server | Agent inside the cluster (Argo CD, Flux) |
+| Cluster credentials | Held by the CI server | Not needed by CI |
+| Manual changes | May go unnoticed | Detected; reverted if self-heal is on |
+| Rollback | Redeploy through the pipeline | `git revert` |
+
+**Argo CD options:** *auto-sync* applies changes from Git, *prune* deletes resources removed from Git, and *self-heal* reverts manual changes.
+
+**Remember:** CI builds the image; Git declares the state; the agent deploys it.
+
 ---
 
-## 9. AWS: Decoupled, Serverless, Microservices ★★
+## 9. AWS Architectures
 
-### ★★★ Loose coupling
+### Key definitions
 
-In a **tightly coupled** system, components call each other directly and synchronously, so they slow down, scale and fail **together**. Loose coupling puts something in between:
-- **synchronous:** a load balancer (ELB/ALB) or a stable API contract (API Gateway)
-- **asynchronous:** a queue (**SQS**) or a topic (**SNS**)
+| Term | Definition |
+|---|---|
+| **AWS** | Amazon Web Services, a public cloud provider |
+| **Coupling** | The degree to which components depend on each other |
+| **Synchronous** | The caller waits for the reply |
+| **Asynchronous** | The caller sends a message and continues without waiting |
+| **Message queue** | A store that holds messages until a consumer processes them |
+| **Producer / consumer** | The component that sends messages / the one that processes them |
+| **Publish/subscribe** | One message is sent to a topic and delivered to every subscriber |
+| **Idempotent** | Repeating an operation has the same effect as doing it once |
+| **Event-driven** | Code runs in response to an event, such as a file upload |
+| **Serverless** | The provider runs and scales the servers; you supply code or containers |
+| **API Gateway** | A managed entry point that receives API requests and routes them to services |
+| **IAM** | Identity and Access Management; controls who or what may access AWS resources |
+| **S3** | AWS object storage for files |
+| **DynamoDB** | AWS managed NoSQL database; its *streams* report data changes |
+| **EC2** | AWS virtual machines |
 
-Queues **buffer traffic spikes** and let producers and consumers scale and fail independently.
+### Loose coupling
+
+Tightly coupled components call each other directly, so delays and failures spread. An intermediary separates them: a load balancer or API Gateway for synchronous calls, and a queue or topic for asynchronous messages.
 
 ![Tight vs loose coupling](figures/img/9a-tight-vs-loose-coupling.png)
 
-| | SQS | SNS | Amazon MQ |
-|---|---|---|---|
-| Model | queue, point-to-point | topic, pub/sub (**fan-out**) | managed ActiveMQ/RabbitMQ |
-| Delivery | consumers **pull** | **pushes** to all subscribers | JMS, AMQP, MQTT (for migrating existing apps) |
-| Stores messages | yes, up to 14 days | no | yes |
+| Service | Model | Use |
+|---|---|---|
+| **SQS** (Simple Queue Service) | Queue; consumers pull | Buffer work and absorb traffic spikes |
+| **SNS** (Simple Notification Service) | Topic; pushes to all subscribers | Notify several consumers |
+| **Amazon MQ** | Managed ActiveMQ or RabbitMQ | Migrate applications that use standard brokers |
 
-**Fan-out pattern:** publish once to SNS, which delivers to several SQS queues, each processed by a different consumer.
+**Fan-out:** one SNS message is delivered to several SQS queues, each with its own consumer.
 
-**SQS essentials:**
-- **Standard** queue: at-least-once delivery, best-effort order, nearly unlimited throughput. **FIFO** queue: exactly-once processing, strict order. Consumers must be **idempotent** for Standard queues.
-- **Visibility timeout:** while one consumer processes a message it is hidden from others; if the consumer doesn't **delete** it in time, it reappears and is retried.
-- **Dead-letter queue (DLQ):** catches messages that fail repeatedly (after `maxReceiveCount`).
-- **Long polling:** waits up to 20 s for messages, reducing empty responses and cost.
+### SQS
 
 ![SQS visibility timeout](figures/img/9b-sqs-visibility-timeout.png)
 
-### ★★ Serverless
+- **Standard queue:** at-least-once delivery and best-effort ordering, so consumers must be idempotent.
+- **FIFO (first in, first out) queue:** ordered, exactly-once processing.
+- **Visibility timeout:** hides a message while it is processed. If it is not deleted in time, it reappears.
+- **Dead-letter queue:** holds messages that fail repeatedly.
+- **Long polling:** waits up to 20 seconds, which reduces empty responses.
 
-**Serverless** = no servers to manage, automatic scaling (including **to zero**), pay only for actual use, built-in availability. **AWS Lambda** functions:
-- are **event-driven**: triggered by S3, SNS, SQS, DynamoDB Streams, API Gateway, EventBridge
-- run for at most **15 minutes**, with up to **10 GB** memory
-- are **stateless**; state goes to DynamoDB or S3
-- get permissions from an **IAM execution role**
-- can have **cold starts** (extra latency when a new instance starts)
+### Serverless
+
+There are no servers to manage, scaling is automatic, and cost follows use.
 
 ![Serverless event flow](figures/img/9c-serverless-event-flow.png)
 
-**Lambda or containers?** Lambda for short, spiky, event-driven work; containers (ECS/EKS/Fargate) for long-running, steady, or high-throughput services, or when you need full control of the runtime.
+**AWS Lambda** functions are event-driven and stateless, and receive permissions from an IAM execution role. They run for up to 15 minutes with up to 10 GB of memory. A **cold start** adds delay when a new instance is created.
 
 ![Lambda or containers decision](figures/img/9d-lambda-or-containers.png)
 
-### ★★ Microservices
+**Choose Lambda** for short, irregular, event-driven work. **Choose containers** for long-running or steady workloads, or when full runtime control is needed.
 
-A microservice is **autonomous** (developed, deployed and scaled independently, communicating only through an API contract) and **specialised** (one business capability, its **own data store**).
+### Microservices
 
-| Monolith | Microservices |
+Each microservice provides one business capability, owns its data, and is deployed independently.
+
+| | Monolith | Microservices |
+|---|---|---|
+| Deployment | One unit | Independent services |
+| Scaling | Whole application | Individual services |
+| Failure | Can affect everything | Can be isolated |
+| Technology | Usually one stack | Can vary by service |
+| Main cost | Slow, coordinated change | Network failure, distributed data, harder operations |
+
+| AWS service | Purpose |
 |---|---|
-| one codebase and deployment | many small services |
-| scale the whole app | scale each service on its own |
-| one failure can take everything down | failures isolated |
-| one technology stack | pick the best tool per service |
-| simple calls, easy debugging | network calls, harder monitoring, distributed data |
-
-**Costs to mention:** network latency and partial failures, data consistency across services, operational and monitoring complexity (which is why observability and automation are required).
-
-**AWS container services:**
-- **ECS:** AWS's own container orchestrator.
-- **EKS:** managed Kubernetes.
-- **Fargate:** serverless compute for ECS or EKS (no nodes to manage).
-- **ECR:** container image registry.
-- **ALB path routing:** sends `/users` and `/orders` to different services.
-- **Step Functions:** coordinates multi-step workflows.
-
-**Migration** uses the **strangler pattern**: put a router/ALB in front of the monolith and move one capability at a time into its own service.
+| **ECS** (Elastic Container Service) | AWS's own container orchestrator |
+| **EKS** (Elastic Kubernetes Service) | Managed Kubernetes |
+| **Fargate** | Runs ECS or EKS containers without managing servers |
+| **ECR** (Elastic Container Registry) | Stores container images |
+| **ALB** (Application Load Balancer) | Routes requests by path, such as `/users` or `/orders` |
+| **Step Functions** | Coordinates workflows with several steps |
 
 ![Monolith to microservices](figures/img/9e-monolith-to-microservices.png)
 
+**Strangler pattern:** place a router in front of the monolith and move one capability at a time into a new service.
+
+**Remember:** SQS is one queue for work; SNS is one message to many subscribers.
+
 ---
 
-## 10. Labs: What Each Proves ★★
+## 10. Labs
 
 ![Lab sequence](figures/img/10-labs-path.png)
 
-| Lab | Concepts to be able to explain |
+| Lab | What it demonstrates |
 |---|---|
-| Intro (Spring Boot) | embedded server in an executable JAR (vs WAR on an app server) · auto-configuration · Actuator health endpoint |
-| Cloud Native Config | `@ConfigurationProperties` · profiles at runtime · precedence · Config Server `/{app}/{profile}` · retry with backoff · fail-fast · `/actuator/refresh` |
-| Docker intro | image vs container · shared kernel, own userland · ephemeral filesystem · layer cache order · ARG vs ENV · custom network for DNS |
-| Docker + Spring Boot | multi-stage layered JAR · non-root user · buildpacks · Compose healthcheck + `service_healthy` · volumes and network modes |
-| Kubernetes | Deployment → ReplicaSet → Pods · delete a Pod and it comes back · scaling · Service load balancing · readiness gives zero-downtime rollouts · liveness restarts a hung app · rollout undo |
-| Observability | Micrometer → Prometheus · JSON logs with trace IDs → Loki · OpenTelemetry → Tempo · PromQL `rate`, `histogram_quantile` · RED dashboard |
-| CI/CD + GitOps | commit stage with Grype security gate · package stage on `workflow_run` success · image `:<sha>` in GHCR · Argo CD auto-sync, prune, self-heal |
-| AWS labs | SQS decoupling · S3 → Lambda → DynamoDB stream → Lambda → SNS · monolith split into ECS services behind ALB path routing |
+| Spring Boot | Executable JAR (packaged Java application) with a built-in web server; automatic configuration; health endpoint |
+| Configuration | Profiles and precedence; Config Server; retry, fail-fast and refresh |
+| Docker | Shared kernel; temporary filesystem; layer caching; name-based DNS |
+| Docker with Spring Boot | Multi-stage layered image; non-root user; Compose health checks; volumes |
+| Kubernetes | Pod replacement; scaling; readiness and liveness; rollout and rollback |
+| Observability | Metrics, logs and traces linked in Grafana; RED dashboard |
+| CI/CD and GitOps | Grype vulnerability scan that blocks unsafe builds; SHA-tagged image in GitHub Container Registry; Argo CD sync, prune and self-heal |
+| AWS | SQS decoupling; S3 → Lambda → DynamoDB Stream → Lambda → SNS; monolith split into ECS services behind an ALB |
 
 ---
 
-## 11. Exam Technique and Last-Minute Checklist ★★★
+## 11. Exam Checklist
 
-**Answer structure** (each question: (a) 20 marks, (b) 15, (c) 15; ~16 / 12 / 12 minutes):
-1. **Define** the term in one precise sentence.
-2. **Explain the mechanism** (how it works), ideally with a **labelled diagram**.
-3. Give a **concrete example** (Netflix outage, K8s Pod restart, SQS buffering, Argo CD self-heal).
-4. For "compare" questions, use a **table**; for "why" questions, give **problem → solution → benefit**.
-5. Use the course vocabulary: desired state, reconcile, immutable, stateless, horizontal, decoupled, telemetry, drift.
+### Answer structure
 
-**Diagrams worth practising:** VM vs container stacks · K8s architecture · reconcile loop · self-healing sequence · three-tier Docker networks · build/release/run · Config Server · three pillars + correlation · CI/CD + GitOps pipeline · push vs pull · tight vs loose coupling.
+1. **Define** the term in one sentence.
+2. **Explain** how it works, with a labelled diagram where useful.
+3. **Give** a specific example.
+4. **Conclude** with the benefit or trade-off.
 
-**Common traps:**
-- `EXPOSE` does not publish a port; `-p` does.
-- `depends_on` ≠ ready; use a healthcheck.
-- Readiness failure removes traffic; liveness failure restarts the container.
-- Kubernetes Secrets are base64, not encrypted.
-- Only the API server talks to etcd.
-- Continuous Delivery has a manual gate; Continuous Deployment does not.
-- GitOps is **pull**-based; the CI server holds no cluster credentials.
-- SQS Standard can deliver a message more than once: make consumers idempotent.
-- Monitoring = known unknowns; observability = unknown unknowns.
+Use a table for "compare" questions and *problem → solution → benefit* for "why" questions. For a 20/15/15 mark split, allow about 16, 12 and 12 minutes.
 
-**Key terms in one line each:**
+### Diagrams to practise
 
-| Term | One-line definition |
+- [ ] VM and container stacks
+- [ ] Three-tier Docker network
+- [ ] Build, release, run
+- [ ] Config Server
+- [ ] Kubernetes architecture
+- [ ] Reconcile loop and self-healing
+- [ ] Three pillars and investigation workflow
+- [ ] CI/CD pipeline; push and pull deployment
+- [ ] Tight and loose coupling
+
+### Common mistakes
+
+| Do not confuse | Correct distinction |
 |---|---|
-| Elasticity | resources grow and shrink automatically with demand |
-| Desired state | what the system should look like, declared in YAML/Git |
-| Reconciliation | controller loop that makes actual state match desired state |
-| Drift | difference between the running system and its declared state |
-| Immutable artifact | built once, never changed; replaced instead of patched |
-| Stateless | instance holds no session data, so any replica can serve any request |
-| Idempotent | doing it twice has the same effect as doing it once |
-| Span | one timed operation inside a distributed trace |
-| Cardinality | number of distinct label values in a metric; high cardinality is costly |
-| Fan-out | one message delivered to many consumers (SNS → several SQS) |
-| Cold start | extra latency when a serverless function starts a new instance |
-| Blast radius | how much of the system one failure can affect |
+| `EXPOSE` and `-p` | `EXPOSE` documents a port; `-p` publishes it |
+| Running and ready | A started container may not yet accept requests |
+| Readiness and liveness | Readiness controls traffic; liveness triggers a restart |
+| Encoding and encryption | Base64 does not protect a Secret |
+| Delivery and deployment | Delivery has a manual approval; deployment does not |
+| Monitoring and observability | Known unknowns; unknown unknowns |

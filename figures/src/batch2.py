@@ -93,7 +93,7 @@ def resilience():
                     d.raw(f'<rect x="{ax + 10}" y="{cy}" width="44" height="{ch}" rx="3" fill="{C["white"]}" stroke="{C["ink"]}" stroke-width="1"/>'
                           f'<text x="{ax + 32}" y="{cy + 15}" fill="{C["ink"]}" font-size="10" font-weight="600" font-family="{SANS}" text-anchor="middle">app</text>', "over")
         d.text(x + 132, 312, surv, size=11, color=C["accent"] if focal else C["ink"], anchor="middle", weight=600)
-    d.text(40, 372, "At scale failure is normal (10,000 servers ≈ one failure a day). In the 2015 US-East-1 outage, only the multi-region design stayed up.",
+    d.text(40, 372, "At scale failure is normal (10,000 servers ≈ one failure a day). In the 2015 US-East-1 outage, multi-region Netflix recovered quickly.",
            size=11, color=C["muted"], italic=True)
     return d
 

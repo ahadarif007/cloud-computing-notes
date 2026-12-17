@@ -14,7 +14,7 @@ Approx. time per question: 40 min. Split it as (a) 16 min, (b) 12 min, (c) 12 mi
 
 **Loosely coupled.** Components depend on each other only through stable, well-defined interfaces (APIs, messages, events), not shared code, shared databases or knowledge of each other's internals or locations. Each component can then be developed, deployed, scaled and fail *independently*. A change to one service, or its unavailability, does not force changes or outages in the others.
 
-**Resilient.** The system keeps providing acceptable service when parts of it fail, and recovers automatically. At cloud scale failure is normal: with 10,000 servers that each have a 30-year MTBF, one fails every day, and disks, networks and whole availability zones fail too. A resilient application assumes failure, isolates it so it does not cascade, degrades gracefully and heals itself. The 2015 AWS US-East-1 outage shows why: Netflix stayed up and single-region sites went down.
+**Resilient.** The system keeps providing acceptable service when parts of it fail, and recovers automatically. At cloud scale failure is normal: with 10,000 servers that each have a 30-year MTBF, one fails every day, and disks, networks and whole availability zones fail too. A resilient application assumes failure, isolates it so it does not cascade, degrades gracefully and heals itself. The 2015 AWS US-East-1 outage shows why: major sites went down, and Netflix was affected but recovered quickly because it was designed to run across several regions.
 
 *(Alternatives)*
 **Observable:** you can infer internal state and answer new questions about behaviour from the telemetry the system emits (metrics, logs, traces).
